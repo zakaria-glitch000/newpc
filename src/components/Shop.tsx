@@ -42,7 +42,7 @@ import bazarImage from '@/assets/bazzard.jpeg';
 import parfumerieImage from '@/assets/perfume.jpeg';
 import librairieImage from '@/assets/libr.jpeg';
 import supportImage from '@/assets/supportt.jpeg';
-import commercesImage from '@/assets/shoop0.jpeg';
+import commercesImage from '@/assets/shoop.jpeg';
 
 /* =====================================================
    LIEN DES CARTES MÉTIERS
