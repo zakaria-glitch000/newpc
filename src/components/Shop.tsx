@@ -362,7 +362,7 @@ const trades = [
       'Rapports de ventes détaillés',
     ],
   },
-  {        link: '/Innob',
+  {        link: '/',
 
     img: IMAGES.epicerie,
     icon: <Apple size={20} />,
@@ -375,7 +375,7 @@ const trades = [
       'Rapports et statistiques',
     ],
   },
-  {        link: '/Innob',
+  {        link: '/',
 
     img: IMAGES.bazar,
     icon: <Sofa size={20} />,
@@ -388,7 +388,7 @@ const trades = [
       'Gestion des retours',
     ],
   },
-  {        link: '/Innob',
+  {        link: '/',
 
     img: IMAGES.parfumerie,
     icon: <Sparkles size={20} />,
@@ -401,7 +401,7 @@ const trades = [
       'Rapports par catégorie',
     ],
   },
-  {        link: '/Innob',
+  {        link: '/',
 
     img: IMAGES.librairie,
     icon: <BookOpen size={20} />,
@@ -414,7 +414,7 @@ const trades = [
       'Rapports détaillés',
     ],
   },
-  {        link: '/Innob',
+  {        link: '/',
 
     img: IMAGES.specialise,
     icon: <Settings size={20} />,
