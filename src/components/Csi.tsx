@@ -974,16 +974,15 @@ export default function SolutionsRestauration() {
       ===================================================== */}
 
       <section className="relative isolate overflow-hidden bg-[#0d0d0f] text-white">
-        <div className="pointer-events-none absolute inset-0 -z-10">
-          <img
-            src={heroImage}
-            alt=""
-            aria-hidden="true"
-            className="h-full w-full object-cover object-center opacity-60"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0d0d0f] via-[#0d0d0f]/80 to-transparent" />
+<div className="pointer-events-none absolute inset-0 -z-10">
+  <img
+    src={heroImage}
+    alt=""
+    aria-hidden="true"
+    className="h-full w-full object-cover object-center"
+  />
+  <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent" />
           {/* swoosh orange */}
-          <div className="absolute -left-20 top-0 hidden h-full w-[60%] origin-top-left -skew-x-12 border-r-[10px] border-[#f26522] lg:block" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0f]/60 via-transparent to-transparent" />
         </div>
 

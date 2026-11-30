@@ -5,15 +5,17 @@ import {
 } from "lucide-react";
 import crsImage from '@/assets/crs.png';
 
-/* ---------- Palette : blanc + orange ---------- */
-const ORANGE = "#ea580c";      // orange-600
-const ORANGE_DARK = "#c2410c"; // orange-700 (petits textes sur blanc)
-const ORANGE_SOFT = "#fdba74"; // orange-300
-const INK = "#1e293b";         // slate-800
+/* ---------- Palette : noir + blanc + orange (comme le site CSI) ---------- */
+const ORANGE = "#f26522";
+const ORANGE_LIGHT = "#ff8a1f";
+const ORANGE_DARK = "#d95316";
+const ORANGE_SOFT = "#ffb36b";
+const BLACK = "#0d0d0f";
+const BLACK_2 = "#111113";
 
 const ICON_GRADIENTS = [
-  "from-orange-400 to-orange-600",
-  "from-amber-400 to-orange-500",
+  "from-[#ff8a1f] to-[#f26522]",
+  "from-[#ffb36b] to-[#f26522]",
 ];
 
 const Icon = ({ i = 0, children }) => (
@@ -25,7 +27,7 @@ const Icon = ({ i = 0, children }) => (
 /* ---------- Mini tables ---------- */
 const MiniTable = ({ title, color, heads, rows, redCol }) => (
   <div className="bg-orange-50 border border-orange-100 rounded-lg p-2 text-[9px] mt-3">
-    <div className="flex items-center gap-1 font-semibold mb-1.5 text-slate-800">
+    <div className="flex items-center gap-1 font-semibold mb-1.5 text-[#0d0d0f]">
       <span className="w-2.5 h-2.5 rounded-sm" style={{ background: color }} /> {title}
     </div>
     <table className="w-full">
@@ -46,11 +48,11 @@ const MiniTable = ({ title, color, heads, rows, redCol }) => (
 );
 
 const FeatureCard = ({ icon, i, title, text, children }) => (
-  <div className="bg-white border border-orange-100 rounded-2xl p-4 shadow-lg shadow-orange-900/5 transition-all hover:border-orange-400 hover:shadow-orange-500/15">
+  <div className="bg-white border border-slate-200 border-t-[3px] border-t-[#f26522] rounded-2xl p-4 shadow-lg shadow-black/5 transition-all hover:-translate-y-0.5 hover:border-[#f26522] hover:shadow-orange-500/20">
     <div className="flex gap-3">
       <Icon i={i}>{icon}</Icon>
       <div>
-        <h3 className="font-bold text-[15px] text-slate-900">{title}</h3>
+        <h3 className="font-bold text-[15px] text-[#0d0d0f]">{title}</h3>
         <p className="text-[12px] text-slate-500 leading-snug mt-1">{text}</p>
       </div>
     </div>
@@ -68,8 +70,6 @@ const Bars = ({ n = 28, colors = [ORANGE, ORANGE_SOFT], h = "h-24" }) => (
   </div>
 );
 
-/* Monitor, Laptop_, Tablet_ et Phone sont définis plus bas, après Donut. */
-
 /* ---------- Feature visuals ---------- */
 const Donut = ({ stops, size = 110, hole = "bg-white" }) => (
   <div className="rounded-full relative shrink-0" style={{ width: size, height: size, background: `conic-gradient(${stops})` }}>
@@ -78,8 +78,8 @@ const Donut = ({ stops, size = 110, hole = "bg-white" }) => (
 );
 
 /* ---------- Maquettes d'appareils (hero) ---------- */
-const PAY_STOPS = "#ea580c 0 45%, #fb923c 45% 75%, #fdba74 75% 90%, #1e293b 90% 100%";
-const PAY_LEGEND = [["#ea580c", "CB", "45%"], ["#fb923c", "Espèces", "30%"], ["#fdba74", "Tickets", "15%"], ["#1e293b", "Autres", "10%"]];
+const PAY_STOPS = `${ORANGE} 0 45%, ${ORANGE_LIGHT} 45% 75%, ${ORANGE_SOFT} 75% 90%, ${BLACK_2} 90% 100%`;
+const PAY_LEGEND = [[ORANGE, "CB", "45%"], [ORANGE_LIGHT, "Espèces", "30%"], [ORANGE_SOFT, "Tickets", "15%"], [BLACK_2, "Autres", "10%"]];
 const TOP_SALES = [["Burger", 520, 100], ["Pizza", 480, 90], ["Salade", 320, 62], ["Frites", 280, 54], ["Boisson", 250, 48]];
 
 const Kpi = ({ label, value, color }) => (
@@ -87,22 +87,22 @@ const Kpi = ({ label, value, color }) => (
     <div className="text-[7px] text-slate-500 flex items-center gap-1 whitespace-nowrap">
       <i className="inline-block w-1.5 h-1.5 rounded-full shrink-0" style={{ background: color }} />{label}
     </div>
-    <div className="text-[11px] font-bold text-slate-900 mt-0.5 whitespace-nowrap">{value}</div>
+    <div className="text-[11px] font-bold text-[#0d0d0f] mt-0.5 whitespace-nowrap">{value}</div>
   </div>
 );
 
 /* Écran de bureau : tableau de bord complet */
 const Monitor = () => (
   <div>
-    <div className="rounded-xl border-[6px] border-slate-800 bg-white shadow-2xl shadow-orange-950/40 overflow-hidden">
+    <div className="rounded-xl border-[6px] border-[#0d0d0f] bg-white shadow-2xl shadow-black/60 overflow-hidden">
       <div className="flex h-[232px]">
-        <div className="w-9 shrink-0 bg-orange-50 border-r border-orange-100 flex flex-col items-center gap-3 py-3">
+        <div className="w-9 shrink-0 bg-[#111113] flex flex-col items-center gap-3 py-3">
           <span className="w-5 h-5 rounded-md flex items-center justify-center text-white" style={{ background: ORANGE }}><BarChart3 size={11} /></span>
           {[CalendarDays, Star, CreditCard, Share2].map((I, i) => <I key={i} size={12} className="text-slate-400" />)}
         </div>
         <div className="flex-1 min-w-0 p-2.5">
           <div className="flex items-center justify-between">
-            <div className="text-[10px] font-bold text-slate-900">Tableau de bord</div>
+            <div className="text-[10px] font-bold text-[#0d0d0f]">Tableau de bord</div>
             <div className="flex gap-1 text-[7px]">
               {["Jour", "Semaine", "Mois"].map((p, i) => (
                 <span key={p} className={`px-1.5 py-0.5 rounded ${i === 0 ? "text-white" : "bg-orange-50 text-slate-500"}`} style={i === 0 ? { background: ORANGE } : undefined}>{p}</span>
@@ -118,7 +118,7 @@ const Monitor = () => (
           <div className="grid grid-cols-5 gap-1.5 mt-2">
             <div className="col-span-3 bg-orange-50 border border-orange-100 rounded-md p-1.5">
               <div className="flex items-center justify-between text-[8px] mb-1.5">
-                <span className="font-semibold text-slate-900">Comparatif CA</span>
+                <span className="font-semibold text-[#0d0d0f]">Comparatif CA</span>
                 <span className="flex gap-2 text-slate-500">
                   <span><i className="inline-block w-1.5 h-1.5 mr-1" style={{ background: ORANGE }} />2026</span>
                   <span><i className="inline-block w-1.5 h-1.5 mr-1" style={{ background: ORANGE_SOFT }} />2025</span>
@@ -127,7 +127,7 @@ const Monitor = () => (
               <Bars n={20} />
             </div>
             <div className="col-span-2 bg-orange-50 border border-orange-100 rounded-md p-1.5">
-              <div className="text-[8px] font-semibold text-slate-900 mb-1.5">Règlements</div>
+              <div className="text-[8px] font-semibold text-[#0d0d0f] mb-1.5">Règlements</div>
               <div className="flex items-center gap-2">
                 <Donut size={46} stops={PAY_STOPS} hole="bg-orange-50" />
                 <div className="flex-1 space-y-1 text-[7px] text-slate-600">
@@ -144,29 +144,29 @@ const Monitor = () => (
         </div>
       </div>
     </div>
-    <div className="mx-auto w-16 h-4 bg-gradient-to-b from-slate-300 to-slate-400" />
-    <div className="mx-auto w-32 h-1.5 rounded-full bg-slate-300 shadow-lg shadow-orange-950/30" />
+    <div className="mx-auto w-16 h-4 bg-gradient-to-b from-slate-700 to-slate-900" />
+    <div className="mx-auto w-32 h-1.5 rounded-full bg-slate-900 shadow-lg shadow-black/40" />
   </div>
 );
 
 /* Mobile : les chiffres du jour */
 const Phone = () => (
-  <div className="w-[128px] h-[272px] rounded-[26px] border-[5px] border-slate-800 bg-white shadow-2xl shadow-orange-950/50 overflow-hidden relative">
-    <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-9 h-1.5 rounded-full bg-slate-800" />
+  <div className="w-[128px] h-[272px] rounded-[26px] border-[5px] border-[#0d0d0f] bg-white shadow-2xl shadow-black/60 overflow-hidden relative">
+    <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-9 h-1.5 rounded-full bg-[#0d0d0f]" />
     <div className="px-2.5 pt-6 pb-2.5">
-      <div className="flex items-center justify-between text-[8px] font-bold text-slate-900">
+      <div className="flex items-center justify-between text-[8px] font-bold text-[#0d0d0f]">
         <span>CSI Reporting</span><span className="text-slate-400">⋮</span>
       </div>
       <div className="mt-2 rounded-lg p-2 bg-orange-50 border border-orange-100">
         <div className="text-[7px] text-slate-500">Chiffre d’affaires</div>
-        <div className="text-[12px] font-extrabold text-slate-900 leading-tight mt-0.5 whitespace-nowrap">12 450,00 <span className="text-[8px] font-semibold text-slate-500">DH</span></div>
+        <div className="text-[12px] font-extrabold text-[#0d0d0f] leading-tight mt-0.5 whitespace-nowrap">12 450,00 <span className="text-[8px] font-semibold text-slate-500">DH</span></div>
         <div className="mt-1.5"><Bars n={16} colors={[ORANGE]} h="h-6" /></div>
       </div>
       <div className="mt-2 space-y-1.5">
         {[["Ventes", "238", "#22c55e"], ["Annulations", "5", "#ef4444"], ["Retours", "2", "#f59e0b"], ["Pertes", "0", "#a855f7"]].map(([n, v, c]) => (
           <div key={n} className="flex items-center justify-between bg-white border border-orange-100 shadow-sm rounded-md px-2 py-1 text-[8px] text-slate-600">
             <span className="flex items-center gap-1.5"><i className="inline-block w-1.5 h-1.5 rounded-full" style={{ background: c }} />{n}</span>
-            <span className="font-bold text-slate-900">{v}</span>
+            <span className="font-bold text-[#0d0d0f]">{v}</span>
           </div>
         ))}
       </div>
@@ -177,9 +177,9 @@ const Phone = () => (
 /* Ordinateur portable : ventes détaillées */
 const Laptop_ = () => (
   <div>
-    <div className="rounded-t-xl border-[5px] border-b-0 border-slate-800 bg-white shadow-2xl shadow-orange-950/40 overflow-hidden h-[166px] p-2.5">
+    <div className="rounded-t-xl border-[5px] border-b-0 border-[#0d0d0f] bg-white shadow-2xl shadow-black/60 overflow-hidden h-[166px] p-2.5">
       <div className="flex items-center justify-between">
-        <div className="text-[9px] font-bold text-slate-900">Ventes détaillées</div>
+        <div className="text-[9px] font-bold text-[#0d0d0f]">Ventes détaillées</div>
         <span className="text-[7px] px-1.5 py-0.5 rounded text-white" style={{ background: ORANGE }}>Aujourd’hui</span>
       </div>
       <table className="w-full text-[8px] mt-2">
@@ -191,26 +191,26 @@ const Laptop_ = () => (
         <tbody>
           {[["10346", "Burger", "1", "15.00"], ["10346", "Burger", "1", "16.00"], ["10347", "Salade", "1", "9.00"], ["10348", "Dessert", "1", "10.00"]].map((r, i) => (
             <tr key={i} className="border-t border-orange-100 text-slate-600">
-              <td className="py-1">{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td className="text-right font-medium text-slate-900">{r[3]}</td>
+              <td className="py-1">{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td className="text-right font-medium text-[#0d0d0f]">{r[3]}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      <div className="flex justify-between border-t border-orange-200 pt-1 text-[8px] font-bold text-slate-900">
+      <div className="flex justify-between border-t border-orange-200 pt-1 text-[8px] font-bold text-[#0d0d0f]">
         <span>Total</span><span style={{ color: ORANGE_DARK }}>50.00</span>
       </div>
     </div>
-    <div className="relative h-2.5 -mx-3 rounded-b-2xl bg-gradient-to-b from-slate-200 to-slate-400 shadow-lg shadow-orange-950/30">
-      <div className="absolute left-1/2 -translate-x-1/2 top-0 w-14 h-1 rounded-b bg-slate-500" />
+    <div className="relative h-2.5 -mx-3 rounded-b-2xl bg-gradient-to-b from-slate-700 to-slate-900 shadow-lg shadow-black/40">
+      <div className="absolute left-1/2 -translate-x-1/2 top-0 w-14 h-1 rounded-b bg-slate-600" />
     </div>
   </div>
 );
 
 /* Tablette : top des ventes */
 const Tablet_ = () => (
-  <div className="rounded-2xl border-[6px] border-slate-800 bg-white shadow-2xl shadow-orange-950/40 h-[152px] p-2.5 overflow-hidden">
+  <div className="rounded-2xl border-[6px] border-[#0d0d0f] bg-white shadow-2xl shadow-black/60 h-[152px] p-2.5 overflow-hidden">
     <div className="flex items-center justify-between">
-      <div className="text-[9px] font-bold text-slate-900">Top des ventes</div>
+      <div className="text-[9px] font-bold text-[#0d0d0f]">Top des ventes</div>
       <span className="text-[7px] px-1.5 py-0.5 rounded bg-orange-50 text-slate-500">Cette semaine</span>
     </div>
     <div className="mt-1.5">
@@ -219,7 +219,7 @@ const Tablet_ = () => (
           <span className="w-2.5 text-slate-400">{i + 1}</span>
           <span className="w-11">{n}</span>
           <div className="flex-1"><div className="h-1.5 rounded-sm" style={{ width: `${w}%`, background: i === 0 ? ORANGE : ORANGE_SOFT }} /></div>
-          <span className="w-6 text-right font-medium text-slate-900">{v}</span>
+          <span className="w-6 text-right font-medium text-[#0d0d0f]">{v}</span>
         </div>
       ))}
     </div>
@@ -228,13 +228,21 @@ const Tablet_ = () => (
 
 export default function OraliReporting() {
   return (
-    <div className="max-w-[1024px] mx-auto bg-white text-slate-800 font-sans overflow-hidden selection:bg-orange-600 selection:text-white">
-      {/* ================= HERO ================= */}
-      <section className="relative overflow-hidden px-8 pt-6 pb-8 bg-gradient-to-br from-white via-white to-orange-50 border-b border-orange-100">
+    <div className="w-full bg-white text-slate-800 font-sans overflow-hidden selection:bg-[#f26522] selection:text-white">
+      {/* ================= HERO (NOIR + ORANGE) ================= */}
+      <section className="relative isolate overflow-hidden px-6 lg:px-12 xl:px-16 pt-6 pb-8 bg-[#0d0d0f] border-b-4 border-[#f26522]">
+        {/* Lueurs décoratives */}
+        <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-0 -z-10 h-80 w-80 rounded-full bg-[#f26522]/20 blur-[100px]" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 opacity-[0.06]"
+          style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "28px 28px" }}
+        />
+
         {/* Grand panneau orange derrière les appareils */}
-        <div aria-hidden="true" className="absolute right-0 top-6 bottom-4 left-[424px] rounded-l-[56px] overflow-hidden bg-gradient-to-br from-orange-500 to-orange-600">
+        <div aria-hidden="true" className="absolute right-0 top-6 bottom-4 left-[41.5%] rounded-l-[56px] overflow-hidden bg-gradient-to-br from-[#ff8a1f] to-[#f26522]">
           <div className="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-white/10" />
-          <div className="absolute left-20 -bottom-24 w-72 h-72 rounded-full bg-orange-400/40" />
+          <div className="absolute left-20 -bottom-24 w-72 h-72 rounded-full bg-black/20" />
           <div className="absolute right-24 bottom-10 w-24 h-24 rounded-full border-[10px] border-white/10" />
         </div>
 
@@ -248,15 +256,15 @@ export default function OraliReporting() {
           <div className="col-span-5">
             <p
               className="text-[36px] font-bold tracking-wide"
-              style={{ color: ORANGE }}
+              style={{ color: ORANGE_LIGHT }}
             >
               REPORTING
             </p>
-            <h1 className="text-[34px] leading-[1.1] mt-1 text-slate-900">
+            <h1 className="text-[34px] leading-[1.1] mt-1 text-white">
               <b className="font-extrabold">Toutes les informations de votre activité</b>
-              <br /><span className="font-light" style={{ color: ORANGE }}>au même endroit</span>
+              <br /><span className="font-light" style={{ color: ORANGE_LIGHT }}>au même endroit</span>
             </h1>
-            <p className="text-[17px] text-slate-600 leading-snug mt-3 font-light">
+            <p className="text-[17px] text-white/75 leading-snug mt-3 font-light">
               Un suivi complet et détaillé de votre établissement, accessible partout, à tout moment, sur ordinateur, tablette et mobile.
             </p>
 
@@ -267,11 +275,11 @@ export default function OraliReporting() {
                 [<Smartphone key="c" size={20} />, "Accessible", "sur tous vos appareils"],
                 [<ShieldCheck key="d" size={20} />, "Données sécurisées", "en local, sans cloud"],
               ].map(([ic, t, s], i) => (
-                <div key={t} className="flex items-center gap-2.5 bg-white border border-orange-100 rounded-xl shadow-md shadow-orange-900/5 p-2.5">
+                <div key={t} className="flex items-center gap-2.5 bg-white/[0.06] border border-white/10 rounded-xl backdrop-blur-sm p-2.5">
                   <div className={`w-9 h-9 rounded-full flex items-center justify-center text-white shrink-0 shadow-md shadow-orange-500/30 bg-gradient-to-br ${ICON_GRADIENTS[i % 2]}`}>{ic}</div>
                   <div className="min-w-0">
-                    <div className="text-[11px] font-bold text-slate-900 leading-tight">{t}</div>
-                    <div className="text-[9px] text-slate-500 leading-tight mt-0.5">{s}</div>
+                    <div className="text-[11px] font-bold text-white leading-tight">{t}</div>
+                    <div className="text-[9px] text-white/60 leading-tight mt-0.5">{s}</div>
                   </div>
                 </div>
               ))}
@@ -279,19 +287,21 @@ export default function OraliReporting() {
           </div>
 
           {/* Collage d'appareils : écran, mobile, portable, tablette */}
-          <div className="col-span-7 relative h-[480px]">
-            <div className="absolute top-0 left-4 w-[420px] z-10"><Monitor /></div>
-            <div className="absolute top-6 right-0 z-30"><Phone /></div>
-            <div className="absolute bottom-0 left-6 w-[285px] z-20"><Laptop_ /></div>
-            <div className="absolute bottom-3 right-0 w-[230px] z-20"><Tablet_ /></div>
+          <div className="col-span-7 flex justify-center h-[480px]">
+            <div className="relative w-[600px] max-w-full h-[480px]">
+              <div className="absolute top-0 left-4 w-[420px] z-10"><Monitor /></div>
+              <div className="absolute top-6 right-0 z-30"><Phone /></div>
+              <div className="absolute bottom-0 left-6 w-[285px] z-20"><Laptop_ /></div>
+              <div className="absolute bottom-3 right-0 w-[230px] z-20"><Tablet_ /></div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ================= FEATURES ================= */}
-      <section className="px-5 pt-8 pb-6 bg-orange-50/60">
-        <p className="text-[16px] font-medium" style={{ color: ORANGE_DARK }}>DES FONCTIONNALITÉS COMPLÈTES</p>
-        <h2 className="text-[28px] font-extrabold text-slate-900">Un contrôle total de votre établissement</h2>
+      {/* ================= FEATURES (BLANC) ================= */}
+      <section className="px-6 lg:px-12 xl:px-16 pt-10 pb-10 bg-[#f4f5f7]">
+        <p className="text-[16px] font-semibold tracking-wide" style={{ color: ORANGE }}>DES FONCTIONNALITÉS COMPLÈTES</p>
+        <h2 className="text-[28px] font-extrabold text-[#0d0d0f]">Un contrôle total de votre établissement</h2>
         <div className="h-1 w-16 rounded-full mt-2 mb-5" style={{ background: ORANGE }} />
 
         <div className="grid grid-cols-4 gap-3">
@@ -313,7 +323,7 @@ export default function OraliReporting() {
 
           <FeatureCard i={0} icon={<RotateCcw />} title="Retours et pertes"
             text="Analysez les retours, pertes et motifs pour mieux maîtriser vos coûts.">
-            <MiniTable title="Retours" color="#fb923c" redCol={3}
+            <MiniTable title="Retours" color={ORANGE_LIGHT} redCol={3}
               heads={["Date", "Article", "Quantité", "Montant"]}
               rows={[["2026-10-13", "Burger", "-1", "-15.00"], ["2026-10-13", "Frites", "-1", "-8.00"],
                 ["2026-10-13", "Salade", "-2", "-18.00"], ["2026-10-13", "Boisson", "-1", "-5.00"]]} />
@@ -331,7 +341,7 @@ export default function OraliReporting() {
           <FeatureCard i={1} icon={<CalendarDays />} title="Analyse par période"
             text="Comparez votre chiffre d'affaires par jour, semaine, mois ou année.">
             <div className="bg-orange-50 border border-orange-100 rounded-lg p-2 mt-3 text-[9px]">
-              <div className="font-semibold mb-1 text-slate-800">Comparatif CA</div>
+              <div className="font-semibold mb-1 text-[#0d0d0f]">Comparatif CA</div>
               <div className="flex gap-3 text-slate-500 mb-1">
                 <span><i className="inline-block w-2 h-2 mr-1" style={{ background: ORANGE }} />CA 2026</span>
                 <span><i className="inline-block w-2 h-2 mr-1" style={{ background: ORANGE_SOFT }} />CA 2025</span>
@@ -346,13 +356,13 @@ export default function OraliReporting() {
           <FeatureCard i={0} icon={<Star />} title="Meilleures ventes"
             text="Identifiez vos articles, catégories et menus les plus vendus.">
             <div className="bg-orange-50 border border-orange-100 rounded-lg p-2 mt-3 text-[9px]">
-              <div className="font-semibold mb-1.5 text-slate-800">Top des ventes</div>
-              {[["Burger", 520, 100], ["Pizza", 480, 90], ["Salade", 320, 62], ["Frites", 280, 54], ["Boisson", 250, 48]].map(([n, v, w], i) => (
+              <div className="font-semibold mb-1.5 text-[#0d0d0f]">Top des ventes</div>
+              {TOP_SALES.map(([n, v, w], i) => (
                 <div key={n} className="flex items-center gap-2 py-[5px] border-t border-orange-100 text-slate-600">
                   <span className="w-3 text-slate-400">{i + 1}</span>
                   <span className="w-12">{n}</span>
-                  <div className="flex-1"><div className="h-2 rounded-sm bg-gradient-to-r from-orange-600 to-amber-400" style={{ width: `${w}%` }} /></div>
-                  <span className="w-7 text-right font-medium text-slate-900">{v}</span>
+                  <div className="flex-1"><div className="h-2 rounded-sm bg-gradient-to-r from-[#f26522] to-[#ffb36b]" style={{ width: `${w}%` }} /></div>
+                  <span className="w-7 text-right font-medium text-[#0d0d0f]">{v}</span>
                 </div>
               ))}
             </div>
@@ -361,7 +371,7 @@ export default function OraliReporting() {
           <FeatureCard i={1} icon={<CreditCard />} title="Ventes par règlement"
             text="Analysez vos encaissements par mode de règlement (espèces, carte, titres, …).">
             <div className="bg-orange-50 border border-orange-100 rounded-lg p-2 mt-3 text-[9px]">
-              <div className="font-semibold mb-1.5 text-slate-800">Répartition des règlements</div>
+              <div className="font-semibold mb-1.5 text-[#0d0d0f]">Répartition des règlements</div>
               <div className="flex items-center gap-3">
                 <Donut size={90} stops={PAY_STOPS} hole="bg-orange-50" />
                 <div className="space-y-1.5 flex-1 text-slate-600">
@@ -379,24 +389,26 @@ export default function OraliReporting() {
           <FeatureCard i={0} icon={<Share2 />} title="Multi-sites"
             text="Pilotez plusieurs points de vente depuis une seule interface.">
             <div className="bg-orange-50 border border-orange-100 rounded-lg p-2 mt-3 text-[9px] text-slate-600">
-              <div className="font-semibold mb-1.5 text-slate-800">Sélection du point de vente</div>
+              <div className="font-semibold mb-1.5 text-[#0d0d0f]">Sélection du point de vente</div>
               <div className="border border-orange-200 bg-white rounded px-2 py-1 mb-2 flex justify-between text-slate-600">Tous les établissements <span>⌄</span></div>
               {[["Restaurant Centre", "5 630.50", true], ["Restaurant Plage", "3 240.00", false], ["Café Ville", "2 180.00", false]].map(([n, v, c]) => (
                 <div key={n} className="flex items-center justify-between py-1">
                   <span className="flex items-center gap-1.5">
-                    <i className={`w-3 h-3 rounded-sm border inline-flex items-center justify-center ${c ? "bg-orange-600 border-orange-600 text-white" : "border-orange-300 bg-white"}`}>{c && <Check size={9} />}</i>{n}
+                    <i className={`w-3 h-3 rounded-sm border inline-flex items-center justify-center ${c ? "bg-[#f26522] border-[#f26522] text-white" : "border-orange-300 bg-white"}`}>{c && <Check size={9} />}</i>{n}
                   </span><span>{v}</span>
                 </div>
               ))}
-              <div className="flex justify-between font-bold border-t border-orange-200 pt-1 mt-1 text-slate-900"><span>Total Général</span><span>11 050.50</span></div>
+              <div className="flex justify-between font-bold border-t border-orange-200 pt-1 mt-1 text-[#0d0d0f]"><span>Total Général</span><span>11 050.50</span></div>
             </div>
           </FeatureCard>
         </div>
       </section>
 
-      {/* ================= FOOTER BAND ================= */}
-      <section className="grid grid-cols-12 gap-4 px-5 pt-6 pb-8 items-center bg-white border-t border-orange-100">
-        <div className="col-span-5 relative rounded-r-3xl text-white flex items-center overflow-hidden min-h-[220px] shadow-xl shadow-orange-500/25 bg-gradient-to-br from-orange-600 to-orange-700">
+      {/* ================= FOOTER BAND (NOIR) ================= */}
+      <section className="relative isolate overflow-hidden grid grid-cols-12 gap-4 px-6 lg:px-12 xl:px-16 pt-8 pb-10 items-center bg-[#0d0d0f] border-t-4 border-[#f26522]">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 -z-10 h-72 w-72 rounded-full bg-[#f26522]/15 blur-[90px]" />
+
+        <div className="col-span-5 relative rounded-r-3xl text-white flex items-center overflow-hidden min-h-[220px] shadow-xl shadow-orange-500/25 bg-gradient-to-br from-[#ff8a1f] to-[#f26522]">
           <div aria-hidden="true" className="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white/10" />
           <div className="relative w-[45%] p-2 flex items-center justify-center">
             <img
@@ -408,37 +420,37 @@ export default function OraliReporting() {
           <div className="relative flex-1 pr-6 py-4 flex items-center gap-3">
             <div>
               <h3 className="font-bold text-[19px] leading-tight text-white">Recevez vos rapports sur WhatsApp</h3>
-              <p className="text-[12px] mt-2 leading-snug text-orange-50">Recevez automatiquement vos rapports quotidiens ou horaires directement sur WhatsApp.</p>
+              <p className="text-[12px] mt-2 leading-snug text-white/90">Recevez automatiquement vos rapports quotidiens ou horaires directement sur WhatsApp.</p>
             </div>
           </div>
         </div>
 
         <div className="col-span-4 text-center">
-          <p className="text-[14px] font-medium text-left" style={{ color: ORANGE_DARK }}>ACCESSIBLE PARTOUT</p>
-          <h3 className="text-[22px] font-extrabold text-left mb-3 text-slate-900">Sur tous vos appareils</h3>
-          <div className="flex justify-around" style={{ color: ORANGE }}>
+          <p className="text-[14px] font-semibold text-left" style={{ color: ORANGE_LIGHT }}>ACCESSIBLE PARTOUT</p>
+          <h3 className="text-[22px] font-extrabold text-left mb-3 text-white">Sur tous vos appareils</h3>
+          <div className="flex justify-around" style={{ color: ORANGE_LIGHT }}>
             {[[Laptop, "Ordinateur"], [Tablet, "Tablette"], [Smartphone, "Mobile"]].map(([I, l]) => (
               <div key={l}>
-                <div className="w-[72px] h-[72px] rounded-2xl bg-orange-50 border border-orange-100 flex items-center justify-center mx-auto">
+                <div className="w-[72px] h-[72px] rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center mx-auto">
                   <I size={40} strokeWidth={1.5} />
                 </div>
-                <div className="text-[12px] text-slate-600 mt-2">{l}</div>
+                <div className="text-[12px] text-white/70 mt-2">{l}</div>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="col-span-3 rounded-2xl border border-orange-200 bg-orange-50 p-3">
+        <div className="col-span-3 rounded-2xl border border-[#f26522]/40 bg-white/[0.05] p-3">
           <div className="flex gap-2 items-start">
             <div className="w-10 h-10 rounded-lg flex items-center justify-center text-white shrink-0 shadow-md shadow-orange-500/30" style={{ background: ORANGE }}><ShieldCheck /></div>
             <div>
-              <div className="text-[11px] font-semibold" style={{ color: ORANGE_DARK }}>SOLUTION SÉCURISÉE</div>
-              <div className="text-[13px] font-bold leading-tight text-slate-900">pour le suivi des vos chiffres</div>
+              <div className="text-[11px] font-semibold" style={{ color: ORANGE_LIGHT }}>SOLUTION SÉCURISÉE</div>
+              <div className="text-[13px] font-bold leading-tight text-white">pour le suivi des vos chiffres</div>
             </div>
           </div>
-          <ul className="mt-3 space-y-1.5 text-[11px] text-slate-600">
+          <ul className="mt-3 space-y-1.5 text-[11px] text-white/75">
             {["Vos données restent sur votre serveur", "Accès local ou à distance sécurisé", "Analyse & Statéstiques en temp réel", "Une solution performante et fiable"].map((t) => (
-              <li key={t} className="flex gap-1.5"><Check size={14} className="shrink-0" style={{ color: ORANGE }} />{t}</li>
+              <li key={t} className="flex gap-1.5"><Check size={14} className="shrink-0" style={{ color: ORANGE_LIGHT }} />{t}</li>
             ))}
           </ul>
         </div>
