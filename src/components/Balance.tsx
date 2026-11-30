@@ -23,8 +23,8 @@ import integratedImage from "@/assets/71.jpeg";
 import fruitsImage from "@/assets/72.jpeg";
 import boucherieImage from "@/assets/73.jpeg";
 import poissonnerieImage from "@/assets/74.jpeg";
-import epicerieImage from "@/assets/76.jpeg";
-import rayonsImage from "@/assets/75.jpeg";
+import epicerieImage from "@/assets/75.jpeg";
+import rayonsImage from "@/assets/76.jpeg";
 import tbal from "@/assets/supportt.jpeg";
 
 const IMG = {
