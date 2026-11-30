@@ -120,13 +120,15 @@ export default function OraliPage() {
     <div className="min-h-screen w-full overflow-hidden bg-white pt-24 font-sans text-slate-900">
       {/* HERO */}
       <section className="relative isolate flex min-h-[390px] items-center overflow-hidden bg-slate-950 md:min-h-[490px]">
-        <div
-          className="absolute inset-0 scale-105 bg-cover bg-center blur-[2px]"
-         style={{ backgroundImage: `url(${heroImage})` }}
-          aria-hidden="true"
-        />
-        <div className="absolute inset-0 bg-slate-950/60" aria-hidden="true" />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/65 to-slate-950/15" aria-hidden="true" />
+    <div
+  className="absolute inset-0 bg-cover bg-center"
+  style={{ backgroundImage: `url(${heroImage})` }}
+  aria-hidden="true"
+/>
+<div
+  className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/15 to-transparent"
+  aria-hidden="true"
+/>        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/65 to-slate-950/15" aria-hidden="true" />
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 md:px-12 md:py-24 lg:px-16">
           <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-orange-500/10 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-orange-300 md:text-xs">
             <span className="h-2 w-2 rounded-full bg-orange-400" /> Caisses enregistreuses CSI
