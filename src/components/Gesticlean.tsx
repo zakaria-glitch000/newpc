@@ -1036,9 +1036,10 @@ export default function Gesticlean() {
             </h2>
 
             <p className="gc-services-intro">
-              Nous croyons en la force du capital humain. Notre équipe
-              talentueuse est le pilier de notre succès, apportant expertise,
-              passion et dévouement à chaque projet.
+               Chez PC MAROC, nous vous accompagnons à chaque étape pour
+              garantir une utilisation optimale de votre solution. Notre équipe
+              met son expertise à votre service pour simplifier votre quotidien
+              et développer votre activité.
             </p>
 
             <ul className="gc-accordion">

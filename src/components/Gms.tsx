@@ -121,11 +121,9 @@ const GmsCsiPage = () => {
             <div className="lg:col-span-6 text-center lg:text-left">
               <h2 className="text-5xl md:text-6xl font-black tracking-tight">
                 <span className="text-[#f26522]">GMS </span><br></br>{' '}
-                <span className="text-white">Back Office</span>
+                <span className="text-white">Back - Office</span>
               </h2>
-              <p className="text-2xl md:text-3xl font-extrabold text-[#ff8a1f] mt-1 tracking-wide">
-                ERP RESTAURATION
-              </p>
+            
               <p className="mt-4 text-lg font-semibold text-white">
                 Une solution complète, connectée à vos caisses CSI
               </p>

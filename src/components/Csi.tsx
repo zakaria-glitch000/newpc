@@ -1601,9 +1601,10 @@ export default function SolutionsRestauration() {
           <div className="ns-services-content">
             <span className="ns-pill">NOS SERVICES</span>
 
-            <h2>
-              Bien plus qu'un logiciel,
-              <span> un véritable accompagnement.</span>
+         <h2>
+              Les services PC MAROC,
+               plus qu'une{" "}
+              <span>simple hotline</span>
             </h2>
 
             <p className="ns-services-desc">

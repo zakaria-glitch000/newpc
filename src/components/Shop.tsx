@@ -50,7 +50,6 @@ import commercesImage from '@/assets/shoop.jpeg';
    (ex. '/innoshop', '/Innoshop', '/solutions/innoshop'...)
 ===================================================== */
 
-const INNOSHOP_LINK = '/innoshop';
 
 /* =====================================================
    IMAGES
@@ -324,6 +323,8 @@ const whyCards = [
 
 const trades = [
   {
+        link: '/Innoshop',
+
     img: IMAGES.supermarche,
     icon: <ShoppingBasket size={20} />,
     title: 'Supermarchés indépendants',
@@ -335,7 +336,8 @@ const trades = [
       'Rapports détaillés',
     ],
   },
-  {
+  {        link: '/Innob',
+
     img: IMAGES.boutique,
     icon: <Shirt size={20} />,
     title: 'Boutiques & prêt-à-porter',
@@ -347,7 +349,8 @@ const trades = [
       'Fidélité et promotions',
     ],
   },
-  {
+  {        link: '/Boul',
+
     img: IMAGES.boulangerie,
     icon: <Cake size={20} />,
     title: 'Boulangeries & pâtisseries',
@@ -359,7 +362,8 @@ const trades = [
       'Rapports de ventes détaillés',
     ],
   },
-  {
+  {        link: '/Innob',
+
     img: IMAGES.epicerie,
     icon: <Apple size={20} />,
     title: 'Épiceries & alimentation générale',
@@ -371,7 +375,8 @@ const trades = [
       'Rapports et statistiques',
     ],
   },
-  {
+  {        link: '/Innob',
+
     img: IMAGES.bazar,
     icon: <Sofa size={20} />,
     title: 'Bazar & maison',
@@ -383,7 +388,8 @@ const trades = [
       'Gestion des retours',
     ],
   },
-  {
+  {        link: '/Innob',
+
     img: IMAGES.parfumerie,
     icon: <Sparkles size={20} />,
     title: 'Parfumeries & cosmétiques',
@@ -395,7 +401,8 @@ const trades = [
       'Rapports par catégorie',
     ],
   },
-  {
+  {        link: '/Innob',
+
     img: IMAGES.librairie,
     icon: <BookOpen size={20} />,
     title: 'Librairies & papeteries',
@@ -407,7 +414,8 @@ const trades = [
       'Rapports détaillés',
     ],
   },
-  {
+  {        link: '/Innob',
+
     img: IMAGES.specialise,
     icon: <Settings size={20} />,
     title: 'Commerces spécialisés',
@@ -786,8 +794,8 @@ export default function InnoShop() {
           <div className="ns-trades-grid">
             {trades.map((trade) => (
               <a
-                href={INNOSHOP_LINK}
-                className="ns-trade"
+  href={trade.link}
+                  className="ns-trade"
                 key={trade.title}
                 aria-label={`Découvrir INNOSHOP pour ${trade.title}`}
                 style={{

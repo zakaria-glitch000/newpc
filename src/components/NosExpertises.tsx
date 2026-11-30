@@ -9,7 +9,6 @@ import spaImg from '../assets/abelle.jpeg';
 import devImg from '../assets/dv.jpeg';
 
 const expertisesData = [
-
   {
     id: 'commerce',
     title: 'Commerce',
@@ -28,7 +27,7 @@ const expertisesData = [
       </svg>
     )
   },
-    {
+  {
     id: 'restauration',
     title: 'Restauration',
     subtitle: 'Une solution complète pour gérer vos commandes, votre salle et votre cuisine en toute sérénité.',
@@ -115,7 +114,7 @@ const tabPulse = {
 const AUTO_DELAY = 5000;
 
 // Ordre d'affichage des onglets ET de la rotation automatique
-const ROTATION_ORDER = ['restauration','commerce', 'pressing', 'spa', 'dev'];
+const ROTATION_ORDER = ['restauration', 'commerce', 'pressing', 'spa', 'dev'];
 const orderedExpertises = ROTATION_ORDER.map((id) => expertisesData.find((item) => item.id === id));
 
 export default function NosExpertises() {
@@ -127,8 +126,7 @@ export default function NosExpertises() {
 
   const activeData = orderedExpertises.find((item) => item.id === activeTab) || orderedExpertises[0];
 
-  // Rotation automatique : commerce → restauration → pressing → spa → dev → commerce...
-  // Le timer redémarre à chaque changement d'onglet (clic manuel inclus)
+  // Rotation automatique : le timer redémarre à chaque changement d'onglet
   // et s'arrête quand la souris / le focus est sur la section.
   useEffect(() => {
     if (reduceMotion || isPaused) return undefined;
@@ -247,10 +245,14 @@ export default function NosExpertises() {
         <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-slate-50 to-transparent sm:hidden" />
       </div>
 
-      {/* BANNIÈRE */}
-      <div className="mx-auto max-w-6xl relative rounded-3xl overflow-hidden shadow-2xl bg-white border border-slate-100 min-h-[480px] flex items-center">
+      {/* BANNIÈRE : toute la carte est cliquable */}
+      <Link
+        to={activeData.linkUrl}
+        aria-label={`Découvrir la solution ${activeData.title}`}
+        className="group mx-auto max-w-6xl relative flex cursor-pointer items-center rounded-3xl overflow-hidden shadow-2xl bg-white border border-slate-100 min-h-[480px] transition-shadow duration-300 hover:shadow-orange-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
+      >
         {/* BACKGROUND IMAGE */}
-        <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 z-0 overflow-hidden">
           <motion.img
             key={activeData.id}
             src={activeData.bgImage}
@@ -258,7 +260,7 @@ export default function NosExpertises() {
             initial={reduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
-            className="w-full h-full object-cover object-right"
+            className="w-full h-full object-cover object-right transition-transform duration-500 group-hover:scale-[1.03]"
           />
         </div>
 
@@ -306,11 +308,8 @@ export default function NosExpertises() {
             ))}
           </ul>
 
-          {/* BOUTON CTA */}
-          <Link
-            to={activeData.linkUrl}
-            className="group inline-flex cursor-pointer items-center gap-3 px-7 py-3.5 rounded-full bg-orange-500 text-white font-semibold text-sm shadow-lg shadow-orange-500/30 hover:bg-orange-600 hover:shadow-orange-500/50 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
-          >
+          {/* BOUTON CTA : un <span> (pas un <Link>) car toute la carte est déjà un lien */}
+          <span className="inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-orange-500 text-white font-semibold text-sm shadow-lg shadow-orange-500/30 group-hover:bg-orange-600 group-hover:shadow-orange-500/50 transition-all">
             <span>Découvrir la solution</span>
             <motion.span
               aria-hidden="true"
@@ -319,9 +318,9 @@ export default function NosExpertises() {
             >
               →
             </motion.span>
-          </Link>
+          </span>
         </motion.div>
-      </div>
+      </Link>
     </section>
   );
 }

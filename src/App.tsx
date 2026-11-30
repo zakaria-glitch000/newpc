@@ -49,7 +49,9 @@ import Report from '@/components/Report';
 import Gesticlean from '@/components/Gesticlean';
 import Ebel from '@/components/Ebel';
 import Monnayeur from '@/components/Monnayeur';
-import Innob from '@/components/innob';
+import Innob from '@/components/Innob';
+import Boul from '@/components/Boul';
+
 
 // ============================================================
 // SCROLL TO TOP
@@ -268,8 +270,12 @@ function App() {
               element={<Monnayeur />}
             />
             <Route
-              path="/"
-              element={<Monnayeur />}
+              path="/Innob"
+              element={<Innob />}
+            />
+               <Route
+              path="/Boul"
+              element={<Boul />}
             />
             {/* SYSTÈMES DE CAISSE & POS */}
             <Route

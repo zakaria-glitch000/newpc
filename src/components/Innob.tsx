@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-import innoshopImage from '@/assets/inno.jpeg';
+import innoshopImage from '@/assets/boutiq.jpeg';
 
 /* =====================================================
     ANIMATIONS
