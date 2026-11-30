@@ -88,7 +88,6 @@ export default function Innoshop() {
       <section className="relative isolate overflow-hidden bg-[#0d0d0f] text-white">
         <div className="pointer-events-none absolute inset-0 -z-10">
           {/* swoosh orange */}
-          <div className="absolute -left-20 top-0 hidden h-full w-[45%] origin-top-left -skew-x-12 border-r-[10px] border-[#f26522] lg:block" />
           {/* lueurs */}
           <div className="absolute -right-24 top-10 h-80 w-80 rounded-full bg-[#f26522]/20 blur-[110px]" />
           <div className="absolute -bottom-24 left-1/3 h-72 w-72 rounded-full bg-[#ff8a1f]/15 blur-[110px]" />
@@ -198,20 +197,7 @@ export default function Innoshop() {
               </div>
             </div>
 
-            {/* badge flottant */}
-            <div className="absolute -top-5 right-3 hidden items-center gap-3 rounded-2xl bg-white p-3.5 shadow-xl shadow-black/30 sm:flex sm:-right-5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-[#f26522]">
-                <TrendingUp className="h-5 w-5" />
-              </span>
-              <div>
-                <strong className="block text-sm font-black text-[#0b1b3a]">
-                  Gestion optimisée
-                </strong>
-                <span className="text-xs text-slate-500">
-                  Votre activité sous contrôle
-                </span>
-              </div>
-            </div>
+          
           </motion.div>
         </div>
 

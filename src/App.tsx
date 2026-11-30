@@ -49,6 +49,7 @@ import Report from '@/components/Report';
 import Gesticlean from '@/components/Gesticlean';
 import Ebel from '@/components/Ebel';
 import Monnayeur from '@/components/Monnayeur';
+import Innob from '@/components/innob';
 
 // ============================================================
 // SCROLL TO TOP
@@ -264,6 +265,10 @@ function App() {
             />
      <Route
               path="/Monnayeur"
+              element={<Monnayeur />}
+            />
+            <Route
+              path="/"
               element={<Monnayeur />}
             />
             {/* SYSTÈMES DE CAISSE & POS */}

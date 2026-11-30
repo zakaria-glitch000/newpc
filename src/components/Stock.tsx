@@ -41,10 +41,10 @@ import c4 from "@/assets/c4.jpeg";
 import tpda from "@/assets/supportt.jpeg";
 
 import a1 from "@/assets/72.jpeg";
-import a2 from "@/assets/76.jpeg";
+import a2 from "@/assets/ep.jpeg";
 import a3 from "@/assets/73.jpeg";
 import a4 from "@/assets/75.jpeg";
-import a5 from "@/assets/74.jpeg";
+import a5 from "@/assets/commsp.jpeg";
 
 const steps = [
   {
