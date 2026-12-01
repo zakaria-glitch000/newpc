@@ -14,9 +14,8 @@ import {
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-/* Image du produit : caisse + monnayeur CashMag (sans les textes de l'affiche).
-   Mettez votre fichier dans src/assets et adaptez le nom si besoin. */
-import cashmagImage from '@/assets/cashmag.jpeg';
+
+import cashmagImage from '@/assets/monnaye.jpeg';
 
 /* =====================================================
     CONTACT
