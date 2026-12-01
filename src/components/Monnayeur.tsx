@@ -98,7 +98,6 @@ export default function CashMag() {
       <section className="relative isolate overflow-hidden bg-[#0d0d0f] text-white">
         <div className="pointer-events-none absolute inset-0 -z-10">
           {/* swoosh orange */}
-          <div className="absolute -left-20 top-0 hidden h-full w-[45%] origin-top-left -skew-x-12 border-r-[10px] border-[#f26522] lg:block" />
           {/* lueurs */}
           <div className="absolute -right-24 top-10 h-80 w-80 rounded-full bg-[#f26522]/20 blur-[110px]" />
           <div className="absolute -bottom-24 left-1/3 h-72 w-72 rounded-full bg-[#ff8a1f]/15 blur-[110px]" />
