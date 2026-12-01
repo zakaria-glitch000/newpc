@@ -362,7 +362,7 @@ const trades = [
       'Rapports de ventes détaillés',
     ],
   },
-  {        link: '/',
+  {        link: '/Epi',
 
     img: IMAGES.epicerie,
     icon: <Apple size={20} />,
@@ -375,7 +375,7 @@ const trades = [
       'Rapports et statistiques',
     ],
   },
-  {        link: '/',
+  {        link: '/Baz',
 
     img: IMAGES.bazar,
     icon: <Sofa size={20} />,
@@ -388,7 +388,7 @@ const trades = [
       'Gestion des retours',
     ],
   },
-  {        link: '/',
+  {        link: '/Parf',
 
     img: IMAGES.parfumerie,
     icon: <Sparkles size={20} />,
@@ -401,7 +401,7 @@ const trades = [
       'Rapports par catégorie',
     ],
   },
-  {        link: '/',
+  {        link: '/Lib',
 
     img: IMAGES.librairie,
     icon: <BookOpen size={20} />,
@@ -414,7 +414,7 @@ const trades = [
       'Rapports détaillés',
     ],
   },
-  {        link: '/',
+  {        link: '/Com',
 
     img: IMAGES.specialise,
     icon: <Settings size={20} />,
@@ -1011,8 +1011,8 @@ export default function InnoShop() {
             </span>
 
             <h2>
-              Bien plus qu'un logiciel,
-              <span> un véritable accompagnement.</span>
+              Les services PC MAROC,<br></br> plus qu'une 
+              <span>simple Hotline</span>
             </h2>
 
             <p className="ns-services-desc">
@@ -1047,10 +1047,10 @@ export default function InnoShop() {
 
                 {activeService === 0 && (
                   <div className="ns-service-body">
-                    Notre équipe vous accompagne dans le choix et la
-                    prise en main de votre solution. Nous analysons
-                    vos besoins afin de vous proposer les meilleures
-                    solutions et de former vos équipes à leur utilisation.
+                  Notre équipe est à même de vous accompagner dans
+                    votre projet. Écouter, détecter vos besoins et
+                    analyser pour vous proposer la meilleure solution
+                    en terme de délai et de budget.
                   </div>
                 )}
               </div>
@@ -1078,11 +1078,10 @@ export default function InnoShop() {
 
                 {activeService === 1 && (
                   <div className="ns-service-body">
-                    Nous assurons l'installation et le paramétrage
-                    de votre solution afin de vous permettre de
-                    démarrer dans les meilleures conditions.
-                    Notre équipe veille au bon fonctionnement de
-                    votre environnement de travail.
+                     PC MAROC dispose d’une équipe d’installation,
+                    chargée d’assurer un service de maintenance continu
+                    pour notre clientèle : service rapide, tranquillité
+                    d’esprit, disponibilité maximale.
                   </div>
                 )}
               </div>
@@ -1110,10 +1109,11 @@ export default function InnoShop() {
 
                 {activeService === 2 && (
                   <div className="ns-service-body">
-                    Notre support technique vous accompagne au quotidien
-                    pour répondre à vos questions, résoudre vos difficultés
-                    et vous aider à exploiter pleinement les fonctionnalités
-                    de votre solution.
+                  Le Support Technique de PC MAROC est un service
+                    qui vous permet d’être accompagné et initié à la
+                    bonne utilisation de votre solution beauté et
+                    bien-être de manière optimale et à chaque évolution
+                    de votre installation.
                   </div>
                 )}
               </div>

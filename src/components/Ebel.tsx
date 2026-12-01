@@ -265,6 +265,12 @@ const Icon = ({ name }) => {
 /* =====================================================
    DONNEES
 ===================================================== */
+const HERO_POINTS = [
+  "Gestion complète de votre salon",
+  "Planning et rendez-vous intelligents",
+  "Fidélisation et suivi des clients",
+];
+
 const FEATURES = [
   { icon: "calendar", label: "Planning et RDV" },
   { icon: "users", label: "Gestion des équipes" },
@@ -320,7 +326,7 @@ export default function Beaute() {
       <style>{MARQUEE_CSS}</style>
 
       {/* =====================================================
-          HERO — DESIGN SYSTEM PC MAROC
+          HERO — STYLE "DÉVELOPPEMENT SUR MESURE"
       ===================================================== */}
       <section
         id="accueil"
@@ -334,18 +340,14 @@ export default function Beaute() {
 
         <div className="eb-hero-container">
           <div className="eb-hero-content">
-
             <div className="eb-hero-badge">
               <span className="eb-hero-dot" />
               BEAUTÉ &amp; BIEN-ÊTRE
             </div>
 
             <h1>
-              LOGICIEL DE CAISSE POUR
-              <span>
-                SALONS DE COIFFURE
-              </span>
-              &amp; INSTITUTS DE BEAUTÉ
+              Logiciel de caisse pour salons de coiffure
+              <span>&amp; instituts de beauté.</span>
             </h1>
 
             <p>
@@ -355,28 +357,33 @@ export default function Beaute() {
               quotidienne de votre salon.
             </p>
 
+            <ul className="eb-hero-points">
+              {HERO_POINTS.map((t) => (
+                <li key={t}>
+                  <span className="eb-point-icon">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M5 12.5l4.5 4.5L19 7.5" />
+                    </svg>
+                  </span>
+                  {t}
+                </li>
+              ))}
+            </ul>
+
             <div className="eb-hero-actions">
               <a href="#demo" className="eb-btn-primary">
                 Demander une démo
                 <span>→</span>
               </a>
-            </div>
-
-            <div className="eb-hero-footer">
-              <span>
-                <span className="eb-footer-icon">✓</span>
-                Gestion complète de votre salon
-              </span>
-
-              <span>
-                <span className="eb-footer-icon">✓</span>
-                Planning et rendez-vous intelligents
-              </span>
-
-              <span>
-                <span className="eb-footer-icon">✓</span>
-                Fidélisation et suivi des clients
-              </span>
             </div>
           </div>
         </div>
@@ -570,9 +577,10 @@ export default function Beaute() {
             </h2>
 
             <p className="pc-services-desc">
-              Nous croyons en la force du capital humain. Notre équipe
-              talentueuse est le pilier de notre succès, apportant
-              expertise, passion et dévouement à chaque projet.
+                 Chez PC MAROC, nous vous accompagnons à chaque étape pour
+              garantir une utilisation optimale de votre solution. Notre équipe
+              met son expertise à votre service pour simplifier votre quotidien
+              et développer votre activité.
             </p>
 
             <div className="service-accordion">

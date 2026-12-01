@@ -136,16 +136,16 @@ export default function OraliPage() {
         <div className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
           <div className="max-w-4xl">
 
-            <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-blue-100 bg-white/90 px-4 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-blue-700 shadow-sm backdrop-blur-md sm:text-sm">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-orange-500" />
-              Balance connectée
-            </div>
+           <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-orange-100 bg-white/90 px-4 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-orange-600 shadow-sm backdrop-blur-md sm:text-sm">
+  <span className="h-2 w-2 animate-pulse rounded-full bg-orange-500" />
+  Balance connectée
+</div>
 
             <h1 className="max-w-4xl text-4xl font-black leading-[1.12] tracking-tight text-slate-900 sm:text-5xl md:text-6xl lg:text-7xl">
               Une pesée rapide
-              <span className="mt-3 block bg-gradient-to-r from-blue-600 via-sky-500 to-orange-500 bg-clip-text text-transparent">
-                et une gestion simplifiée.
-              </span>
+              <span className="mt-3 block bg-gradient-to-r from-orange-600 via-orange-500 to-amber-400 bg-clip-text text-transparent">
+  et une gestion simplifiée.
+</span>
             </h1>
 
             <p className="mt-7 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg sm:leading-9">

@@ -1602,7 +1602,7 @@ export default function SolutionsRestauration() {
             <span className="ns-pill">NOS SERVICES</span>
 
          <h2>
-              Les services PC MAROC,
+              Les services PC MAROC,<br></br>
                plus qu'une{" "}
               <span>simple hotline</span>
             </h2>
@@ -1638,10 +1638,10 @@ export default function SolutionsRestauration() {
 
                 {activeService === 0 && (
                   <div className="ns-service-body">
-                    Notre équipe vous accompagne dans le choix et la prise en
-                    main de votre solution. Nous analysons vos besoins afin de
-                    vous proposer les meilleures solutions et de former vos
-                    équipes à leur utilisation.
+                     Notre équipe est à même de vous accompagner dans
+                    votre projet. Écouter, détecter vos besoins et
+                    analyser pour vous proposer la meilleure solution
+                    en terme de délai et de budget.
                   </div>
                 )}
               </div>
@@ -1671,10 +1671,10 @@ export default function SolutionsRestauration() {
 
                 {activeService === 1 && (
                   <div className="ns-service-body">
-                    Nous assurons l'installation et le paramétrage de votre
-                    solution afin de vous permettre de démarrer dans les
-                    meilleures conditions. Notre équipe veille au bon
-                    fonctionnement de votre environnement de travail.
+                      PC MAROC dispose d’une équipe d’installation,
+                    chargée d’assurer un service de maintenance continu
+                    pour notre clientèle : service rapide, tranquillité
+                    d’esprit, disponibilité maximale.
                   </div>
                 )}
               </div>
@@ -1702,10 +1702,11 @@ export default function SolutionsRestauration() {
 
                 {activeService === 2 && (
                   <div className="ns-service-body">
-                    Notre support technique vous accompagne au quotidien pour
-                    répondre à vos questions, résoudre vos difficultés et vous
-                    aider à exploiter pleinement les fonctionnalités de votre
-                    solution.
+                      Le Support Technique de PC MAROC est un service
+                    qui vous permet d’être accompagné et initié à la
+                    bonne utilisation de votre solution beauté et
+                    bien-être de manière optimale et à chaque évolution
+                    de votre installation.
                   </div>
                 )}
               </div>

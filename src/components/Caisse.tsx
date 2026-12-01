@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import {
   Tv, ShieldCheck, Gauge, Layers, Maximize, Wrench, Utensils,
   LayoutGrid, Soup, Tag, Users, BarChart3, Printer, Share2,
-  Settings, Store, Headphones, ChevronRight, ArrowRight, Plus, Minus,
+  Settings, Store, Headphones, ChevronRight, ArrowRight,
   KeyRound, CreditCard, Fingerprint, Monitor, PanelTop,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -30,7 +30,7 @@ type Product = {
 };
 
 const products: Product[] = [
- 
+
   {
     name: 'CSI LAW 12',
     tagline: 'Compacte et efficace',
@@ -51,7 +51,7 @@ const products: Product[] = [
       { icon: <Monitor className="h-4 w-4" />, title: 'Écran client / Afficheur', description: 'Double écran pour affichage des prix et offres' },
     ],
   },
-   {
+  {
     name: 'CSI TF-15',
     tagline: 'La performance au quotidien',
     description:
@@ -94,19 +94,12 @@ const features = [
   { icon: <Store className="h-5 w-5" />, title: 'Adaptée à plusieurs secteurs', description: 'Restauration, cafés, bars, commerces de proximité et retail.' },
 ];
 
-const accompagnement = [
-  {
-    title: 'Conseil et formation',
-    text: 'Notre équipe vous accompagne dans le choix et la prise en main de votre solution. Nous analysons vos besoins afin de vous proposer les meilleures solutions et de former vos équipes à leur utilisation.',
-  },
-  {
-    title: 'Installation et paramétrage',
-    text: 'Nos techniciens installent votre matériel, configurent le logiciel selon votre activité et connectent vos périphériques pour une mise en service rapide et sans surprise.',
-  },
-  {
-    title: 'Support technique',
-    text: 'Une assistance réactive et un suivi régulier pour garantir la continuité de votre activité, avec maintenance et interventions en cas de besoin.',
-  },
+/* 4 cartes de la section « Notre accompagnement » */
+const accompagnementItems = [
+  { icon: <Wrench className="h-6 w-6" />, title: 'Installation et paramétrage', text: 'Par nos techniciens' },
+  { icon: <Users className="h-6 w-6" />, title: 'Formation des équipes', text: 'Utilisation simple et rapide' },
+  { icon: <Headphones className="h-6 w-6" />, title: 'Assistance technique', text: 'À distance ou sur site' },
+  { icon: <Settings className="h-6 w-6" />, title: 'Suivi et maintenance', text: 'Pour une utilisation en toute sérénité' },
 ];
 
 const supportItems: SupportItemProps[] = [
@@ -120,15 +113,16 @@ export default function OraliPage() {
     <div className="min-h-screen w-full overflow-hidden bg-white pt-24 font-sans text-slate-900">
       {/* HERO */}
       <section className="relative isolate flex min-h-[390px] items-center overflow-hidden bg-slate-950 md:min-h-[490px]">
-    <div
-  className="absolute inset-0 bg-cover bg-center"
-  style={{ backgroundImage: `url(${heroImage})` }}
-  aria-hidden="true"
-/>
-<div
-  className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/15 to-transparent"
-  aria-hidden="true"
-/>        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/65 to-slate-950/15" aria-hidden="true" />
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${heroImage})` }}
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/15 to-transparent"
+          aria-hidden="true"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/65 to-slate-950/15" aria-hidden="true" />
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 md:px-12 md:py-24 lg:px-16">
           <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-orange-500/10 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-orange-300 md:text-xs">
             <span className="h-2 w-2 rounded-full bg-orange-400" /> Caisses enregistreuses CSI
@@ -343,106 +337,83 @@ function SupportItem({ icon, title, description }: SupportItemProps) {
 }
 
 /* =====================================================
-   ACCOMPAGNEMENT (image + accordéon)
+   NOTRE ACCOMPAGNEMENT (image + formes + 4 cartes)
 ===================================================== */
 
+const ACC_CSS = `
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+.acc-section, .acc-section * { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+`;
+
 function AccompagnementSection() {
-  const [open, setOpen] = useState(0);
-
   return (
-    <section className="relative isolate overflow-hidden bg-slate-50">
-      <div className="pointer-events-none absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-orange-200/40 blur-3xl" aria-hidden="true" />
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 md:px-12 md:py-24 lg:grid-cols-2 lg:gap-16 lg:px-16">
-        {/* Visuel */}
-        <div className="relative mx-auto w-full max-w-lg">
-          <div className="rounded-[2rem] bg-white p-2 shadow-[0_20px_60px_-15px_rgba(249,115,22,0.35)] ring-1 ring-slate-200">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-slate-100">
-              <img src={tca} alt="Notre accompagnement" className="absolute inset-0 h-full w-full object-cover" />
-              <div
-                className="absolute right-0 top-0 h-3/5 w-1/5 bg-orange-600"
-                style={{ clipPath: 'polygon(45% 0, 100% 0, 100% 100%, 0 100%)' }}
-                aria-hidden="true"
-              />
-              <div
-                className="absolute bottom-0 left-0 h-2/5 w-1/4 bg-indigo-800"
-                style={{ clipPath: 'polygon(0 0, 100% 100%, 0 100%)' }}
-                aria-hidden="true"
-              />
-              <div className="absolute inset-x-4 bottom-4 flex items-center gap-4 rounded-2xl bg-white/90 p-4 shadow-lg backdrop-blur">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
-                  <Headphones className="h-6 w-6" />
-                </span>
-                <div>
-                  <p className="text-sm font-extrabold text-slate-900">PC MAROC</p>
-                  <p className="text-xs text-slate-500">À vos côtés à chaque étape</p>
-                </div>
-              </div>
-            </div>
+    <section className="acc-section bg-white py-12 sm:py-16">
+      <style>{ACC_CSS}</style>
+
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-12 lg:px-16">
+        <div className="grid overflow-hidden border border-slate-200 bg-white lg:grid-cols-[1.05fr_1fr]">
+          {/* IMAGE + FORMES */}
+          <div className="relative min-h-[300px] overflow-hidden bg-slate-100 sm:min-h-[380px] lg:min-h-[470px]">
+            {/* forme orange (derrière) */}
+            <div className="absolute inset-y-0 right-0 hidden w-[22%] bg-[#ea6a0a] lg:block" />
+
+            {/* image */}
+            <img
+              src={tca}
+              alt="Notre accompagnement"
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover lg:[clip-path:polygon(0_0,93%_0,100%_100%,0_100%)]"
+            />
+
+            {/* triangle bleu en bas à gauche */}
+            <div className="absolute bottom-0 left-0 h-[42%] w-[16%] bg-[#3b4f9a] [clip-path:polygon(0_0,100%_100%,0_100%)]" />
+
+            {/* barre orange en bas */}
+            <div className="absolute inset-x-0 bottom-0 h-1.5 bg-orange-500" />
           </div>
-        </div>
 
-        {/* Texte + accordéon */}
-        <div>
-          <span className="inline-block rounded-full border border-orange-200 bg-orange-50 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.2em] text-orange-600">
-            Notre accompagnement
-          </span>
-          <h2 className="mt-5 text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl md:text-5xl">
-            Bien plus qu'un logiciel,{' '}
-            <span className="text-orange-600">un véritable accompagnement.</span>
-          </h2>
-          <p className="mt-5 max-w-xl text-sm leading-7 text-slate-600">
-            Chez PC MAROC, nous vous accompagnons à chaque étape pour garantir une utilisation optimale de votre solution.
-            Notre équipe met son expertise à votre service pour simplifier votre quotidien et développer votre activité.
-          </p>
+          {/* CONTENU */}
+          <div className="flex flex-col justify-center px-6 py-10 sm:px-10 lg:px-12">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-orange-600">
+              Notre accompagnement
+            </p>
 
-          <div className="mt-8 space-y-3">
-            {accompagnement.map((item, i) => {
-              const isOpen = open === i;
-              return (
+            <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-[#0b1220] sm:text-4xl">
+              Installation, formation et support
+            </h2>
+
+            <p className="mt-4 max-w-md text-[15px] leading-7 text-slate-500">
+              Notre équipe technique vous accompagne à chaque étape pour une
+              mise en service rapide et une utilisation en toute sérénité.
+            </p>
+
+            {/* 4 cartes */}
+            <div className="mt-7 grid border-l border-t border-slate-200 sm:grid-cols-2">
+              {accompagnementItems.map(({ icon, title, text }) => (
                 <div
-                  key={item.title}
-                  className={`rounded-2xl border bg-white transition duration-200 ${
-                    isOpen ? 'border-orange-300 shadow-lg shadow-orange-100' : 'border-slate-200'
-                  }`}
+                  key={title}
+                  className="flex items-start gap-3.5 border-b border-r border-slate-200 p-5"
                 >
-                  <button
-                    type="button"
-                    onClick={() => setOpen(isOpen ? -1 : i)}
-                    aria-expanded={isOpen}
-                    className="flex w-full items-center gap-4 p-4 text-left"
-                  >
-                    <span
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold ${
-                        isOpen ? 'bg-orange-500 text-white' : 'bg-orange-50 text-orange-600'
-                      }`}
-                    >
-                      0{i + 1}
-                    </span>
-                    <span className={`flex-1 text-sm font-bold ${isOpen ? 'text-orange-600' : 'text-slate-900'}`}>
-                      {item.title}
-                    </span>
-                    <span
-                      className={`flex h-8 w-8 items-center justify-center rounded-lg ${
-                        isOpen ? 'bg-orange-500 text-white' : 'bg-slate-50 text-slate-900'
-                      }`}
-                    >
-                      {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-                    </span>
-                  </button>
-                  {isOpen && (
-                    <p className="px-4 pb-5 pl-[4.5rem] pr-8 text-sm leading-7 text-slate-500">{item.text}</p>
-                  )}
+                  <span className="mt-0.5 shrink-0 text-orange-600 [&>svg]:h-6 [&>svg]:w-6 [&>svg]:stroke-[1.7]">
+                    {icon}
+                  </span>
+                  <div>
+                    <p className="text-sm font-bold leading-snug text-[#0b1220]">{title}</p>
+                    <p className="mt-1 text-[13px] leading-snug text-slate-500">{text}</p>
+                  </div>
                 </div>
-              );
-            })}
-          </div>
+              ))}
+            </div>
 
-          <Link
-            to="/#contact"
-            className="mt-8 inline-flex items-center gap-3 rounded-xl bg-slate-900 px-6 py-4 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-slate-800"
-          >
-            Besoin d'accompagnement ? <ArrowRight className="h-4 w-4" />
-          </Link>
+            {/* bouton noir */}
+            <Link
+              to="/#contact"
+              className="group mt-8 inline-flex w-fit items-center gap-3 bg-[#0b1220] px-6 py-4 text-sm font-bold uppercase tracking-wide text-white transition-colors duration-300 hover:bg-orange-500 focus:outline-none focus:ring-4 focus:ring-orange-200"
+            >
+              Demander une démonstration
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+          </div>
         </div>
       </div>
     </section>

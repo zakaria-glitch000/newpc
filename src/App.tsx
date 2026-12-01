@@ -51,6 +51,11 @@ import Ebel from '@/components/Ebel';
 import Monnayeur from '@/components/Monnayeur';
 import Innob from '@/components/Innob';
 import Boul from '@/components/Boul';
+import Epi from '@/components/Epi';
+import Baz from '@/components/Baz';
+import Parf from '@/components/Parf';
+import Lib from '@/components/Lib';
+import Com from '@/components/Com';
 
 
 // ============================================================
@@ -273,9 +278,29 @@ function App() {
               path="/Innob"
               element={<Innob />}
             />
+              <Route
+              path="/Lib"
+              element={<Lib />}
+            />
+               <Route
+              path="/Parf"
+              element={<Parf />}
+            />
+                <Route
+              path="/Com"
+              element={<Com />}
+            />
                <Route
               path="/Boul"
               element={<Boul />}
+            />
+                   <Route
+              path="/Baz"
+              element={<Baz />}
+            />
+                   <Route
+              path="/Epi"
+              element={<Epi />}
             />
             {/* SYSTÈMES DE CAISSE & POS */}
             <Route

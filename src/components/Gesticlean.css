@@ -1,5 +1,4 @@
-
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap");
 
 /* =====================================================
    PC MAROC — DESIGN SYSTEM
@@ -100,7 +99,7 @@
 }
 
 /* =====================================================
-   HERO
+   HERO — STYLE "DÉVELOPPEMENT SUR MESURE" (Inter)
 ===================================================== */
 
 .gc-hero {
@@ -115,6 +114,7 @@
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
+  font-family: "Inter", system-ui, sans-serif;
 }
 
 .gc-hero-overlay {
@@ -178,16 +178,16 @@
 .gc-hero-badge {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   margin-bottom: 28px;
-  padding: 11px 18px;
+  padding: 9px 16px;
   border: 1px solid #ffedd5;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.9);
   color: #c2410c;
   font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.15em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
   backdrop-filter: blur(12px);
 }
@@ -209,18 +209,19 @@
 }
 
 .gc-hero h1 {
-  max-width: 850px;
+  max-width: 820px;
   margin: 0;
   color: var(--gc-navy);
-  font-size: clamp(38px, 5.5vw, 68px);
-  font-weight: 900;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: clamp(38px, 5.4vw, 68px);
+  font-weight: 700;
   line-height: 1.12;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
 }
 
 .gc-hero h1 span {
   display: block;
-  margin-top: 8px;
+  margin-top: 4px;
   background: linear-gradient(90deg, #f59e0b, #f97316, #d97706);
   background-clip: text;
   -webkit-background-clip: text;
@@ -228,18 +229,53 @@
 }
 
 .gc-hero-content > p {
-  max-width: 680px;
+  max-width: 640px;
   margin: 26px 0 0;
   color: #475569;
-  font-size: 17px;
-  line-height: 1.9;
+  font-size: 16.5px;
+  font-weight: 400;
+  line-height: 1.95;
+}
+
+/* Points avec icône check */
+.gc-hero-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 28px;
+  max-width: 640px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gc-hero-points li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.gc-point-icon {
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #fdba74;
+  border-radius: 50%;
+  background: var(--gc-orange-light);
+  color: var(--gc-orange-dark);
 }
 
 .gc-hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin-top: 34px;
+  margin-top: 30px;
 }
 
 .gc-btn-primary {
@@ -253,7 +289,7 @@
   background: var(--gc-orange-dark);
   color: #fff;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
   text-decoration: none;
   box-shadow: 0 8px 20px rgba(234, 88, 12, 0.2);
   transition: all 0.3s ease;
@@ -272,29 +308,6 @@
 
 .gc-btn-primary:hover span {
   transform: translateX(5px);
-}
-
-.gc-hero-footer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px 25px;
-  margin-top: 32px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(148, 163, 184, 0.3);
-}
-
-.gc-hero-footer > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  color: #64748b;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.gc-hero-footer b {
-  color: var(--gc-orange-dark);
-  font-size: 16px;
 }
 
 .gc-hero-floating {
@@ -755,12 +768,12 @@
   }
 
   .gc-hero-overlay {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, .91),
-    rgba(255, 255, 255, .78)
-  );
-}
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .91),
+      rgba(255, 255, 255, .78)
+    );
+  }
 
   .gc-hero-container {
     padding: 65px 22px;
@@ -775,12 +788,19 @@
   .gc-hero h1 {
     font-size: clamp(34px, 9vw, 43px);
     line-height: 1.17;
+    letter-spacing: -0.03em;
   }
 
   .gc-hero-content > p {
     margin-top: 20px;
     font-size: 14px;
     line-height: 1.85;
+  }
+
+  .gc-hero-points {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 22px;
   }
 
   .gc-hero-actions {
@@ -790,13 +810,6 @@
   .gc-btn-primary {
     width: 100%;
     min-height: 53px;
-  }
-
-  .gc-hero-footer {
-    flex-direction: column;
-    gap: 13px;
-    margin-top: 25px;
-    padding-top: 20px;
   }
 
   .gc-hero-floating {
@@ -955,6 +968,7 @@
     transparent 45%
   );
 }
+
 .page.gesticlean .gc-hero-container {
   max-width: 1320px;
   padding: 90px 45px;
@@ -968,14 +982,15 @@
 }
 
 .page.gesticlean .gc-hero h1 {
-  font-size: clamp(42px, 5.4vw, 72px);
+  font-size: clamp(40px, 5.4vw, 70px);
+  font-weight: 700;
   line-height: 1.12;
-  letter-spacing: -.05em;
+  letter-spacing: -.035em;
 }
 
 .page.gesticlean .gc-hero-content > p {
   color: #475569;
-  font-size: 16px;
+  font-size: 16.5px;
   line-height: 1.95;
 }
 
@@ -1102,20 +1117,21 @@
     background-position: 65% center;
   }
 
-.page.gesticlean .gc-hero-overlay {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, .92) 0%,
-    rgba(255, 255, 255, .82) 65%,
-    rgba(255, 255, 255, .70) 100%
-  );
-}
+  .page.gesticlean .gc-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .92) 0%,
+      rgba(255, 255, 255, .82) 65%,
+      rgba(255, 255, 255, .70) 100%
+    );
+  }
+
   .page.gesticlean .gc-hero-container {
     padding: 65px 22px;
   }
 
   .page.gesticlean .gc-hero h1 {
-    font-size: clamp(35px, 9vw, 44px);
+    font-size: clamp(34px, 9vw, 43px);
   }
 
   .page.gesticlean .gc-hero-content > p {

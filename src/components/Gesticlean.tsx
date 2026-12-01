@@ -35,6 +35,12 @@ const DEVICES = [
   { src: device6, alt: "Périphérique 6" },
 ];
 
+const HERO_POINTS = [
+  "Gestion des commandes",
+  "Suivi clientèle",
+  "Connexion convoyeur",
+];
+
 const SERVICES = [
   {
     title: "Conseil et Formation",
@@ -808,7 +814,7 @@ export default function Gesticlean() {
       <style>{MARQUEE_CSS}</style>
       <style>{CONNECT_CSS}</style>
 
-      {/* HERO */}
+      {/* HERO — STYLE "DÉVELOPPEMENT SUR MESURE" */}
       <section
         className="gc-hero"
         style={{ backgroundImage: `url(${heroImg})` }}
@@ -825,9 +831,8 @@ export default function Gesticlean() {
             </div>
 
             <h1>
-              SOLUTION LOGICIELLE
-              <span> POUR PRESSING</span>
-              &amp; BLANCHISSERIE
+              Solution logicielle
+              <span>pour pressing &amp; blanchisserie.</span>
             </h1>
 
             <p>
@@ -837,28 +842,33 @@ export default function Gesticlean() {
               organisation quotidienne.
             </p>
 
+            <ul className="gc-hero-points">
+              {HERO_POINTS.map((t) => (
+                <li key={t}>
+                  <span className="gc-point-icon">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M5 12.5l4.5 4.5L19 7.5" />
+                    </svg>
+                  </span>
+                  {t}
+                </li>
+              ))}
+            </ul>
+
             <div className="gc-hero-actions">
               <a href="#gc-services" className="gc-btn-primary">
                 Découvrir nos services
                 <span>→</span>
               </a>
-            </div>
-
-            <div className="gc-hero-footer">
-              <span>
-                <b>✓</b>
-                Gestion des commandes
-              </span>
-
-              <span>
-                <b>✓</b>
-                Suivi clientèle
-              </span>
-
-              <span>
-                <b>✓</b>
-                Connexion convoyeur
-              </span>
             </div>
           </div>
         </div>
