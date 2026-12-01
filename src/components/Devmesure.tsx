@@ -177,7 +177,7 @@ export default function DeveloppementSurMesure() {
       ===================================================== */}
       <section
         id="accueil"
-        className="relative isolate flex min-h-[680px] items-center overflow-hidden bg-gradient-to-br from-white via-slate-50 to-orange-50 pt-24 sm:min-h-[740px]"
+        className="relative isolate flex min-h-[680px] items-center overflow-hidden bg-gradient-to-br from-white via-slate-0 to-orange-50 pt-24 sm:min-h-[740px]"
       >
         {/* Image de fond — visible et nette */}
         <div className="absolute inset-0 -z-30 overflow-hidden">
@@ -189,7 +189,7 @@ export default function DeveloppementSurMesure() {
         </div>
 
         {/* Voile gris clair semi-transparent */}
-        <div className="absolute inset-0 -z-20 bg-gradient-to-r from-white/95 via-white/80 to-white/35" />
+        <div className="absolute inset-0 -z-20 bg-gradient-to-r from-white/25 via-white/30 to-white/15" />
 
         {/* Dégradé léger en bas */}
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-slate-100/70 via-transparent to-white/10" />
