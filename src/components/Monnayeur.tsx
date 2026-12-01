@@ -413,13 +413,12 @@ export default function CashMag() {
               </p>
 
               <h2 className="mt-3 text-3xl font-black leading-tight text-[#111113] sm:text-4xl">
-                Un accompagnement complet pour votre monnayeur
+               Installation, formation et support
               </h2>
 
               <p className="mt-4 text-sm leading-7 text-slate-600">
-                Notre équipe vous accompagne dans l'installation,
-                la configuration et l'utilisation de votre monnayeur
-                CashMag pour garantir un encaissement fiable et sécurisé.
+              Notre équipe technique vous accompagne à chaque étape pour une
+              mise en service rapide et une utilisation en toute sérénité.
               </p>
 
               {/* SERVICES */}
@@ -468,7 +467,7 @@ export default function CashMag() {
                 href={CONTACT_LINK}
                 className="mt-8 inline-flex w-fit items-center gap-3 rounded-xl bg-[#f26522] px-6 py-4 text-sm font-bold text-white transition hover:bg-[#d95316]"
               >
-                Contacter notre équipe
+                Demander une démonstration
                 <ArrowRight size={18} />
               </a>
 

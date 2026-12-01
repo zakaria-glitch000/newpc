@@ -212,13 +212,12 @@ export default function DeveloppementSurMesure() {
               </span>
             </h1>
 
-            <p className="mt-7 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg sm:leading-9">
-              Nous concevons et développons des solutions logicielles sur
-              mesure pour répondre précisément à vos besoins de gestion,
-              d’encaissement et de pilotage. Des outils performants,
-              intuitifs et adaptés à votre activité.
-            </p>
-
+      <p className="mt-7 max-w-2xl text-base font-medium leading-8 text-black sm:text-lg sm:leading-9">
+  Nous concevons et développons des solutions logicielles sur
+  mesure pour répondre précisément à vos besoins de gestion,
+  d’encaissement et de pilotage. Des outils performants,
+  intuitifs et adaptés à votre activité.
+</p>
             <div className="mt-8 grid max-w-2xl grid-cols-1 gap-3 sm:grid-cols-2">
               {[
                 'Des logiciels adaptés à votre métier',
