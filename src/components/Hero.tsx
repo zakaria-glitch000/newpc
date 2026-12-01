@@ -7,7 +7,7 @@ import {
   CheckCircle2,
   MessageCircle,
 } from 'lucide-react';
-import heroImage from '@/assets/her.jpeg'; // Hna dir la photo dyal l-POS terminal (arrière-plan)
+import heroImage from '@/assets/img.jpeg'; 
 
 // Les 3 points clés dyal l-Hero (Style image)
 const heroHighlights = [
