@@ -1,4 +1,3 @@
-
 import { useEffect, useState, useCallback, useRef } from 'react';
 import type { MouseEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -157,6 +156,26 @@ export function Header() {
   const navigate = useNavigate();
 
   // ======================================================
+  // SCROLL VERS UN HASH (#Devmesure, #contact, ...)
+  // ======================================================
+
+  const scrollToHash = useCallback((rawHash: string): boolean => {
+    const id = decodeURIComponent(rawHash.replace(/^#/, ''));
+    if (!id) return false;
+
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+      return true;
+    }
+
+    return false;
+  }, []);
+
+  // ======================================================
   // FERMER LE DROPDOWN EN CLIQUANT À L'EXTÉRIEUR
   // ======================================================
 
@@ -204,31 +223,40 @@ export function Header() {
   }, [mobileOpen]);
 
   // ======================================================
-  // GÉRER LES ANCRES APRÈS NAVIGATION
+  // GÉRER LES ANCRES APRÈS NAVIGATION VERS '/'
   // ======================================================
 
   useEffect(() => {
     if (!pendingHash || location.pathname !== '/') return;
 
     const hash = pendingHash;
+    let attempts = 0;
+    let intervalId: number | undefined;
 
-    const timer = window.setTimeout(() => {
-      const element = document.getElementById(
-        decodeURIComponent(hash.replace(/^#/, ''))
-      );
-
-      if (element) {
-        element.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start',
-        });
+    const tryScroll = () => {
+      attempts += 1;
+      if (scrollToHash(hash) || attempts >= 15) {
+        setPendingHash('');
+        if (intervalId) {
+          window.clearInterval(intervalId);
+        }
       }
+    };
 
-      setPendingHash('');
-    }, 150);
+    const startTimer = window.setTimeout(() => {
+      tryScroll();
+      if (attempts < 15) {
+        intervalId = window.setInterval(tryScroll, 100);
+      }
+    }, 80);
 
-    return () => window.clearTimeout(timer);
-  }, [location.pathname, pendingHash]);
+    return () => {
+      window.clearTimeout(startTimer);
+      if (intervalId) {
+        window.clearInterval(intervalId);
+      }
+    };
+  }, [location.pathname, pendingHash, scrollToHash]);
 
   // ======================================================
   // NAVIGATION GÉNÉRALE
@@ -254,16 +282,8 @@ export function Header() {
 
           if (path === '' || path === '/') {
             if (location.pathname === '/') {
-              const element = document.getElementById(
-                decodeURIComponent(hash)
-              );
-
-              if (element) {
-                element.scrollIntoView({
-                  behavior: 'smooth',
-                  block: 'start',
-                });
-              } else {
+              const found = scrollToHash(hash);
+              if (!found) {
                 setPendingHash(`#${hash}`);
               }
             } else {
@@ -284,7 +304,7 @@ export function Header() {
 
       navigate(href);
     },
-    [location.pathname, navigate]
+    [location.pathname, navigate, scrollToHash]
   );
 
   // ======================================================
@@ -371,9 +391,6 @@ export function Header() {
                   link.label === 'Type de Commerce';
 
                 const hasDropdown = linksWithDropdown.includes(link.label);
-
-                const isAfterDeveloppement =
-                  link.label === 'Développement';
 
                 if (isCommerce) {
                   return (
@@ -516,29 +533,21 @@ export function Header() {
                 }
 
                 return (
-                  <div
+                  <a
                     key={link.href}
-                    className="flex items-center gap-8"
+                    href={link.href}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      handleNavigation(link.href);
+                    }}
+                    className="flex items-center gap-1.5 text-sm font-semibold text-gray-900 transition-colors hover:text-[#f96302]"
                   >
-                    <a
-                      href={link.href}
-                      onClick={(event) => {
-                        event.preventDefault();
-                        handleNavigation(link.href);
-                      }}
-                      className="flex items-center gap-1.5 text-sm font-semibold text-gray-900 transition-colors hover:text-[#f96302]"
-                    >
-                      {link.label}
+                    {link.label}
 
-                      {hasDropdown && (
-                        <ChevronDown className="h-4 w-4 text-gray-500" />
-                      )}
-                    </a>
-
-                    {isAfterDeveloppement && (
-                      <div className="h-5 w-px bg-gray-300" />
+                    {hasDropdown && (
+                      <ChevronDown className="h-4 w-4 text-gray-500" />
                     )}
-                  </div>
+                  </a>
                 );
               })}
             </nav>
@@ -830,10 +839,9 @@ export function Header() {
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
           fill="currentColor"
-          className="h-7 w-7 transition-transform duration-300 group-hover:rotate-[-8deg]"
-          aria-hidden="true"
+          className="h-7 w-7 transition-transform duration-300 group-hover:scale-110"
         >
-          <path d="M20.52 3.48A11.78 11.78 0 0 0 12.12 0C5.57 0 .24 5.33.24 11.88c0 2.1.55 4.15 1.6 5.96L.14 24l6.31-1.65a11.86 11.86 0 0 0 5.67 1.44h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.24-6.15-3.49-8.43ZM12.13 21.8a9.88 9.88 0 0 1-5.03-1.37l-.36-.21-3.75.98 1-3.65-.23-.38a9.87 9.87 0 1 1 8.37 4.63Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.46-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.48.71.3 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z" />
+          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.457 3.477 1.328 4.992L2 22l5.188-1.359c1.461.797 3.109 1.219 4.844 1.219 5.516 0 9.969-4.453 9.969-9.969 0-2.664-1.039-5.172-2.922-7.055C17.203 3.039 14.695 2 12.031 2zm0 18.219c-1.547 0-3.063-.414-4.391-1.203l-.313-.188-3.078.813.82-3-.203-.328c-.867-1.375-1.328-2.969-1.328-4.609 0-4.578 3.719-8.297 8.297-8.297 2.219 0 4.305.867 5.875 2.438 1.563 1.563 2.43 3.648 2.43 5.867 0 4.578-3.719 8.273-8.273 8.273zm4.547-6.219c-.25-.125-1.477-.727-1.703-.813-.227-.086-.391-.125-.555.125-.164.25-.641.813-.789.977-.141.164-.289.188-.539.063-.25-.125-1.055-.391-2.008-1.242-.742-.664-1.242-1.484-1.391-1.734-.141-.25-.016-.383.109-.508.117-.117.25-.289.375-.438.125-.141.164-.25.25-.414.086-.164.047-.313-.016-.438-.063-.125-.555-1.336-.758-1.828-.203-.484-.406-.414-.555-.422-.141-.008-.313-.008-.477-.008s-.438.063-.664.313c-.227.25-.867.844-.867 2.063s.891 2.391 1.016 2.555c.125.164 1.75 2.672 4.242 3.75.594.258 1.055.406 1.414.523.594.188 1.133.164 1.563.102.477-.07 1.477-.602 1.68-1.188.211-.586.211-1.086.148-1.188-.063-.102-.227-.164-.477-.289z" />
         </svg>
       </a>
     </>

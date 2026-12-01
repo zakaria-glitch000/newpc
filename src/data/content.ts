@@ -39,7 +39,7 @@ export const NAV_LINKS = [
   { label: 'Accueil', href: '/#home' },
   { label: 'Type de Commerce', href: '/#NosExpertises' },
   { label: 'Produit', href: '/#Produit' },
-  { label: 'Développement', href: '/#developpement' },
+  { label: 'Développement', href: '/Devmesure' },
   { label: 'Service', href: '/#services' },
   { label: 'À propos', href: '/#About' },
   { label: 'Contact', href: '/#contact' },

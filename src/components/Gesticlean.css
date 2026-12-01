@@ -643,14 +643,13 @@
 }
 
 .gc-services-text h2 {
-  margin: 0 0 20px;
+  margin: 23px 0 18px;
   color: var(--gc-navy);
-  font-size: clamp(27px, 3vw, 38px);
+  font-size: clamp(29px, 3.2vw, 43px);
   font-weight: 900;
-  line-height: 1.25;
-  letter-spacing: -0.035em;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
 }
-
 .gc-services-text h2 span {
   color: var(--gc-orange);
 }

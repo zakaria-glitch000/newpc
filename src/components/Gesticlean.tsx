@@ -1037,48 +1037,57 @@ export default function Gesticlean() {
             />
           </div>
 
-          <div className="gc-services-text">
-            <span className="gc-eyebrow">NOS SERVICES</span>
+         <div className="gc-services-text">
+  <span className="gc-eyebrow">NOS SERVICES</span>
 
-            <h2>
-              Les services PC MAROC, plus qu'une{" "}
-              <span>simple hotline</span>
-            </h2>
+  <h2>
+    Les services PC MAROC,
+    <br />
+    plus qu'une
+    <br />
+    <span>simple Hotline</span>
+  </h2>
 
-            <p className="gc-services-intro">
-               Chez PC MAROC, nous vous accompagnons à chaque étape pour
-              garantir une utilisation optimale de votre solution. Notre équipe
-              met son expertise à votre service pour simplifier votre quotidien
-              et développer votre activité.
-            </p>
+  <p className="gc-services-intro">
+    Chez PC MAROC, nous vous accompagnons à chaque étape pour garantir
+    une utilisation optimale de votre solution. Notre équipe met son
+    expertise à votre service pour simplifier votre quotidien et
+    développer votre activité.
+  </p>
 
-            <ul className="gc-accordion">
-              {SERVICES.map((s, i) => (
-                <li
-                  key={s.title}
-                  className={i === openService ? "open" : ""}
-                >
-                  <button
-                    className="gc-acc-head"
-                    onClick={() =>
-                      setOpenService(i === openService ? -1 : i)
-                    }
-                    aria-expanded={i === openService}
-                  >
-                    <span className="gc-acc-sign">
-                      {i === openService ? "−" : "+"}
-                    </span>
+  <ul className="gc-accordion">
+    {SERVICES.map((s, i) => (
+      <li
+        key={s.title}
+        className={i === openService ? "open" : ""}
+      >
+        <button
+          className="gc-acc-head"
+          onClick={() =>
+            setOpenService(i === openService ? -1 : i)
+          }
+          aria-expanded={i === openService}
+        >
+          <span className="gc-acc-number">
+            {String(i + 1).padStart(2, "0")}
+          </span>
 
-                    {s.title}
-                  </button>
+          <span className="gc-acc-title">
+            {s.title}
+          </span>
 
-                  {i === openService && s.text && (
-                    <p className="gc-acc-body">{s.text}</p>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <span className="gc-acc-sign">
+            {i === openService ? "−" : "+"}
+          </span>
+        </button>
+
+        {i === openService && (
+          <p className="gc-acc-body">{s.text}</p>
+        )}
+      </li>
+    ))}
+  </ul>
+</div>
         </div>
       </section>
     </main>
