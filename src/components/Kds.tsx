@@ -86,10 +86,10 @@ export default function KdsPage() {
 
         <header className="kds-hero">
           <Logo />
-          <p className="kds-eyebrow">KDS – Écran cuisine</p>
+         
           <h1>
             <strong>Une cuisine plus organisée,</strong>
-            <span>un service plus rapide</span>
+            <span className="kds-eyebrow">un service plus rapide</span>
           </h1>
           <p className="kds-hero__text">
             Notre solution KDS simplifie la gestion des commandes en cuisine,

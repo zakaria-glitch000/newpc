@@ -167,11 +167,11 @@ export default function BornesCommande() {
           <Logo />
 
           <div className="bc-hero__text">
-            <Eyebrow>Bornes de commande</Eyebrow>
-
+            <Eyebrow></Eyebrow>
+ 
             <h1>
               <strong>Simplifiez la prise de commande,</strong>
-              <span>améliorez l’expérience client</span>
+              <Eyebrow>améliorez l’expérience client</Eyebrow>
             </h1>
 
             <p>

@@ -108,11 +108,11 @@ export default function App() {
         <div className="stk-hero__inner">
           <div className="stk-hero__left">
             <Logo />
-            <p className="stk-eyebrow">Terminal de saisie et d’inventaire</p>
+            
             <h1>
               Maîtrisez vos stocks
-              <br />
-              avec INNOSHOP
+              <br /> <p className="stk-eyebrow">avec INNOSHOP</p>
+              
             </h1>
             <p className="stk-hero__text">
               Notre terminal de saisie est connecté à votre logiciel INNOSHOP

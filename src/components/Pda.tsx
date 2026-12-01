@@ -127,11 +127,11 @@ export default function OraliPage() {
           <Logo />
 
           <div className="pda-hero__text">
-            <p className="pda-eyebrow">PDA / Terminal de prise de commande</p>
+            <p className="pda-eyebrow"></p>
             <h1>
               Un service plus rapide
-              <br />
-              au bout des mains
+              <br /><p className="pda-eyebrow">au bout des mains</p>
+              
             </h1>
             <p className="pda-hero__desc">
               Le terminal mobile CSI vous permet de prendre les commandes
