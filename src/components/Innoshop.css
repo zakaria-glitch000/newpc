@@ -325,10 +325,10 @@
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, .90) 0%,
-    rgba(255, 255, 255, .82) 38%,
-    rgba(255, 255, 255, .55) 65%,
-    rgba(255, 255, 255, .15) 100%
+    rgba(255, 255, 255, .72) 0%,
+    rgba(255, 255, 255, .55) 38%,
+    rgba(255, 255, 255, .25) 65%,
+    rgba(255, 255, 255, .05) 100%
   );
 }
 
@@ -338,9 +338,9 @@
   inset: 0;
   background: linear-gradient(
     0deg,
-    rgba(247, 248, 250, .35) 0%,
+    rgba(247, 248, 250, .15) 0%,
     transparent 32%,
-    rgba(255, 255, 255, .05) 100%
+    rgba(255, 255, 255, .02) 100%
   );
 }
 
@@ -1551,22 +1551,21 @@
     padding: 110px 0 120px;
   }
 
-  .ns-hero-overlay {
-    background: linear-gradient(
-      90deg,
-      rgba(255, 255, 255, .97),
-      rgba(255, 255, 255, .87)
-    );
-  }
+.ns-hero-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, .88),
+    rgba(255, 255, 255, .72)
+  );
+}
 
-  .ns-hero-bottom-overlay {
-    background: linear-gradient(
-      0deg,
-      rgba(247, 248, 250, .85),
-      transparent 55%
-    );
-  }
-
+.ns-hero-bottom-overlay {
+  background: linear-gradient(
+    0deg,
+    rgba(247, 248, 250, .30),
+    transparent 55%
+  );
+}
   .ns-hero-copy {
     max-width: 100%;
   }

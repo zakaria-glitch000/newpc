@@ -31,7 +31,7 @@ import {
 
 import './Innoshop.css';
 
-import heroImage from '@/assets/comm.jpeg';
+import heroImage from '@/assets/ret.jpeg';
 import commercanteImage from '@/assets/teet.jpeg';
 import articleImage from '@/assets/article.jpg';
 import supermarcheImage from '@/assets/march.jpeg';
