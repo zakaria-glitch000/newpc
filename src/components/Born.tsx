@@ -1,5 +1,5 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   Monitor,
   ShieldCheck,
@@ -17,6 +17,8 @@ import {
   Wrench,
   Headphones,
   ArrowRight,
+  ChevronRight,
+  Gauge,
 } from "lucide-react";
 
 import borneStandard from "@/assets/b1.jpeg";
@@ -29,8 +31,8 @@ import "./Born.css";
 
 /*
   Image de fond du hero (restaurant, à droite).
-  Pour l'instant on réutilise b4. Quand tu as une photo de restaurant,
-  ajoute-la dans assets (ex: b5.jpeg), importe-la et remplace la ligne ci-dessous.
+  Pour l'instant on réutilise banneborn. Quand tu as une photo de restaurant,
+  ajoute-la dans assets, importe-la et remplace la ligne ci-dessous.
 */
 const heroImage = resImage;
 
@@ -113,7 +115,7 @@ const benefits = [
     text: "Des files moins longues et un meilleur confort.",
   },
   {
-    icon: BarChart2,
+    icon: Gauge,
     title: "Optimise l’organisation",
     text: "Moins de pression sur le personnel, plus d’efficacité.",
   },
@@ -135,25 +137,11 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="bc-eyebrow">{children}</p>;
 }
 
-function Logo() {
-  return (
-    <div className="bc-logo" aria-label="PC MAROC">
-      <div></div>
-    </div>
-  );
-}
-
 export default function BornesCommande() {
-  const navigate = useNavigate();
-
-  const goToContact = () => {
-    navigate("/#contact");
-  };
-
   return (
     <main className="bc-page">
-      {/* HERO (inchangé) */}
-      <section className="bc-hero">
+      {/* HERO */}
+      <section className="bc-hero" aria-labelledby="bc-hero-title">
         <img
           className="bc-hero__bg"
           src={heroImage}
@@ -161,41 +149,38 @@ export default function BornesCommande() {
           aria-hidden="true"
           fetchPriority="high"
         />
-        <div className="bc-hero__fade" />
+        <div className="bc-hero__fade" aria-hidden="true" />
 
         <div className="bc-hero__inner">
-          <Logo />
+          <span className="bc-hero__badge">
+            <span className="bc-hero__dot" /> Bornes de commande
+          </span>
 
-          <div className="bc-hero__text">
-            <Eyebrow></Eyebrow>
- 
-            <h1>
-              <strong>Simplifiez la prise de commande,</strong>
-              <Eyebrow>améliorez l’expérience client</Eyebrow>
-            </h1>
-
-            <p>
-              Des bornes interactives modernes et intuitives, parfaitement
-              intégrées à notre solution d’encaissement CSI pour une gestion
-              fluide et performante de votre établissement.
-            </p>
-          </div>
-
-          <p className="bc-hero__script" aria-hidden="true">
-            Une expérience
+          <h1 id="bc-hero-title">
+            Simplifiez la prise de commande,
             <br />
-            plus fluide
+            <span>améliorez l’expérience client.</span>
+          </h1>
+
+          <p>
+            Des bornes interactives modernes et intuitives, parfaitement
+            intégrées à notre solution d’encaissement CSI pour une gestion
+            fluide et performante de votre établissement.
           </p>
+
+          <Link to="/#contact" className="bc-hero__cta">
+            Demander une démo <ChevronRight aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
       {/* PRODUITS */}
-      <section className="bc-section">
+      <section className="bc-section" aria-labelledby="bc-products-title">
         <div className="bc-container">
           <header className="bc-head">
             <div>
               <Eyebrow>Nos bornes</Eyebrow>
-              <h2>Choisissez votre borne</h2>
+              <h2 id="bc-products-title">Choisissez votre borne</h2>
             </div>
             <p>Trois formats pour s’adapter à votre espace et à votre flux de clients.</p>
           </header>
@@ -212,6 +197,7 @@ export default function BornesCommande() {
                     src={product.image}
                     alt={`${product.type} ${product.variant}`}
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
 
@@ -227,16 +213,16 @@ export default function BornesCommande() {
                       const Icon = feature.icon;
                       return (
                         <li key={feature.text}>
-                          <Icon />
+                          <Icon aria-hidden="true" />
                           <span>{feature.text}</span>
                         </li>
                       );
                     })}
                   </ul>
 
-                  <button onClick={goToContact} className="bc-btn">
-                    Demander un devis <ArrowRight />
-                  </button>
+                  <Link to="/#contact" className="bc-btn">
+                    Demander un devis <ArrowRight aria-hidden="true" />
+                  </Link>
                 </div>
               </article>
             ))}
@@ -256,7 +242,9 @@ export default function BornesCommande() {
               Quel que soit le modèle, nos bornes de commande offrent les mêmes
               fonctionnalités avancées.
             </p>
-            <strong className="bc-common__count">05</strong>
+            <strong className="bc-common__count">
+              {String(features.length).padStart(2, "0")}
+            </strong>
             <span className="bc-common__count-label">fonctionnalités incluses</span>
           </div>
 
@@ -267,7 +255,7 @@ export default function BornesCommande() {
                 <li className="bc-feature" key={item.title}>
                   <span className="bc-feature__num">0{i + 1}</span>
                   <div className="bc-feature__icon">
-                    <Icon />
+                    <Icon aria-hidden="true" />
                   </div>
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
@@ -288,7 +276,7 @@ export default function BornesCommande() {
               const Icon = item.icon;
               return (
                 <article className="bc-benefit" key={item.title}>
-                  <Icon />
+                  <Icon aria-hidden="true" />
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
                 </article>
@@ -306,9 +294,10 @@ export default function BornesCommande() {
               src={accompagnementImage}
               alt="Accompagnement et installation PC MAROC"
               loading="lazy"
+              decoding="async"
             />
             <div className="bc-support__badge">
-              <Headphones />
+              <Headphones aria-hidden="true" />
               <div>
                 <strong>PC MAROC</strong>
                 <span>À vos côtés à chaque étape</span>
@@ -330,16 +319,16 @@ export default function BornesCommande() {
                 return (
                   <li className="bc-support__item" key={item.title}>
                     <span className="bc-support__num">0{i + 1}</span>
-                    <Icon />
+                    <Icon aria-hidden="true" />
                     <span>{item.title}</span>
                   </li>
                 );
               })}
             </ol>
 
-            <button onClick={goToContact} className="bc-btn">
-              Demander une démonstration <ArrowRight />
-            </button>
+            <Link to="/#contact" className="bc-btn">
+              Demander une démonstration <ArrowRight aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>

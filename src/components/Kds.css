@@ -1,13 +1,14 @@
 /* =========================================
    KDS / ÉCRAN CUISINE
-   Hero inchangé. Le reste : style éditorial
-   noir / orange / blanc, coins droits.
+   Hero sombre (image + badge orange), puis
+   style éditorial noir / orange / blanc,
+   coins droits.
 ========================================= */
 
 .kds-page {
-  --kds-top: 80px; /* hauteur de ta navbar fixe : mets 0 si tu n'en as pas */
+  --kds-top: 96px; /* hauteur de ta navbar fixe : mets 0 si tu n'en as pas */
   --kds-orange: #f26a1b;
-  --kds-orange-dark: #d9560b;
+  --kds-orange-dark: #c24e08; /* contraste AA pour les petits textes sur blanc */
   --kds-ink: #0b1220;
   --kds-navy: #12224d;
   --kds-text: #3b4560;
@@ -28,22 +29,17 @@
   box-sizing: border-box;
 }
 
-.kds-page h1,
-.kds-page h2,
-.kds-page h3,
-.kds-page h4,
-.kds-page p,
-.kds-page ul,
-.kds-page figure {
+/* reset à spécificité nulle : les classes gagnent toujours, sans !important */
+:where(.kds-page) :is(h1, h2, h3, h4, p, ul, figure) {
   margin: 0;
   padding: 0;
 }
 
-.kds-page ul {
+:where(.kds-page) ul {
   list-style: none;
 }
 
-.kds-page img {
+:where(.kds-page) img {
   display: block;
   max-width: 100%;
 }
@@ -58,22 +54,16 @@
   background: #fff;
 }
 
-/* eyebrow */
+/* eyebrow : petit label de section */
 
 .kds-eyebrow {
-  margin-bottom: 8px !important;
-  color: var(--kds-orange);
-  font-size: 35px;
-  font-weight: 500;
-  letter-spacing: 2px;
-  line-height: 1.3;
-  text-transform: uppercase;
-}
-
-.kds-eyebrow--small {
+  margin-bottom: 8px;
+  color: var(--kds-orange-dark);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 2.4px;
+  line-height: 1.3;
+  text-transform: uppercase;
 }
 
 /* en-tête de section */
@@ -139,26 +129,31 @@
   transform: translateX(4px);
 }
 
+.kds-btn:focus-visible {
+  outline: 3px solid var(--kds-orange);
+  outline-offset: 3px;
+}
+
 /* =========================================
-   ZONE HAUTE : hero (inchangé) + avantages
+   ZONE HAUTE : hero + avantages
 ========================================= */
 
 .kds-top {
   position: relative;
   isolation: isolate;
   width: 100%;
-  background: #fff;
+  overflow: hidden;
+  background: #020617;
 }
 
 .kds-top__bg {
   position: absolute;
   z-index: -2;
-  top: 0;
-  right: 0;
-  width: 66%;
+  inset: 0;
+  width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: right center;
+  object-position: center;
 }
 
 .kds-top__fade {
@@ -167,78 +162,92 @@
   inset: 0;
   background: linear-gradient(
     90deg,
-    #fff 0%,
-    #fff 34%,
-    rgba(255, 255, 255, 0.7) 50%,
-    rgba(255, 255, 255, 0.08) 78%,
-    rgba(255, 255, 255, 0) 100%
+    rgba(2, 6, 23, 0.9) 0%,
+    rgba(15, 23, 42, 0.65) 50%,
+    rgba(2, 6, 23, 0.2) 100%
   );
 }
 
 .kds-hero {
   width: min(1200px, calc(100% - 40px));
   margin: 0 auto;
-  padding: 28px 0 26px;
+  padding: 72px 0 40px;
 }
 
-.kds-logo {
+.kds-hero__badge {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 30px;
-}
-
-.kds-logo__mark {
-  width: 54px;
-  height: 46px;
-  flex-shrink: 0;
-}
-
-.kds-logo__name {
-  color: var(--kds-navy);
-  font-size: 38px;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 8px 16px;
+  border: 1px solid rgba(251, 146, 60, 0.3);
+  border-radius: 9999px;
+  background: rgba(249, 115, 22, 0.1);
+  color: #fdba74;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 1.5px;
-  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
-.kds-logo__name span {
-  color: #3f5189;
-  font-weight: 300;
-}
-
-.kds-logo__tagline {
-  margin-top: 7px;
-  color: #4a5a85;
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 3.2px;
+.kds-hero__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #fb923c;
 }
 
 .kds-hero h1 {
-  max-width: 640px;
-  margin-bottom: 14px;
-  color: var(--kds-navy);
-  font-size: clamp(30px, 4vw, 50px);
-  letter-spacing: -1.2px;
-  line-height: 1.1;
-}
-
-.kds-hero h1 strong {
-  display: block;
-  font-weight: 800;
+  max-width: 760px;
+  margin-bottom: 20px;
+  color: #fff;
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
 }
 
 .kds-hero h1 span {
-  display: block;
-  font-weight: 400;
+  color: #fb923c;
 }
 
 .kds-hero__text {
-  max-width: 560px;
-  color: var(--kds-text);
+  max-width: 640px;
+  color: #f1f5f9;
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.75;
+}
+
+.kds-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 32px;
+  padding: 14px 24px;
+  border-radius: 9999px;
+  background: #f97316;
+  box-shadow: 0 10px 25px -8px rgba(124, 45, 18, 0.5);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.kds-hero__cta svg {
+  width: 16px;
+  height: 16px;
+}
+
+.kds-hero__cta:hover {
+  background: #ea580c;
+  transform: translateY(-2px);
+}
+
+.kds-hero__cta:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
 }
 
 /* AVANTAGES */
@@ -249,12 +258,12 @@
   gap: 14px;
   width: min(1200px, calc(100% - 40px));
   margin: 0 auto;
-  padding: 8px 0 40px;
+  padding: 8px 0 48px;
 }
 
 .kds-benefit {
   position: relative;
-  padding: 22px 20px 22px;
+  padding: 22px 20px;
   border-top: 4px solid var(--kds-orange);
   background: rgba(255, 255, 255, 0.96);
   box-shadow: 0 14px 34px -18px rgba(11, 18, 32, 0.4);
@@ -270,10 +279,11 @@
   position: absolute;
   top: 14px;
   right: 16px;
-  color: var(--kds-orange);
+  color: var(--kds-orange-dark);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12px;
   font-weight: 700;
+  transition: color 0.25s ease;
 }
 
 .kds-benefit__icon {
@@ -299,13 +309,15 @@
   font-size: 16px;
   font-weight: 800;
   line-height: 1.3;
+  transition: color 0.25s ease;
 }
 
 .kds-benefit p {
-  margin-top: 6px !important;
+  margin-top: 6px;
   color: var(--kds-muted);
   font-size: 13.5px;
   line-height: 1.5;
+  transition: color 0.25s ease;
 }
 
 .kds-benefit:hover h3,
@@ -416,7 +428,7 @@
 }
 
 .kds-features li p {
-  margin-top: 2px !important;
+  margin-top: 2px;
   color: var(--kds-muted);
   font-size: 13.5px;
   line-height: 1.45;
@@ -427,7 +439,7 @@
   position: absolute;
   top: 12px;
   right: 16px;
-  color: var(--kds-orange);
+  color: var(--kds-orange-dark);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 11px;
   font-weight: 700;
@@ -509,6 +521,10 @@
   padding: 64px 0 68px;
   border-top: 6px solid var(--kds-orange);
   background: var(--kds-ink);
+}
+
+.kds-flow-band .kds-eyebrow {
+  color: var(--kds-orange);
 }
 
 .kds-flow-band h2 {
@@ -641,7 +657,7 @@
 
 .kds-support__intro {
   max-width: 480px;
-  margin: 14px 0 26px !important;
+  margin: 14px 0 26px;
   color: var(--kds-muted);
   font-size: 15px;
   line-height: 1.65;
@@ -651,7 +667,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   width: 100%;
-  margin-bottom: 30px !important;
+  margin-bottom: 30px;
   border-top: 1px solid var(--kds-border);
   border-left: 1px solid var(--kds-border);
 }
@@ -681,7 +697,7 @@
 }
 
 .kds-support__list p {
-  margin-top: 3px !important;
+  margin-top: 3px;
   color: var(--kds-muted);
   font-size: 13px;
   line-height: 1.45;
@@ -724,33 +740,19 @@
 }
 
 @media (max-width: 780px) {
-  .kds-top__bg {
-    width: 100%;
-    opacity: 0.5;
-  }
-
   .kds-top__fade {
     background: linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.95),
-      rgba(255, 255, 255, 0.75)
+      rgba(2, 6, 23, 0.92) 0%,
+      rgba(15, 23, 42, 0.78) 100%
     );
   }
 
-  .kds-logo__name {
-    font-size: 28px;
-  }
-
-  .kds-logo__tagline {
-    font-size: 8.5px;
-    letter-spacing: 2.2px;
+  .kds-hero {
+    padding: 48px 0 28px;
   }
 
   .kds-eyebrow {
-    font-size: 15px;
-  }
-
-  .kds-eyebrow--small {
     font-size: 12px;
   }
 
@@ -787,5 +789,15 @@
 
   .kds-flow__step {
     flex: 0 0 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kds-page *,
+  .kds-page *::before,
+  .kds-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

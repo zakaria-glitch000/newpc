@@ -1,10 +1,12 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import {
   Timer,
   ChefHat,
   FileX2,
   CircleCheck,
   ListChecks,
+  ListOrdered,
   Clock,
   Monitor,
   ArrowLeftRight,
@@ -13,6 +15,7 @@ import {
   Headset,
   Wrench,
   ArrowRight,
+  ChevronRight,
 } from "lucide-react";
 import "./Kds.css";
 import head from "@/assets/kds.jpeg";
@@ -36,7 +39,7 @@ const benefits = [
 const features = [
   { Icon: ListChecks, title: "Affichage clair des commandes", text: "Par table ou par chronologie avec code couleur." },
   { Icon: Clock, title: "Suivi du temps de préparation", text: "Alertes visuelles pour respecter les délais." },
-  { Icon: ChefHat, title: "Hiérarchisation des commandes", text: "Entrées, plats, desserts et menus." },
+  { Icon: ListOrdered, title: "Hiérarchisation des commandes", text: "Entrées, plats, desserts et menus." },
   { Icon: Monitor, title: "Gestion multi-postes", text: "Plusieurs écrans selon les postes de cuisine." },
   { Icon: ArrowLeftRight, title: "Communique avec tout le système", text: "Caisse CSI, bornes et PAD." },
   { Icon: Settings, title: "Interface simple", text: "Facile à prendre en main pour l’équipe." },
@@ -62,18 +65,10 @@ const support = [
   { Icon: Settings, title: "Suivi et maintenance", text: "Pour une utilisation en toute sérénité" },
 ];
 
-function Logo() {
-  return (
-    <div className="kds-logo" aria-label="PC MAROC">
-      <div></div>
-    </div>
-  );
-}
-
 export default function KdsPage() {
   return (
     <main className="kds-page">
-      {/* HERO (inchangé) + AVANTAGES */}
+      {/* HERO + AVANTAGES */}
       <div className="kds-top">
         <img
           className="kds-top__bg"
@@ -82,20 +77,28 @@ export default function KdsPage() {
           aria-hidden="true"
           fetchPriority="high"
         />
-        <div className="kds-top__fade" />
+        <div className="kds-top__fade" aria-hidden="true" />
 
         <header className="kds-hero">
-          <Logo />
-         
+          <span className="kds-hero__badge">
+            <span className="kds-hero__dot" /> Écran cuisine KDS
+          </span>
+
           <h1>
-            <strong>Une cuisine plus organisée,</strong>
-            <span className="kds-eyebrow">un service plus rapide</span>
+            Une cuisine plus organisée,
+            <br />
+            <span>un service plus rapide.</span>
           </h1>
+
           <p className="kds-hero__text">
             Notre solution KDS simplifie la gestion des commandes en cuisine,
             élimine les tickets papier et améliore la communication entre la
             salle, les bornes, les PAD et la caisse CSI.
           </p>
+
+          <Link to="/#contact" className="kds-hero__cta">
+            Demander une démo <ChevronRight aria-hidden="true" />
+          </Link>
         </header>
 
         <section className="kds-benefits" aria-label="Les avantages du KDS">
@@ -103,7 +106,7 @@ export default function KdsPage() {
             <article className="kds-benefit" key={title}>
               <span className="kds-benefit__num">0{i + 1}</span>
               <div className="kds-benefit__icon">
-                <Icon />
+                <Icon aria-hidden="true" />
               </div>
               <h3>{title}</h3>
               <p>{text}</p>
@@ -113,12 +116,12 @@ export default function KdsPage() {
       </div>
 
       {/* ÉCRAN KDS + FONCTIONNALITÉS */}
-      <section className="kds-section">
+      <section className="kds-section" aria-labelledby="kds-features-title">
         <div className="kds-container">
           <header className="kds-head">
             <div>
-              <p className="kds-eyebrow kds-eyebrow--small">Les fonctionnalités du KDS</p>
-              <h2>Tout pour piloter votre cuisine</h2>
+              <p className="kds-eyebrow">Les fonctionnalités du KDS</p>
+              <h2 id="kds-features-title">Tout pour piloter votre cuisine</h2>
             </div>
             <p>Un écran clair, des alertes visuelles et une connexion directe à tout votre système.</p>
           </header>
@@ -126,14 +129,19 @@ export default function KdsPage() {
           <div className="kds-showcase">
             <div className="kds-showcase__visual">
               <span className="kds-showcase__tag">KDS</span>
-              <img src={kdsImage} alt="Écran KDS affichant les commandes en cuisine" />
+              <img
+                src={kdsImage}
+                alt="Écran KDS affichant les commandes en cuisine"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
 
             <ul className="kds-features">
               {features.map(({ Icon, title, text }, i) => (
                 <li key={title}>
                   <div className="kds-features__icon">
-                    <Icon />
+                    <Icon aria-hidden="true" />
                   </div>
                   <div>
                     <h4>{title}</h4>
@@ -152,7 +160,7 @@ export default function KdsPage() {
         <div className="kds-container kds-gallery">
           {gallery.map(({ img, alt }) => (
             <figure key={alt}>
-              <img src={img} alt={alt} loading="lazy" />
+              <img src={img} alt={alt} loading="lazy" decoding="async" />
             </figure>
           ))}
         </div>
@@ -161,7 +169,7 @@ export default function KdsPage() {
       {/* SOLUTION COMPLÈTE */}
       <section className="kds-flow-band">
         <div className="kds-container">
-          <p className="kds-eyebrow kds-eyebrow--small">Une solution complète</p>
+          <p className="kds-eyebrow">Une solution complète</p>
           <h2>
             De la commande à la cuisine, <span>sans délai</span>
           </h2>
@@ -171,7 +179,7 @@ export default function KdsPage() {
               <React.Fragment key={step.label}>
                 <figure className="kds-flow__step">
                   <div className="kds-flow__image">
-                    <img src={step.img} alt={step.label} />
+                    <img src={step.img} alt={step.label} loading="lazy" decoding="async" />
                   </div>
                   <figcaption>
                     {step.label}
@@ -179,7 +187,7 @@ export default function KdsPage() {
                   </figcaption>
                 </figure>
                 {i < flow.length - 1 && (
-                  <ArrowRight className="kds-flow__arrow" strokeWidth={2.4} />
+                  <ArrowRight className="kds-flow__arrow" strokeWidth={2.4} aria-hidden="true" />
                 )}
               </React.Fragment>
             ))}
@@ -191,11 +199,11 @@ export default function KdsPage() {
       <section className="kds-section">
         <div className="kds-container kds-support">
           <div className="kds-support__image">
-            <img src={tkds} alt="Notre accompagnement" loading="lazy" />
+            <img src={tkds} alt="Notre accompagnement" loading="lazy" decoding="async" />
           </div>
 
           <div className="kds-support__content">
-            <p className="kds-eyebrow kds-eyebrow--small">Notre accompagnement</p>
+            <p className="kds-eyebrow">Notre accompagnement</p>
             <h2>Installation, formation et support</h2>
             <p className="kds-support__intro">
               Notre équipe technique vous accompagne à chaque étape pour une
@@ -205,7 +213,7 @@ export default function KdsPage() {
             <ul className="kds-support__list">
               {support.map(({ Icon, title, text }) => (
                 <li key={title}>
-                  <Icon />
+                  <Icon aria-hidden="true" />
                   <div>
                     <h4>{title}</h4>
                     <p>{text}</p>
@@ -214,9 +222,9 @@ export default function KdsPage() {
               ))}
             </ul>
 
-            <a href="/#contact" className="kds-btn">
-              Demander une démonstration <ArrowRight />
-            </a>
+            <Link to="/#contact" className="kds-btn">
+              Demander une démonstration <ArrowRight aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
