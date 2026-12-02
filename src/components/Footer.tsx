@@ -22,6 +22,8 @@ import { Logo } from './ui/Logo';
 
 import { useEffect, useRef, useState } from 'react';
 
+const WHATSAPP_NUMBER = '212661973253';
+
 const solutionLinks = SOLUTIONS.map((s) => ({
   label: s.title,
   href: '/#NosExpertises',
@@ -33,13 +35,12 @@ const serviceLinks = SERVICES.map((s) => ({
 }));
 
 const OFFICES = [
-
   {
     title: 'Service Client',
     name: null as string | null,
     address: null as string[] | null,
     phone: '0522 58 47 17',
-    Whatsapp: '0661 97 32 53',
+    whatsapp: '0661 97 32 53',
     email: 'contact@pcmaroc.ma',
   },
 ];
@@ -125,26 +126,39 @@ export function Footer() {
   }));
 
   return (
-    <footer className="relative isolate overflow-hidden border-t border-orange-300/60 bg-gradient-to-br from-amber-300 via-orange-400 to-amber-600 text-slate-950">
-      {/* Background effects */}
-      <div className="pointer-events-none absolute inset-0 -z-10 grid-bg-fine opacity-20" />
+    <footer className="relative isolate overflow-hidden bg-slate-950 text-white">
+      {/* Bande orange en haut */}
+      <div
+        className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-orange-600 via-orange-400 to-amber-400"
+        aria-hidden="true"
+      />
 
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-tr from-white/30 via-transparent to-orange-700/20" />
-
-      <div className="pointer-events-none absolute -right-24 -top-32 -z-10 h-96 w-96 rounded-full bg-white/25 blur-3xl" />
-
-      <div className="pointer-events-none absolute -bottom-40 -left-20 -z-10 h-96 w-96 rounded-full bg-amber-200/30 blur-3xl" />
+      {/* Effets d'arrière-plan */}
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 grid-bg-fine opacity-[0.07]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -right-32 -top-24 -z-10 h-96 w-96 rounded-full bg-orange-500/25 blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -bottom-40 -left-24 -z-10 h-96 w-96 rounded-full bg-orange-600/20 blur-3xl"
+        aria-hidden="true"
+      />
 
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
         {/* Main footer layout */}
         <div className="grid grid-cols-1 gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.3fr] lg:gap-8 lg:py-20">
-
           {/* Brand & Socials */}
           <div className="flex flex-col justify-between space-y-6">
             <div>
-              <Logo />
+              {/* Le logo est bleu marine : on le pose sur une pastille blanche */}
+              <div className="inline-flex rounded-xl bg-white px-4 py-2.5 shadow-lg shadow-black/30">
+                <Logo />
+              </div>
 
-              <p className="mt-5 max-w-xs text-sm leading-relaxed text-slate-900">
+              <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/85">
                 Solutions IT, logiciels et systèmes professionnels pour
                 entreprises. Conception, déploiement et accompagnement de A à Z.
               </p>
@@ -175,9 +189,9 @@ export function Footer() {
                   aria-label={social.label}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-orange-900/15 bg-white/30 text-slate-950 shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-white/50 hover:bg-white/50 hover:shadow-lg"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition-all duration-300 hover:-translate-y-1 hover:border-orange-500 hover:bg-orange-500 hover:shadow-lg hover:shadow-orange-600/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
                 >
-                  <social.icon className="h-4 w-4" />
+                  <social.icon className="h-4 w-4" aria-hidden="true" />
                 </a>
               ))}
             </div>
@@ -203,34 +217,34 @@ export function Footer() {
             links={serviceLinks}
             onSectionClick={handleSectionClick}
           />
-          
 
           {/* Contact */}
           <div className="space-y-8 sm:col-span-2 lg:col-span-1">
             <div>
-              <h4 className="font-display text-sm font-bold uppercase tracking-wider text-slate-950">
-                Nos coordonnées
-              </h4>
+              <FooterTitle>Nos coordonnées</FooterTitle>
 
               <div className="mt-4 space-y-3">
                 {OFFICES.map((office) => (
                   <div
                     key={office.title}
-                    className="rounded-2xl border border-white/30 bg-white/20 p-4 shadow-sm backdrop-blur-md transition-all duration-300 hover:border-white/60 hover:bg-white/30"
+                    className="rounded-2xl border border-white/10 border-t-orange-500/70 bg-white/5 p-4 transition-all duration-300 hover:border-orange-500/50 hover:bg-white/10"
                   >
-                    <h5 className="text-sm font-bold text-slate-950">
+                    <h5 className="text-sm font-bold text-white">
                       {office.title}
                     </h5>
 
                     {office.name && (
-                      <p className="mt-0.5 text-xs font-semibold text-slate-800">
+                      <p className="mt-0.5 text-xs font-semibold text-white/80">
                         {office.name}
                       </p>
                     )}
 
                     {office.address && (
-                      <div className="mt-2.5 flex items-start gap-2.5 text-xs leading-relaxed text-slate-900">
-                        <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-slate-800" />
+                      <div className="mt-2.5 flex items-start gap-2.5 text-xs leading-relaxed text-white/85">
+                        <MapPin
+                          className="mt-0.5 h-4 w-4 shrink-0 text-orange-400"
+                          aria-hidden="true"
+                        />
 
                         <p>
                           {office.address.map((line, index) => (
@@ -243,38 +257,48 @@ export function Footer() {
                       </div>
                     )}
 
-                    <div className="mt-3 space-y-2 border-t border-slate-900/10 pt-2.5">
+                    <div className="mt-3 space-y-2.5 border-t border-white/10 pt-3">
                       {office.phone && (
                         <a
                           href={`tel:${office.phone.replace(/\s/g, '')}`}
-                          className="flex items-center gap-2.5 text-sm font-bold text-slate-950 transition-colors hover:text-white"
+                          className="flex items-center gap-2.5 text-sm font-bold text-white transition-colors hover:text-orange-400"
                         >
-                          <Phone className="h-4 w-4 shrink-0 text-slate-900" />
+                          <Phone
+                            className="h-4 w-4 shrink-0 text-orange-400"
+                            aria-hidden="true"
+                          />
                           <span>{office.phone}</span>
                         </a>
                       )}
 
-  <div className="mt-3 space-y-2 border-t border-slate-900/10 pt-2.5">
-                      {office.Whatsapp && (
+                      {office.whatsapp && (
                         <a
-                          href={`tel:${office.Whatsapp.replace(/\s/g, '')}`}
-                          className="flex items-center gap-2.5 text-sm font-bold text-slate-950 transition-colors hover:text-white"
+                          href={`https://wa.me/${office.whatsapp.replace(/\D/g, '').replace(/^0/, '212')}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2.5 text-sm font-bold text-white transition-colors hover:text-orange-400"
                         >
-                          <Phone className="h-4 w-4 shrink-0 text-slate-900" />
-                          <span>{office.Whatsapp}</span>
+                          <FaWhatsapp
+                            className="h-4 w-4 shrink-0 text-orange-400"
+                            aria-hidden="true"
+                          />
+                          <span>{office.whatsapp}</span>
                         </a>
                       )}
+
                       {office.email && (
                         <a
                           href={`mailto:${office.email}`}
-                          className="flex items-center gap-2.5 break-all text-xs font-medium text-slate-900 transition-colors hover:text-white"
+                          className="flex items-center gap-2.5 break-all text-xs font-medium text-white/85 transition-colors hover:text-orange-400"
                         >
-                          <Mail className="h-3.5 w-3.5 shrink-0 text-slate-800" />
+                          <Mail
+                            className="h-3.5 w-3.5 shrink-0 text-orange-400"
+                            aria-hidden="true"
+                          />
                           <span>{office.email}</span>
                         </a>
                       )}
                     </div>
-                  </div>
                   </div>
                 ))}
               </div>
@@ -282,22 +306,19 @@ export function Footer() {
 
             {/* Newsletter + WhatsApp */}
             <div>
-              <h4 className="font-display text-sm font-bold uppercase tracking-wider text-slate-950">
-                Newsletter
-              </h4>
+              <FooterTitle>Newsletter</FooterTitle>
 
-              <p className="mt-2 text-xs leading-relaxed text-slate-900">
+              <p className="mt-3 text-xs leading-relaxed text-white/85">
                 Recevez nos actualités et conseils technologiques.
               </p>
 
-              {/* WhatsApp juste sous Newsletter */}
               <a
-                href="https://wa.me/212 661-973253"
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Contacter notre service client sur WhatsApp"
                 title="Contactez-nous sur WhatsApp"
-                className="group mt-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border-2 border-green-600/40 bg-[#25D366] text-white shadow-md shadow-green-700/20 transition-all duration-300 hover:-translate-y-1 hover:scale-110 hover:bg-green-600 hover:shadow-lg hover:shadow-green-700/30 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
+                className="group mt-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#25D366] text-white shadow-md shadow-black/30 transition-all duration-300 hover:-translate-y-1 hover:scale-110 hover:bg-green-600 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
               >
                 <FaWhatsapp
                   className="h-7 w-7 transition-transform duration-300 group-hover:rotate-[-8deg]"
@@ -309,29 +330,29 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-orange-900/20 py-6 sm:flex-row">
-          <p className="text-center text-xs text-slate-900 sm:text-left">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-6 sm:flex-row">
+          <p className="text-center text-xs text-white/75 sm:text-left">
             © 2026 {COMPANY.name}. Tous droits réservés.
           </p>
 
-          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-medium text-slate-950">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-medium text-white">
             <Link
               to="/mentions-legales"
-              className="transition-colors duration-200 hover:text-white"
+              className="transition-colors duration-200 hover:text-orange-400"
             >
               Mentions légales
             </Link>
 
             <Link
               to="/confidentialite"
-              className="transition-colors duration-200 hover:text-white"
+              className="transition-colors duration-200 hover:text-orange-400"
             >
               Confidentialité
             </Link>
 
             <Link
               to="/cgv"
-              className="transition-colors duration-200 hover:text-white"
+              className="transition-colors duration-200 hover:text-orange-400"
             >
               CGV
             </Link>
@@ -341,6 +362,21 @@ export function Footer() {
     </footer>
   );
 }
+
+function FooterTitle({ children }: { children: React.ReactNode }) {
+  return (
+    <h4 className="font-display text-sm font-bold uppercase tracking-wider text-white">
+      <span
+        className="mb-3 block h-0.5 w-8 bg-orange-500"
+        aria-hidden="true"
+      />
+      {children}
+    </h4>
+  );
+}
+
+const footerLinkClass =
+  'inline-block text-[13px] font-medium text-white/85 transition-all duration-200 hover:translate-x-1 hover:text-orange-400 focus-visible:outline-none focus-visible:text-orange-400';
 
 function FooterColumn({
   title,
@@ -356,9 +392,7 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h4 className="font-display text-sm font-bold uppercase tracking-wider text-slate-950">
-        {title}
-      </h4>
+      <FooterTitle>{title}</FooterTitle>
 
       <ul className="mt-4 space-y-2.5">
         {links.map((link) => (
@@ -367,22 +401,16 @@ function FooterColumn({
               <a
                 href={link.href}
                 onClick={(event) => onSectionClick(event, link.href)}
-                className="inline-block text-xs font-medium text-slate-900 transition-all duration-200 hover:translate-x-1 hover:text-white"
+                className={footerLinkClass}
               >
                 {link.label}
               </a>
             ) : link.href.startsWith('/') ? (
-              <Link
-                to={link.href}
-                className="inline-block text-xs font-medium text-slate-900 transition-all duration-200 hover:translate-x-1 hover:text-white"
-              >
+              <Link to={link.href} className={footerLinkClass}>
                 {link.label}
               </Link>
             ) : (
-              <a
-                href={link.href}
-                className="inline-block text-xs font-medium text-slate-900 transition-all duration-200 hover:translate-x-1 hover:text-white"
-              >
+              <a href={link.href} className={footerLinkClass}>
                 {link.label}
               </a>
             )}

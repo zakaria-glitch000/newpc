@@ -32,6 +32,15 @@ import {
   Footprints,
   WashingMachine,
   Brush,
+  Package,
+  Calculator,
+  Monitor,
+  ConciergeBell,
+  Hand,
+  Coins,
+  Printer,
+  Scale,
+  Barcode,
 } from 'lucide-react';
 
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -138,6 +147,62 @@ const getSubCategoryUrl = (categoryKey: string, _slug: string): string => {
 };
 
 // ======================================================
+// PRODUITS
+// (adapte les href aux routes réelles de ton site)
+// ======================================================
+
+const PRODUCTS = [
+  {
+    label: 'Caisses tactiles',
+    description: 'Solutions d’encaissement fiables et adaptées à tous les métiers.',
+    href: '/caisse',
+    icon: Calculator,
+  },
+  {
+    label: 'Bornes de commande',
+    description: 'Des bornes interactives pour simplifier le parcours client.',
+    href: '/Born',
+    icon: Monitor,
+  },
+  {
+    label: 'Écrans cuisine KDS',
+    description: 'Organisez et suivez la préparation en temps réel.',
+    href: '/kds',
+    icon: ConciergeBell,
+  },
+  {
+    label: 'PAD de prise de commande',
+    description: 'Prenez les commandes directement en salle.',
+    href: '/Pda',
+    icon: Hand,
+  },
+  {
+    label: 'Monnayeur',
+    description: 'Encaissement automatique des pièces et billets.',
+    href: '/Monnayeur',
+    icon: Coins,
+  },
+  {
+    label: 'Imprimantes de balisage',
+    description: 'Étiquettes et codes-barres rapides et fiables.',
+    href: '/zebra',
+    icon: Printer,
+  },
+  {
+    label: 'Balances connectées',
+    description: 'Pesez, vendez et gérez vos articles simplement.',
+    href: '/balance',
+    icon: Scale,
+  },
+  {
+    label: 'Terminaux de saisie',
+    description: 'Inventaires et gestion des stocks en mobilité.',
+    href: '/stock',
+    icon: Barcode,
+  },
+];
+
+// ======================================================
 // HEADER
 // ======================================================
 
@@ -147,10 +212,12 @@ export function Header() {
   const [pendingHash, setPendingHash] = useState('');
 
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
+  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const [mobileCommerceOpen, setMobileCommerceOpen] = useState(false);
   const [activeMobileCategory, setActiveMobileCategory] = useState<string | null>(null);
 
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
 
   const location = useLocation();
   const navigate = useNavigate();
@@ -182,17 +249,27 @@ export function Header() {
   useEffect(() => {
     const handleClickOutside = (event: globalThis.MouseEvent) => {
       if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
+        navRef.current &&
+        !navRef.current.contains(event.target as Node)
       ) {
         setDropdownOpen(false);
+        setProductsOpen(false);
+      }
+    };
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setDropdownOpen(false);
+        setProductsOpen(false);
       }
     };
 
     document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
     };
   }, []);
 
@@ -266,6 +343,7 @@ export function Header() {
     (href: string) => {
       setMobileOpen(false);
       setDropdownOpen(false);
+      setProductsOpen(false);
 
       // Liens externes
       if (/^https?:\/\//i.test(href)) {
@@ -316,6 +394,7 @@ export function Header() {
 
     setMobileOpen(false);
     setDropdownOpen(false);
+    setProductsOpen(false);
     setPendingHash('');
 
     if (location.pathname !== '/') {
@@ -377,7 +456,7 @@ export function Header() {
 
             {/* NAVIGATION DESKTOP */}
 
-            <nav className="hidden items-center gap-8 lg:flex">
+            <nav ref={navRef} className="hidden items-center gap-8 lg:flex">
               {NAV_LINKS.map((link) => {
                 if (
                   link.label === 'Accueil' ||
@@ -392,15 +471,110 @@ export function Header() {
 
                 const hasDropdown = linksWithDropdown.includes(link.label);
 
+                const isProducts =
+                  link.label === 'Produit' || link.label === 'Produits';
+
+                if (isProducts) {
+                  return (
+                    <div key={link.href} className="relative">
+                      <button
+                        onClick={() => {
+                          setDropdownOpen(false);
+                          setProductsOpen(!productsOpen);
+                        }}
+                        aria-expanded={productsOpen}
+                        className="group flex items-center gap-2 py-3 text-sm font-semibold text-gray-900 transition-colors hover:text-[#f96302]"
+                      >
+                        Produits
+
+                        <ChevronDown
+                          className={`h-4 w-4 text-gray-500 transition-transform duration-200 ${
+                            productsOpen ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+
+                      <AnimatePresence>
+                        {productsOpen && (
+                          <motion.div
+                            initial={{ opacity: 0, y: 12, scale: 0.98 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: 12, scale: 0.98 }}
+                            transition={{ duration: 0.2 }}
+                            className="absolute -left-10 top-full mt-3 w-[700px] rounded-3xl border border-gray-100 bg-white p-6 shadow-2xl shadow-black/10"
+                          >
+                            <div className="grid grid-cols-2 gap-2">
+                              {PRODUCTS.map((product) => {
+                                const ProductIcon = product.icon;
+
+                                return (
+                                  <a
+                                    key={product.href}
+                                    href={product.href}
+                                    onClick={(e) => {
+                                      e.preventDefault();
+                                      handleNavigation(product.href);
+                                    }}
+                                    className="group flex items-start gap-3 rounded-2xl p-3 transition-all hover:bg-orange-50"
+                                  >
+                                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 transition-all group-hover:bg-[#f96302]">
+                                      <ProductIcon className="h-5 w-5 text-[#f96302] group-hover:text-white" />
+                                    </span>
+
+                                    <span className="min-w-0">
+                                      <span className="block text-sm font-bold text-gray-900 transition-colors group-hover:text-[#f96302]">
+                                        {product.label}
+                                      </span>
+                                      <span className="mt-0.5 block text-xs leading-snug text-gray-500">
+                                        {product.description}
+                                      </span>
+                                    </span>
+                                  </a>
+                                );
+                              })}
+                            </div>
+
+                            <div className="mt-5 flex items-center justify-between rounded-2xl bg-gradient-to-r from-orange-50 to-white px-5 py-4">
+                              <div className="flex items-center gap-3">
+                                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white shadow-sm">
+                                  <Package className="h-5 w-5 text-[#f96302]" />
+                                </div>
+
+                                <div>
+                                  <p className="text-sm font-bold text-gray-900">
+                                    PC MAROC
+                                  </p>
+                                  <p className="text-xs text-gray-500">
+                                    Une gamme complète pour digitaliser votre activité
+                                  </p>
+                                </div>
+                              </div>
+
+                              <button
+                                onClick={() => handleNavigation('/#contact')}
+                                className="rounded-xl bg-[#f96302] px-4 py-2.5 text-xs font-bold text-white transition-all hover:bg-orange-600"
+                              >
+                                Contacter nous
+                              </button>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                }
+
                 if (isCommerce) {
                   return (
                     <div
                       key={link.href}
                       className="relative"
-                      ref={dropdownRef}
                     >
                       <button
-                        onClick={() => setDropdownOpen(!dropdownOpen)}
+                        onClick={() => {
+                          setProductsOpen(false);
+                          setDropdownOpen(!dropdownOpen);
+                        }}
                         aria-expanded={dropdownOpen}
                         className="group flex items-center gap-2 py-3 text-sm font-semibold text-gray-900 transition-colors hover:text-[#f96302]"
                       >
@@ -639,6 +813,65 @@ export function Header() {
                   const isCommerce =
                     link.label === 'Commerce' ||
                     link.label === 'Type de Commerce';
+
+                  const isProducts =
+                    link.label === 'Produit' || link.label === 'Produits';
+
+                  if (isProducts) {
+                    return (
+                      <div key={link.href} className="flex flex-col">
+                        <button
+                          onClick={() =>
+                            setMobileProductsOpen(!mobileProductsOpen)
+                          }
+                          aria-expanded={mobileProductsOpen}
+                          className="flex items-center justify-between rounded-xl px-3 py-3 text-base font-bold text-gray-900 transition-colors hover:bg-orange-50 hover:text-[#f96302]"
+                        >
+                          <span className="flex items-center gap-3">
+                            <Package className="h-5 w-5 text-[#f96302]" />
+                            Produits
+                          </span>
+
+                          <ChevronDown
+                            className={`h-4 w-4 text-gray-400 transition-transform ${
+                              mobileProductsOpen ? 'rotate-180' : ''
+                            }`}
+                          />
+                        </button>
+
+                        <AnimatePresence>
+                          {mobileProductsOpen && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.25 }}
+                              className="my-2 overflow-hidden pl-2"
+                            >
+                              <div className="flex flex-col gap-1 rounded-xl border border-gray-100 bg-gray-50/70 p-2">
+                                {PRODUCTS.map((product) => {
+                                  const ProductIcon = product.icon;
+
+                                  return (
+                                    <button
+                                      key={product.href}
+                                      onClick={() => handleNavigation(product.href)}
+                                      className="flex items-center gap-3 rounded-lg px-2 py-2.5 text-left text-sm font-medium text-gray-700 transition-all hover:bg-orange-50 hover:text-[#f96302]"
+                                    >
+                                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-[#f96302]">
+                                        <ProductIcon className="h-4 w-4" />
+                                      </span>
+                                      {product.label}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    );
+                  }
 
                   if (isCommerce) {
                     return (

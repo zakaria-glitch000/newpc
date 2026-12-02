@@ -1,9 +1,8 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
-
 /* =====================================================
    BALANCE CONNECTÉE
-   Hero inchangé. Le reste : style éditorial
-   noir / orange / blanc, coins droits.
+   Hero sombre (image + badge orange), puis
+   style éditorial noir / orange / blanc,
+   coins droits.
    (classes préfixées bl- pour éviter les conflits)
 ===================================================== */
 
@@ -11,9 +10,10 @@
    BASE
 ===================================================== */
 
-.orali {
+.bl-page {
+  --bl-top: 96px; /* hauteur de ta navbar fixe : mets 0 si tu n'en as pas */
   --bl-orange: #f26a1b;
-  --bl-orange-dark: #d9560b;
+  --bl-orange-dark: #c24e08; /* contraste AA pour les petits textes sur blanc */
   --bl-ink: #0b1220;
   --bl-text: #2b3350;
   --bl-muted: #5b657d;
@@ -21,203 +21,36 @@
   --bl-surface: #f4f6fa;
 
   width: 100%;
-  max-width: none;
-  margin: 0;
-  padding: 0;
+  padding-top: var(--bl-top);
   overflow: hidden;
-  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
-  color: var(--bl-text);
   background: #fff;
+  color: var(--bl-text);
+  font-family: inherit;
 }
 
-.orali *,
-.orali *::before,
-.orali *::after {
+.bl-page,
+.bl-page *,
+.bl-page *::before,
+.bl-page *::after {
   box-sizing: border-box;
 }
 
-.orali img {
+/* reset à spécificité nulle : les classes gagnent toujours, sans !important */
+:where(.bl-page) :is(h1, h2, h3, h4, p, ul, ol, figure) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(.bl-page) :is(ul, ol) {
+  list-style: none;
+}
+
+:where(.bl-page) img {
   max-width: 100%;
 }
 
-.orali h1,
-.orali h2,
-.orali h3,
-.orali h4 {
-  margin-top: 0;
-}
-
-.orali a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-.orali p {
+:where(.bl-page) p {
   overflow-wrap: break-word;
-}
-
-/* =====================================================
-   HERO (inchangé) — IMAGE NETTE, ENTIÈRE ET À DROITE
-===================================================== */
-
-.orali > header.relative.isolate {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  min-height: 680px;
-  padding-top: 0;
-  overflow: hidden;
-  background:
-    radial-gradient(
-      circle at 82% 38%,
-      rgba(219, 234, 254, 0.48),
-      transparent 43%
-    ),
-    linear-gradient(110deg, #fff 0%, #fff 45%, #f2f7ff 100%);
-}
-
-/* Conteneur de l'image */
-.orali > header.relative.isolate > div.absolute.inset-0.-z-30 {
-  position: absolute;
-  inset: 0;
-  z-index: -30;
-  overflow: hidden;
-  background: transparent;
-}
-
-/* Image entière, sans zoom ni découpage */
-.orali > header.relative.isolate > div.absolute.inset-0.-z-30 img {
-  display: block;
-  width: 60%;
-  height: 100%;
-  max-width: none;
-  margin-left: auto;
-  object-fit: contain !important;
-  object-position: center right !important;
-  transform: none !important;
-  transform-origin: center right;
-  opacity: 1;
-
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.2) 15%,
-    rgba(0, 0, 0, 0.8) 36%,
-    #000 55%
-  );
-
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.2) 15%,
-    rgba(0, 0, 0, 0.8) 36%,
-    #000 55%
-  );
-}
-
-/* Voile blanc : garder le texte lisible sans cacher l'image */
-.orali > header.relative.isolate > div.absolute.inset-0.-z-20 {
-  position: absolute;
-  inset: 0;
-  z-index: -20;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    #fff 0%,
-    rgba(255, 255, 255, 0.97) 25%,
-    rgba(255, 255, 255, 0.78) 43%,
-    rgba(255, 255, 255, 0.2) 68%,
-    transparent 100%
-  ) !important;
-}
-
-/* Dégradé inférieur discret */
-.orali > header.relative.isolate > div.absolute.inset-0.-z-10 {
-  position: absolute;
-  inset: 0;
-  z-index: -10;
-  pointer-events: none;
-  background: linear-gradient(
-    to top,
-    rgba(241, 245, 249, 0.2) 0%,
-    transparent 35%
-  ) !important;
-}
-
-/* Contenu au-dessus de l'image */
-.orali > header.relative.isolate > div.mx-auto {
-  position: relative;
-  z-index: 1;
-}
-
-@media (max-width: 1050px) {
-  .orali > header.relative.isolate {
-    min-height: 630px;
-  }
-
-  .orali > header.relative.isolate > div.absolute.inset-0.-z-30 img {
-    width: 58%;
-  }
-}
-
-@media (max-width: 640px) {
-  .orali > header.relative.isolate {
-    min-height: auto;
-    padding-top: 0;
-    background: linear-gradient(180deg, #fff 0%, #f5f9ff 100%);
-  }
-
-  .orali > header.relative.isolate > div.absolute.inset-0.-z-30 {
-    position: relative;
-    inset: auto;
-    z-index: -30;
-    height: 300px;
-  }
-
-  .orali > header.relative.isolate > div.absolute.inset-0.-z-30 img {
-    width: 100%;
-    height: 100%;
-    margin: 0 auto;
-    object-fit: contain !important;
-    object-position: center !important;
-    transform: none !important;
-
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      rgba(0, 0, 0, 0.45) 12%,
-      #000 30%,
-      #000 85%,
-      transparent 100%
-    );
-
-    mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      rgba(0, 0, 0, 0.45) 12%,
-      #000 30%,
-      #000 85%,
-      transparent 100%
-    );
-  }
-
-  .orali > header.relative.isolate > div.absolute.inset-0.-z-20 {
-    background: linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.08) 0%,
-      rgba(255, 255, 255, 0.18) 45%,
-      #fff 100%
-    ) !important;
-  }
-
-  .orali > header.relative.isolate > div.absolute.inset-0.-z-10 {
-    background: transparent !important;
-  }
-
-  .orali > header.relative.isolate h1 {
-    font-size: clamp(34px, 9vw, 46px);
-    line-height: 1.15;
-    letter-spacing: -1px;
-  }
 }
 
 /* =====================================================
@@ -230,18 +63,24 @@
 }
 
 .bl-section {
-  padding: 80px 0;
+  padding: 72px 0;
   background: #fff;
 }
 
 .bl-eyebrow {
-  margin: 0 0 12px;
-  color: var(--bl-orange);
+  margin-bottom: 12px;
+  color: var(--bl-orange-dark);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 2.4px;
   line-height: 1.6;
   text-transform: uppercase;
+}
+
+/* sur fond noir, l'orange vif est lisible */
+.bl-integrated .bl-eyebrow,
+.bl-features__panel .bl-eyebrow {
+  color: var(--bl-orange);
 }
 
 .bl-head {
@@ -257,7 +96,6 @@
 
 .bl-head h2 {
   max-width: 640px;
-  margin: 0;
   color: var(--bl-ink);
   font-size: clamp(28px, 3.6vw, 42px);
   font-weight: 800;
@@ -297,6 +135,11 @@
   transform: translateX(4px);
 }
 
+.bl-btn:focus-visible {
+  outline: 3px solid var(--bl-orange);
+  outline-offset: 3px;
+}
+
 .bl-btn--orange {
   background: var(--bl-orange);
 }
@@ -307,11 +150,125 @@
 }
 
 /* =====================================================
+   HERO
+===================================================== */
+
+.bl-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 490px;
+  overflow: hidden;
+  background: #020617;
+}
+
+.bl-hero__bg {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.bl-hero__fade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(2, 6, 23, 0.9) 0%,
+    rgba(15, 23, 42, 0.65) 50%,
+    rgba(2, 6, 23, 0.15) 100%
+  );
+}
+
+.bl-hero__content {
+  width: min(1200px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 80px 0;
+}
+
+.bl-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 8px 16px;
+  border: 1px solid rgba(251, 146, 60, 0.3);
+  border-radius: 9999px;
+  background: rgba(249, 115, 22, 0.1);
+  color: #fdba74;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.bl-hero__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #fb923c;
+}
+
+.bl-hero__title {
+  max-width: 760px;
+  margin-bottom: 20px;
+  color: #fff;
+  font-size: clamp(34px, 5vw, 58px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.bl-hero__title span {
+  color: #fb923c;
+}
+
+.bl-hero__text {
+  max-width: 640px;
+  color: #f1f5f9;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.bl-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 32px;
+  padding: 14px 24px;
+  border-radius: 9999px;
+  background: #f97316;
+  box-shadow: 0 10px 25px -8px rgba(124, 45, 18, 0.5);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.bl-hero__cta:hover {
+  background: #ea580c;
+  transform: translateY(-2px);
+}
+
+.bl-hero__cta:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* =====================================================
    AVANTAGES
 ===================================================== */
 
 .bl-advantages {
-  padding: 72px 0 80px;
+  padding: 72px 0;
   background: #fff;
 }
 
@@ -340,7 +297,7 @@
   position: absolute;
   top: 16px;
   right: 18px;
-  color: var(--bl-orange);
+  color: var(--bl-orange-dark);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12px;
   font-weight: 700;
@@ -359,7 +316,7 @@
 }
 
 .bl-advantage h3 {
-  margin: 0 0 8px;
+  margin-bottom: 8px;
   color: var(--bl-ink);
   font-size: 17px;
   font-weight: 700;
@@ -368,7 +325,6 @@
 }
 
 .bl-advantage p {
-  margin: 0;
   color: var(--bl-muted);
   font-size: 14px;
   line-height: 1.7;
@@ -408,7 +364,7 @@
 }
 
 .bl-integrated h2 {
-  margin: 0 0 20px;
+  margin-bottom: 20px;
   color: #fff;
   font-size: clamp(28px, 3.2vw, 42px);
   font-weight: 800;
@@ -421,7 +377,7 @@
 }
 
 .bl-integrated__desc {
-  margin: 0 0 8px;
+  margin-bottom: 8px;
   color: #cbd3e3;
   font-size: 15px;
   line-height: 1.85;
@@ -467,6 +423,7 @@
   max-width: 160px;
   height: 32px;
   margin: 0 auto 5px;
+  color: var(--bl-orange);
 }
 
 .bl-caption--left {
@@ -501,7 +458,6 @@
 }
 
 .bl-features__panel h2 {
-  margin: 0;
   color: #fff;
   font-size: clamp(26px, 3vw, 34px);
   font-weight: 800;
@@ -537,11 +493,8 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
-  margin: 0;
-  padding: 0;
   border: 1px solid var(--bl-border);
   background: var(--bl-border);
-  list-style: none;
 }
 
 .bl-feature {
@@ -551,7 +504,7 @@
   transition: background 0.25s ease;
 }
 
-.bl-feature:last-child {
+.bl-feature:last-child:nth-child(odd) {
   grid-column: 1 / -1;
 }
 
@@ -559,7 +512,7 @@
   position: absolute;
   top: 20px;
   right: 22px;
-  color: var(--bl-orange);
+  color: var(--bl-orange-dark);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12px;
   font-weight: 700;
@@ -578,7 +531,7 @@
 }
 
 .bl-feature h3 {
-  margin: 0 0 8px;
+  margin-bottom: 8px;
   color: var(--bl-ink);
   font-size: 17px;
   font-weight: 700;
@@ -587,7 +540,6 @@
 }
 
 .bl-feature p {
-  margin: 0;
   color: var(--bl-muted);
   font-size: 14px;
   line-height: 1.7;
@@ -614,7 +566,7 @@
 ===================================================== */
 
 .bl-sectors {
-  padding: 80px 0;
+  padding: 72px 0;
   border-top: 1px solid var(--bl-border);
   border-bottom: 1px solid var(--bl-border);
   background: var(--bl-surface);
@@ -628,7 +580,6 @@
 
 .bl-sector {
   min-width: 0;
-  margin: 0;
   overflow: hidden;
   background: var(--bl-ink);
 }
@@ -708,7 +659,6 @@
 }
 
 .bl-support__content h2 {
-  margin: 0;
   color: var(--bl-ink);
   font-size: clamp(26px, 3vw, 36px);
   font-weight: 800;
@@ -728,11 +678,9 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   width: 100%;
-  margin: 0 0 30px;
-  padding: 0;
+  margin-bottom: 30px;
   border-top: 1px solid var(--bl-border);
   border-left: 1px solid var(--bl-border);
-  list-style: none;
 }
 
 .bl-support__list li {
@@ -794,6 +742,31 @@
 ===================================================== */
 
 @media (max-width: 640px) {
+  .bl-hero {
+    min-height: 390px;
+  }
+
+  .bl-hero__content {
+    padding: 56px 0;
+  }
+
+  .bl-hero__fade {
+    background: linear-gradient(
+      90deg,
+      rgba(2, 6, 23, 0.92) 0%,
+      rgba(15, 23, 42, 0.8) 100%
+    );
+  }
+
+  .bl-hero__text {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .bl-eyebrow {
+    font-size: 12px;
+  }
+
   .bl-section,
   .bl-sectors {
     padding: 52px 0;
@@ -865,9 +838,9 @@
 ===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .orali *,
-  .orali *::before,
-  .orali *::after {
+  .bl-page *,
+  .bl-page *::before,
+  .bl-page *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;

@@ -1,10 +1,13 @@
 interface LogoProps {
   className?: string;
   showSubtitle?: boolean;
+  /** Hauteur du logo (défaut 1.9em, avant 2.3em) */
+  height?: string;
 }
 
 const BLEU_MARINE = '#132D4B';
 const ORANGE = '#F57C1F';
+const DEFAULT_HEIGHT = '1.9em';
 
 /** Monogramme PC seul (viewBox 818 x 447, tracé d'après l'image) */
 function MonogramPaths() {
@@ -35,11 +38,17 @@ function MonogramPaths() {
 }
 
 /** Monogramme PC seul */
-export function LogoMark({ className = '' }: { className?: string }) {
+export function LogoMark({
+  className = '',
+  height = DEFAULT_HEIGHT,
+}: {
+  className?: string;
+  height?: string;
+}) {
   return (
     <svg
       viewBox="0 0 818 447"
-      style={{ height: '2.3em', width: 'auto' }}
+      style={{ height, width: 'auto' }}
       className={`shrink-0 ${className}`}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -54,12 +63,16 @@ export function LogoMark({ className = '' }: { className?: string }) {
 /**
  * Logo PC MAROC – tracé vectoriel fidèle aux images (aucune dépendance à une police)
  */
-export function Logo({ className = '', showSubtitle = false }: LogoProps) {
+export function Logo({
+  className = '',
+  showSubtitle = false,
+  height = DEFAULT_HEIGHT,
+}: LogoProps) {
   return (
     <div className={`inline-flex items-center justify-center select-none ${className}`}>
       <svg
         viewBox={showSubtitle ? '0 0 1609 290' : '0 0 1609 213'}
-        style={{ height: '2.3em', width: 'auto' }}
+        style={{ height, width: 'auto' }}
         className="shrink-0"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"

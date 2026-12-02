@@ -1,4 +1,3 @@
-import React from "react";
 import {
   Zap,
   Target,
@@ -14,10 +13,10 @@ import {
   Users,
   Headphones,
   ArrowRight,
+  ChevronRight,
 } from "lucide-react";
-import "./Balance.css";
 import { Link } from "react-router-dom";
-import logoImage from "@/assets/70.jpeg";
+import "./Balance.css";
 import heroImage from "@/assets/bannbl.jpeg";
 import integratedImage from "@/assets/71.jpeg";
 import fruitsImage from "@/assets/72.jpeg";
@@ -28,7 +27,6 @@ import rayonsImage from "@/assets/76.jpeg";
 import tbal from "@/assets/supportt.jpeg";
 
 const IMG = {
-  logo: logoImage,
   hero: heroImage,
   integrated: integratedImage,
   fruits: fruitsImage,
@@ -104,128 +102,55 @@ const support = [
   { icon: Settings, label: "Suivi et maintenance" },
 ];
 
-export default function OraliPage() {
+export default function BalancePage() {
   return (
-    <main className="orali w-full min-h-screen overflow-hidden bg-white font-sans text-slate-800 antialiased">
-
+    <main className="bl-page">
       {/* =====================================================
-          HERO — IMAGE EN ARRIÈRE-PLAN (inchangé)
+          HERO
       ===================================================== */}
-      <header className="relative isolate flex min-h-[680px] items-center overflow-hidden bg-gradient-to-br from-white via-slate-50 to-sky-50 pt-28 sm:min-h-[740px] sm:pt-32">
+      <header className="bl-hero" aria-labelledby="bl-hero-title">
+        <img
+          className="bl-hero__bg"
+          src={IMG.hero}
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+        />
+        <div className="bl-hero__fade" aria-hidden="true" />
 
-        {/* Image de fond */}
-        <div className="absolute inset-0 -z-30 overflow-hidden">
-          <img
-            className="h-full w-full object-cover object-center"
-            src={IMG.hero}
-            alt="Balance connectée à la caisse INNOSHOP"
-          />
-        </div>
+        <div className="bl-hero__content">
+          <span className="bl-hero__badge">
+            <span className="bl-hero__dot" /> Balance connectée
+          </span>
 
-        {/* Voile clair sur l'image */}
-        <div className="absolute inset-0 -z-20 bg-gradient-to-r from-white/95 via-white/85 to-white/35" />
+          <h1 id="bl-hero-title" className="bl-hero__title">
+            Une pesée rapide
+            <br />
+            <span>et une gestion simplifiée.</span>
+          </h1>
 
-        {/* Dégradé inférieur */}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-slate-100/80 via-transparent to-white/10" />
+          <p className="bl-hero__text">
+            Notre balance électronique est directement connectée à notre logiciel INNOSHOP pour un
+            encaissement rapide, fiable et sans erreur. Une solution idéale pour les supermarchés,
+            épiceries, boucheries, fruits et légumes, poissonneries et commerces alimentaires.
+          </p>
 
-        {/* Décoration lumineuse */}
-        <div className="pointer-events-none absolute -left-32 top-32 -z-10 h-80 w-80 rounded-full bg-blue-200/20 blur-3xl" />
-        <div className="pointer-events-none absolute bottom-0 right-0 -z-10 h-80 w-80 rounded-full bg-orange-200/25 blur-3xl" />
-
-        {/* Contenu principal */}
-        <div className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
-          <div className="max-w-4xl">
-
-           <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-orange-100 bg-white/90 px-4 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-orange-600 shadow-sm backdrop-blur-md sm:text-sm">
- <span className="h-2 w-2 animate-pulse rounded-full bg-orange-500" />
-  Balance connectée
-</div>
-
-<h1 className="max-w-3xl text-3xl font-black leading-[1.15] tracking-tight text-slate-900 sm:text-4xl md:text-5xl lg:text-6xl">
-  Une pesée rapide
-  <span className="mt-2 block bg-gradient-to-r from-orange-600 via-orange-500 to-amber-400 bg-clip-text text-transparent">
-    et une gestion simplifiée.
-  </span>
-</h1>
-
-            <p className="mt-7 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg sm:leading-9">
-              Notre balance électronique est directement connectée à notre
-              logiciel INNOSHOP pour un encaissement rapide, fiable et sans
-              erreur. Une solution idéale pour les supermarchés, épiceries,
-              boucheries, fruits et légumes, poissonneries et commerces
-              alimentaires.
-            </p>
-
-            {/* Points forts */}
-            <div className="mt-8 grid max-w-2xl grid-cols-1 gap-3 sm:grid-cols-2">
-              {[
-                "Pesée et prix transmis automatiquement",
-                "Réduction des erreurs d'encaissement",
-                "Gestion simplifiée des articles",
-              ].map((item) => (
-                <div
-                  key={item}
-                  className="flex items-start gap-3 text-sm font-medium leading-6 text-slate-700"
-                >
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600">
-                    <CheckCircle2 size={16} />
-                  </span>
-                  {item}
-                </div>
-              ))}
-            </div>
-
-            {/* Boutons */}
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-              <Link
-                to="/#contact"
-                className="group inline-flex items-center justify-center gap-3 rounded-xl bg-orange-500 px-7 py-4 text-sm font-bold text-white shadow-lg shadow-orange-500/20 transition-all duration-300 hover:-translate-y-1 hover:bg-orange-600 hover:shadow-xl"
-              >
-                Demander un devis
-                <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-              </Link>
-
-              <a
-                href="#avantages"
-                className="group inline-flex items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white/90 px-7 py-4 text-sm font-bold text-slate-700 shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
-              >
-                Découvrir les avantages
-                <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-              </a>
-            </div>
-
-            {/* Informations complémentaires */}
-            <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 border-t border-slate-200 pt-6 text-sm text-slate-600">
-              <span className="inline-flex items-center gap-2">
-                <CheckCircle2 size={17} className="text-blue-600" />
-                Compatible avec INNOSHOP
-              </span>
-
-              <span className="inline-flex items-center gap-2">
-                <CheckCircle2 size={17} className="text-blue-600" />
-                Adaptée aux commerces alimentaires
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Indicateur décoratif */}
-        <div className="absolute bottom-7 right-7 hidden items-center gap-3 rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 text-sm text-slate-700 shadow-lg backdrop-blur-lg md:flex">
-          <Scale size={20} className="text-blue-600" />
-          <span>Précision · Rapidité · Simplicité</span>
+          <Link to="/#contact" className="bl-hero__cta">
+            Demander une démo <ChevronRight size={16} aria-hidden="true" />
+          </Link>
         </div>
       </header>
 
       {/* =====================================================
           AVANTAGES
       ===================================================== */}
-      <section id="avantages" className="bl-advantages">
+      <section id="avantages" className="bl-advantages" aria-label="Les avantages de la balance connectée">
         <div className="bl-container bl-advantages__grid">
           {advantages.map(({ icon: Icon, title, text }, i) => (
             <article className="bl-advantage" key={title}>
               <span className="bl-advantage__num">0{i + 1}</span>
               <span className="bl-advantage__icon">
-                <Icon size={26} />
+                <Icon size={26} aria-hidden="true" />
               </span>
               <h3>{title}</h3>
               <p>{text}</p>
@@ -254,7 +179,7 @@ export default function OraliPage() {
 
             <Link to="/#contact" className="bl-btn bl-btn--orange">
               Demander un devis
-              <ArrowRight size={17} />
+              <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>
 
@@ -264,6 +189,7 @@ export default function OraliPage() {
                 src={IMG.integrated}
                 alt="Balance et caisse INNOSHOP synchronisées"
                 loading="lazy"
+                decoding="async"
               />
             </div>
 
@@ -272,14 +198,14 @@ export default function OraliPage() {
                 <path
                   d="M4 36 C4 22 12 18 26 18 C90 18 150 16 196 6"
                   fill="none"
-                  stroke="#f26a1b"
+                  stroke="currentColor"
                   strokeWidth="2"
                   strokeLinecap="round"
                 />
                 <path
                   d="M184 2 L198 5 L190 17"
                   fill="none"
-                  stroke="#f26a1b"
+                  stroke="currentColor"
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -287,7 +213,7 @@ export default function OraliPage() {
                 <path
                   d="M4 36 L0 26 M4 36 L12 31"
                   fill="none"
-                  stroke="#f26a1b"
+                  stroke="currentColor"
                   strokeWidth="2"
                   strokeLinecap="round"
                 />
@@ -302,14 +228,14 @@ export default function OraliPage() {
                 <path
                   d="M4 10 C30 -2 80 -2 104 24"
                   fill="none"
-                  stroke="#f26a1b"
+                  stroke="currentColor"
                   strokeWidth="2"
                   strokeLinecap="round"
                 />
                 <path
                   d="M92 22 L106 27 L108 12"
                   fill="none"
-                  stroke="#f26a1b"
+                  stroke="currentColor"
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -333,7 +259,9 @@ export default function OraliPage() {
             <h2>
               Tout ce qu'il vous faut <span>pour une gestion efficace</span>
             </h2>
-            <strong className="bl-features__count">05</strong>
+            <strong className="bl-features__count">
+              {String(features.length).padStart(2, "0")}
+            </strong>
             <span className="bl-features__count-label">fonctionnalités clés</span>
           </div>
 
@@ -342,7 +270,7 @@ export default function OraliPage() {
               <li className="bl-feature" key={title}>
                 <span className="bl-feature__num">0{i + 1}</span>
                 <span className="bl-feature__icon">
-                  <Icon size={26} />
+                  <Icon size={26} aria-hidden="true" />
                 </span>
                 <h3>{title}</h3>
                 <p>{text}</p>
@@ -368,7 +296,7 @@ export default function OraliPage() {
             {sectors.map(({ img, label }) => (
               <figure className="bl-sector" key={label}>
                 <div className="bl-sector__image">
-                  <img src={img} alt={label} loading="lazy" />
+                  <img src={img} alt={label} loading="lazy" decoding="async" />
                 </div>
                 <figcaption>{label}</figcaption>
               </figure>
@@ -383,7 +311,7 @@ export default function OraliPage() {
       <section className="bl-section">
         <div className="bl-container bl-support">
           <div className="bl-support__image">
-            <img src={tbal} alt="Notre accompagnement" loading="lazy" />
+            <img src={tbal} alt="Notre accompagnement" loading="lazy" decoding="async" />
           </div>
 
           <div className="bl-support__content">
@@ -397,14 +325,14 @@ export default function OraliPage() {
             <ul className="bl-support__list">
               {support.map(({ icon: Icon, label }) => (
                 <li key={label}>
-                  <Icon size={26} />
+                  <Icon size={26} aria-hidden="true" />
                   <span>{label}</span>
                 </li>
               ))}
             </ul>
 
             <Link to="/#contact" className="bl-btn">
-              Demander une démonstration <ArrowRight size={17} />
+              Demander une démonstration <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>
         </div>

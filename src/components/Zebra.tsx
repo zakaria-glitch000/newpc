@@ -1,8 +1,9 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import {
   Zap,
   Link2,
-  Settings,
+  Tag,
   BadgeCheck,
   ShoppingCart,
   Apple,
@@ -15,7 +16,9 @@ import {
   Wrench,
   Users,
   Headphones,
+  Settings,
   ArrowRight,
+  ChevronRight,
 } from "lucide-react";
 import "./Zebra.css";
 
@@ -63,22 +66,22 @@ function Barcode({ value = "123456789012", height = 44 }) {
 
 const features = [
   {
-    icon: <Zap size={26} />,
+    Icon: Zap,
     title: "Étiquetage rapide",
     text: "Impression instantanée des étiquettes avec codes à barres.",
   },
   {
-    icon: <Link2 size={26} />,
+    Icon: Link2,
     title: "Connexion INNOSHOP",
     text: "Communication directe avec votre logiciel de gestion.",
   },
   {
-    icon: <Settings size={26} />,
+    Icon: Tag,
     title: "Informations complètes",
     text: "Prix, poids, référence, libellé, date, etc.",
   },
   {
-    icon: <BadgeCheck size={26} />,
+    Icon: BadgeCheck,
     title: "Moins d’erreurs",
     text: "Lecture fiable des codes à barres par un scanner à la caisse.",
   },
@@ -131,68 +134,84 @@ const labels = [
 ];
 
 const ideal = [
-  { icon: <ShoppingCart size={30} />, label: "Supermarchés indépendants" },
-  { icon: <Apple size={30} />, label: "Épiceries et primeurs" },
-  { icon: <Store size={30} />, label: "Boucheries et fromageries" },
-  { icon: <Fish size={30} />, label: "Poissonneries" },
-  { icon: <Croissant size={30} />, label: "Boulangeries" },
-  { icon: <Milk size={30} />, label: "Produits en vrac" },
-  { icon: <Beef size={30} />, label: "Viandes et charcuteries" },
-  { icon: <Carrot size={30} />, label: "Produits frais" },
+  { Icon: ShoppingCart, label: "Supermarchés indépendants" },
+  { Icon: Apple, label: "Épiceries et primeurs" },
+  { Icon: Store, label: "Boucheries et fromageries" },
+  { Icon: Fish, label: "Poissonneries" },
+  { Icon: Croissant, label: "Boulangeries" },
+  { Icon: Milk, label: "Produits en vrac" },
+  { Icon: Beef, label: "Viandes et charcuteries" },
+  { Icon: Carrot, label: "Produits frais" },
 ];
 
 const support = [
-  { icon: <Wrench size={28} />, label: "Installation et paramétrage" },
-  { icon: <Users size={28} />, label: "Formation des équipes" },
-  { icon: <Headphones size={28} />, label: "Assistance technique" },
-  { icon: <Settings size={28} />, label: "Suivi et maintenance" },
+  { Icon: Wrench, label: "Installation et paramétrage" },
+  { Icon: Users, label: "Formation des équipes" },
+  { Icon: Headphones, label: "Assistance technique" },
+  { Icon: Settings, label: "Suivi et maintenance" },
 ];
 
-export default function OraliFlyer() {
+export default function ZebraPage() {
   return (
     <main className="zb-page">
-      {/* ============ HERO (inchangé) ============ */}
-      <section className="zb-hero">
-        <img className="zb-hero__bg" src={IMG.hero} alt="Écran INNOSHOP et imprimante Zebra" />
+      {/* ============ HERO ============ */}
+      <section className="zb-hero" aria-labelledby="zb-hero-title">
+        <img
+          className="zb-hero__bg"
+          src={IMG.hero}
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+        />
+        <div className="zb-hero__fade" aria-hidden="true" />
+
         <div className="zb-hero__content">
-          <p className="zb-kicker">IMPRIMANTE DE BALISAGE ZEBRA</p>
-          <h1 className="zb-hero__title">
-            <strong>Imprimez vos codes-barres,</strong>
+          <span className="zb-hero__badge">
+            <span className="zb-hero__dot" /> Imprimante de balisage Zebra
+          </span>
+
+          <h1 id="zb-hero-title" className="zb-hero__title">
+            Imprimez vos codes-barres,
             <br />
-            scannez et encaissez
-            <br />
-            en toute simplicité
+            <span>scannez et encaissez en toute simplicité.</span>
           </h1>
+
           <p className="zb-hero__text">
             Notre imprimante Zebra est directement connectée à votre logiciel INNOSHOP pour
             imprimer des étiquettes avec codes à barres (prix, poids, référence…) et faciliter la
             gestion de vos produits.
           </p>
+
+          <Link to="/#contact" className="zb-hero__cta">
+            Demander une démo <ChevronRight size={16} aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
       {/* ============ FEATURES ============ */}
-      <section className="zb-features">
-        {features.map((f, i) => (
-          <article key={f.title} className="zb-feature">
+      <section className="zb-features" aria-label="Les points forts de l'imprimante Zebra">
+        {features.map(({ Icon, title, text }, i) => (
+          <article key={title} className="zb-feature">
             <span className="zb-feature__num">0{i + 1}</span>
-            <div className="zb-feature__icon">{f.icon}</div>
-            <h3>{f.title}</h3>
-            <p>{f.text}</p>
+            <div className="zb-feature__icon">
+              <Icon size={26} aria-hidden="true" />
+            </div>
+            <h3>{title}</h3>
+            <p>{text}</p>
           </article>
         ))}
       </section>
 
       {/* ============ FONCTIONNEMENT ============ */}
-      <section className="zb-how">
+      <section className="zb-how" aria-labelledby="zb-how-title">
         <div className="zb-container">
           <div className="zb-how__head">
             <div>
               <p className="zb-eyebrow">Un fonctionnement simple</p>
-              <h2>De l’étiquetage à l’encaissement</h2>
+              <h2 id="zb-how-title">De l’étiquetage à l’encaissement</h2>
             </div>
             <div className="zb-badge">
-              <ShoppingCart size={40} strokeWidth={1.6} />
+              <ShoppingCart size={40} strokeWidth={1.6} aria-hidden="true" />
               <div>
                 <strong>INNOSHOP</strong>
                 <span>Logiciel de gestion Retail</span>
@@ -206,14 +225,16 @@ export default function OraliFlyer() {
                 <article className="zb-step">
                   <div className="zb-step__image">
                     <span className="zb-step__tag">0{i + 1}</span>
-                    <img src={s.img} alt={s.alt} loading="lazy" />
+                    <img src={s.img} alt={s.alt} loading="lazy" decoding="async" />
                   </div>
                   <div className="zb-step__body">
-                    <h4>{s.title}</h4>
+                    <h3>{s.title}</h3>
                     <p>{s.text}</p>
                   </div>
                 </article>
-                {i < steps.length - 1 && <ArrowRight className="zb-steps__arrow" size={30} />}
+                {i < steps.length - 1 && (
+                  <ArrowRight className="zb-steps__arrow" size={30} aria-hidden="true" />
+                )}
               </React.Fragment>
             ))}
           </div>
@@ -223,7 +244,7 @@ export default function OraliFlyer() {
       {/* ============ EXEMPLES + IDÉAL POUR ============ */}
       <section className="zb-split">
         <div className="zb-panel zb-panel--light">
-          <h3 className="zb-panel__title">Exemples d’étiquettes</h3>
+          <h2 className="zb-panel__title">Exemples d’étiquettes</h2>
           <div className="zb-labels">
             {labels.map((l) => (
               <div key={l.name} className="zb-label">
@@ -243,12 +264,14 @@ export default function OraliFlyer() {
         </div>
 
         <div className="zb-panel zb-panel--dark">
-          <h3 className="zb-panel__title">Idéal pour</h3>
+          <h2 className="zb-panel__title">Idéal pour</h2>
           <ul className="zb-ideal">
-            {ideal.map((it) => (
-              <li key={it.label} className="zb-ideal__item">
-                <span>{it.icon}</span>
-                <p>{it.label}</p>
+            {ideal.map(({ Icon, label }) => (
+              <li key={label} className="zb-ideal__item">
+                <span>
+                  <Icon size={30} aria-hidden="true" />
+                </span>
+                <p>{label}</p>
               </li>
             ))}
           </ul>
@@ -259,7 +282,7 @@ export default function OraliFlyer() {
       <section className="zb-support-wrap">
         <div className="zb-container zb-support">
           <div className="zb-support__image">
-            <img src={tzebra} alt="Notre accompagnement" loading="lazy" />
+            <img src={tzebra} alt="Notre accompagnement" loading="lazy" decoding="async" />
           </div>
 
           <div className="zb-support__content">
@@ -271,17 +294,17 @@ export default function OraliFlyer() {
             </p>
 
             <ul className="zb-support__list">
-              {support.map((s) => (
-                <li key={s.label}>
-                  {s.icon}
-                  <span>{s.label}</span>
+              {support.map(({ Icon, label }) => (
+                <li key={label}>
+                  <Icon size={28} aria-hidden="true" />
+                  <span>{label}</span>
                 </li>
               ))}
             </ul>
 
-            <a href="/#contact" className="zb-btn">
-              Demander une démonstration <ArrowRight size={17} />
-            </a>
+            <Link to="/#contact" className="zb-btn">
+              Demander une démonstration <ArrowRight size={17} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>

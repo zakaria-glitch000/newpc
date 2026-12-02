@@ -1,39 +1,24 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import {
-  ShoppingCart,
   Barcode,
   Box,
   ClipboardList,
   RefreshCw,
   Search,
+  PackagePlus,
   Truck,
   ArrowLeftRight,
-  BarChart3,
   Wrench,
   Users,
   Headset,
   Settings,
   ArrowRight,
+  ChevronRight,
 } from "lucide-react";
 import "./Stock.css";
-import heroImage from '@/assets/p2.jpg';
 
-const heroBadges = [
-  { icon: Barcode, text: "Lecture codes-barres rapide et fiable" },
-  { icon: Box, text: "Saisie et création des articles" },
-  { icon: ClipboardList, text: "Inventaires simplifiés et précis" },
-  { icon: RefreshCw, text: "Synchronisation en temps réel avec INNOSHOP" },
-];
-
-const features = [
-  { icon: Barcode, title: "Saisie des articles", text: "Ajoutez rapidement de nouveaux produits (code, prix, famille, libellé...)." },
-  { icon: Search, title: "Lecture de codes-barres", text: "Lecture rapide et fiable des codes produits, EAN, QR Code..." },
-  { icon: Box, title: "Inventaire", text: "Réalisez vos inventaires en quelques clics avec un comptage rapide et précis." },
-  { icon: Truck, title: "Réception", text: "Enregistrez vos entrées de marchandises et mettez à jour vos stocks." },
-  { icon: ArrowLeftRight, title: "Transfert", text: "Gérez les mouvements de stock entre vos magasins ou vos zones de stockage." },
-  { icon: BarChart3, title: "Consultation", text: "Visualisez les quantités, les emplacements et les informations produits." },
-];
-
+import heroImage from "@/assets/p2.jpg";
 import c1 from "@/assets/c1.jpeg";
 import c2 from "@/assets/c2.jpeg";
 import c3 from "@/assets/c3.jpeg";
@@ -45,6 +30,22 @@ import a2 from "@/assets/chlada.jpeg";
 import a3 from "@/assets/73.jpeg";
 import a4 from "@/assets/75.jpeg";
 import a5 from "@/assets/commsp.jpeg";
+
+const heroPoints = [
+  { icon: Barcode, text: "Lecture codes-barres rapide et fiable" },
+  { icon: PackagePlus, text: "Saisie et création des articles" },
+  { icon: ClipboardList, text: "Inventaires simplifiés et précis" },
+  { icon: RefreshCw, text: "Synchronisation en temps réel avec INNOSHOP" },
+];
+
+const features = [
+  { icon: PackagePlus, title: "Saisie des articles", text: "Ajoutez rapidement de nouveaux produits (code, prix, famille, libellé...)." },
+  { icon: Barcode, title: "Lecture de codes-barres", text: "Lecture rapide et fiable des codes produits, EAN, QR Code..." },
+  { icon: Box, title: "Inventaire", text: "Réalisez vos inventaires en quelques clics avec un comptage rapide et précis." },
+  { icon: Truck, title: "Réception", text: "Enregistrez vos entrées de marchandises et mettez à jour vos stocks." },
+  { icon: ArrowLeftRight, title: "Transfert", text: "Gérez les mouvements de stock entre vos magasins ou vos zones de stockage." },
+  { icon: Search, title: "Consultation", text: "Visualisez les quantités, les emplacements et les informations produits." },
+];
 
 const steps = [
   {
@@ -66,7 +67,6 @@ const steps = [
     img: c4,
     title: "Mise à jour automatique",
     text: "Vos données sont directement synchronisées avec INNOSHOP.",
-    wide: true,
   },
 ];
 
@@ -85,71 +85,63 @@ const support = [
   { icon: Settings, text: "Suivi et maintenance" },
 ];
 
-function Logo() {
-  return (
-    <div className="stk-logo" aria-label="PC MAROC">
-      <div></div>
-    </div>
-  );
-}
-
-export default function App() {
+export default function StockPage() {
   return (
     <main className="stk-page">
-      {/* HERO (inchangé) */}
-      <header className="stk-hero">
-        <div
+      {/* HERO */}
+      <header className="stk-hero" aria-labelledby="stk-hero-title">
+        <img
           className="stk-hero__bg"
-          style={{ backgroundImage: `url(${heroImage})` }}
+          src={heroImage}
+          alt=""
           aria-hidden="true"
+          fetchPriority="high"
         />
-        <div className="stk-hero__fade" />
+        <div className="stk-hero__fade" aria-hidden="true" />
 
         <div className="stk-hero__inner">
-          <div className="stk-hero__left">
-            <Logo />
-            
-            <h1>
-              Maîtrisez vos stocks
-              <br /> <p className="stk-eyebrow">avec INNOSHOP</p>
-              
-            </h1>
-            <p className="stk-hero__text">
-              Notre terminal de saisie est connecté à votre logiciel INNOSHOP
-              pour vous permettre de saisir vos articles, réaliser vos
-              inventaires, contrôler vos réceptions et mettre à jour vos stocks
-              rapidement et en toute fiabilité.
-            </p>
-          </div>
+          <span className="stk-hero__badge">
+            <span className="stk-hero__dot" /> Terminal de saisie
+          </span>
 
-          <div className="stk-hero__terminal"></div>
+          <h1 id="stk-hero-title">
+            Maîtrisez vos stocks
+            <br />
+            <span>avec INNOSHOP.</span>
+          </h1>
 
-          <div className="stk-hero__right">
-            <div className="stk-innoshop">
-              <ShoppingCart />
-              <div>
-                <strong>INNOSHOP</strong>
-                <span>Logiciel de gestion Retail</span>
-              </div>
-            </div>
+          <p className="stk-hero__text">
+            Notre terminal de saisie est connecté à votre logiciel INNOSHOP
+            pour vous permettre de saisir vos articles, réaliser vos
+            inventaires, contrôler vos réceptions et mettre à jour vos stocks
+            rapidement et en toute fiabilité.
+          </p>
 
-            {heroBadges.map(({ icon: Icon, text }) => (
-              <div className="stk-badge" key={text}>
-                <Icon strokeWidth={1.5} />
-                <span>{text}</span>
-              </div>
-            ))}
-          </div>
+          <Link to="/#contact" className="stk-hero__cta">
+            Demander une démo <ChevronRight aria-hidden="true" />
+          </Link>
         </div>
       </header>
 
+      {/* POINTS CLÉS */}
+      <section className="stk-points" aria-label="Les points clés du terminal de saisie">
+        <ul className="stk-container stk-points__list">
+          {heroPoints.map(({ icon: Icon, text }) => (
+            <li key={text}>
+              <Icon aria-hidden="true" />
+              <span>{text}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* FONCTIONNALITÉS */}
-      <section className="stk-section">
+      <section className="stk-section" aria-labelledby="stk-features-title">
         <div className="stk-container">
           <header className="stk-head">
             <div>
-              <p className="stk-eyebrow stk-eyebrow--small">Les fonctionnalités</p>
-              <h2>Un terminal polyvalent pour toutes vos opérations</h2>
+              <p className="stk-eyebrow">Les fonctionnalités</p>
+              <h2 id="stk-features-title">Un terminal polyvalent pour toutes vos opérations</h2>
             </div>
           </header>
 
@@ -158,7 +150,7 @@ export default function App() {
               <li className="stk-feature" key={title}>
                 <span className="stk-feature__num">0{i + 1}</span>
                 <div className="stk-feature__icon">
-                  <Icon strokeWidth={1.9} />
+                  <Icon strokeWidth={1.9} aria-hidden="true" />
                 </div>
                 <h3>{title}</h3>
                 <p>{text}</p>
@@ -171,7 +163,7 @@ export default function App() {
       {/* FONCTIONNEMENT */}
       <section className="stk-flow-band">
         <div className="stk-container">
-          <p className="stk-eyebrow stk-eyebrow--small">Un fonctionnement simple</p>
+          <p className="stk-eyebrow">Un fonctionnement simple</p>
           <h2>
             De la saisie à la mise à jour <span>dans INNOSHOP</span>
           </h2>
@@ -179,16 +171,16 @@ export default function App() {
           <div className="stk-steps">
             {steps.map((s, i) => (
               <React.Fragment key={s.title}>
-                <div className={`stk-step ${s.wide ? "stk-step--wide" : ""}`}>
+                <div className="stk-step">
                   <div className="stk-step__image">
                     <span className="stk-step__num">0{i + 1}</span>
-                    <img src={s.img} alt={s.title} loading="lazy" />
+                    <img src={s.img} alt={s.title} loading="lazy" decoding="async" />
                   </div>
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
                 </div>
                 {i < steps.length - 1 && (
-                  <ArrowRight className="stk-steps__arrow" strokeWidth={2.4} />
+                  <ArrowRight className="stk-steps__arrow" strokeWidth={2.4} aria-hidden="true" />
                 )}
               </React.Fragment>
             ))}
@@ -201,7 +193,7 @@ export default function App() {
         <div className="stk-container">
           <header className="stk-head">
             <div>
-              <p className="stk-eyebrow stk-eyebrow--small">Idéal pour tous les commerces</p>
+              <p className="stk-eyebrow">Idéal pour tous les commerces</p>
               <h2>Une solution adaptée à votre activité</h2>
             </div>
           </header>
@@ -210,7 +202,7 @@ export default function App() {
             {shops.map((s) => (
               <figure className="stk-shop" key={s.label}>
                 <div className="stk-shop__image">
-                  <img src={s.img} alt={s.label} loading="lazy" />
+                  <img src={s.img} alt={s.label} loading="lazy" decoding="async" />
                 </div>
                 <figcaption>{s.label}</figcaption>
               </figure>
@@ -223,11 +215,11 @@ export default function App() {
       <section className="stk-section">
         <div className="stk-container stk-support">
           <div className="stk-support__image">
-            <img src={tpda} alt="Notre accompagnement" loading="lazy" />
+            <img src={tpda} alt="Notre accompagnement" loading="lazy" decoding="async" />
           </div>
 
           <div className="stk-support__content">
-            <p className="stk-eyebrow stk-eyebrow--small">Notre accompagnement</p>
+            <p className="stk-eyebrow">Notre accompagnement</p>
             <h2>Installation, formation et support</h2>
             <p className="stk-support__intro">
               Notre équipe technique vous accompagne à chaque étape pour une
@@ -237,15 +229,15 @@ export default function App() {
             <ul className="stk-support__list">
               {support.map(({ icon: Icon, text }) => (
                 <li key={text}>
-                  <Icon />
+                  <Icon aria-hidden="true" />
                   <span>{text}</span>
                 </li>
               ))}
             </ul>
 
-            <a href="/#contact" className="stk-btn">
-              Demander une démonstration <ArrowRight />
-            </a>
+            <Link to="/#contact" className="stk-btn">
+              Demander une démonstration <ArrowRight aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>

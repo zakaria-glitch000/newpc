@@ -1,7 +1,9 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import {
   Smartphone,
   Settings,
+  ShieldCheck,
   Wifi,
   BookOpen,
   ConciergeBell,
@@ -11,12 +13,14 @@ import {
   BarChart3,
   RefreshCw,
   Timer,
-  Users,
-  ChefHat,
+  ListChecks,
+  CircleCheck,
   TrendingUp,
+  Users,
   Wrench,
   Headset,
   ArrowRight,
+  ChevronRight,
 } from "lucide-react";
 
 import "./Pda.css";
@@ -37,7 +41,7 @@ const cards = [
     subtitle: "Robuste, léger et performant",
     features: [
       { icon: Smartphone, label: 'Écran tactile 5"' },
-      { icon: Settings, label: "Design robuste" },
+      { icon: ShieldCheck, label: "Design robuste" },
       { icon: Wifi, label: "Wi-Fi / 4G (Bluetooth)" },
     ],
   },
@@ -72,12 +76,12 @@ const advantages = [
     text: "Commandes envoyées directement en cuisine sans déplacement.",
   },
   {
-    icon: Users,
+    icon: ListChecks,
     title: "Meilleure organisation",
     text: "Suivi des tables et des commandes en temps réel.",
   },
   {
-    icon: ChefHat,
+    icon: CircleCheck,
     title: "Moins d’erreurs",
     text: "Saisie intuitive et claire avec menus visuels.",
   },
@@ -95,25 +99,17 @@ const flow = [
 ];
 
 const services = [
-  { icon: Settings, title: "Installation et paramétrage", text: "Par nos techniciens" },
+  { icon: Wrench, title: "Installation et paramétrage", text: "Par nos techniciens" },
   { icon: Users, title: "Formation des équipes", text: "Utilisation simple et rapide" },
   { icon: Headset, title: "Assistance technique", text: "À distance ou sur site" },
-  { icon: Wrench, title: "Suivi et maintenance", text: "Pour une utilisation en toute sérénité" },
+  { icon: Settings, title: "Suivi et maintenance", text: "Pour une utilisation en toute sérénité" },
 ];
 
-function Logo() {
-  return (
-    <div className="pda-logo" aria-label="PC MAROC">
-      <div></div>
-    </div>
-  );
-}
-
-export default function OraliPage() {
+export default function PdaPage() {
   return (
     <main className="pda-page">
-      {/* HERO (inchangé) */}
-      <section id="accueil" className="pda-hero">
+      {/* HERO */}
+      <section id="accueil" className="pda-hero" aria-labelledby="pda-hero-title">
         <img
           className="pda-hero__bg"
           src={heroImage}
@@ -121,41 +117,39 @@ export default function OraliPage() {
           aria-hidden="true"
           fetchPriority="high"
         />
-        <div className="pda-hero__fade" />
+        <div className="pda-hero__fade" aria-hidden="true" />
 
         <div className="pda-hero__inner">
-          <Logo />
+          <span className="pda-hero__badge">
+            <span className="pda-hero__dot" /> Terminal mobile CSI
+          </span>
 
-          <div className="pda-hero__text">
-            <p className="pda-eyebrow"></p>
-            <h1>
-              Un service plus rapide
-              <br /><p className="pda-eyebrow">au bout des mains</p>
-              
-            </h1>
-            <p className="pda-hero__desc">
-              Le terminal mobile CSI vous permet de prendre les commandes
-              directement à table, de les envoyer en cuisine via le KDS et de
-              les intégrer à votre caisse, pour un service fluide et plus
-              efficace.
-            </p>
-          </div>
-
-          <p className="pda-hero__script" aria-hidden="true">
-            La prise de commande
+          <h1 id="pda-hero-title">
+            Un service plus rapide
             <br />
-            en toute mobilité
+            <span>au bout des mains.</span>
+          </h1>
+
+          <p className="pda-hero__desc">
+            Le terminal mobile CSI vous permet de prendre les commandes
+            directement à table, de les envoyer en cuisine via le KDS et de
+            les intégrer à votre caisse, pour un service fluide et plus
+            efficace.
           </p>
+
+          <Link to="/#contact" className="pda-hero__cta">
+            Demander une démo <ChevronRight aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
       {/* LES 3 PRODUITS */}
-      <section id="solutions" className="pda-section">
+      <section id="solutions" className="pda-section" aria-labelledby="pda-products-title">
         <div className="pda-container">
           <header className="pda-head">
             <div>
-              <p className="pda-eyebrow pda-eyebrow--small">Le terminal CSI</p>
-              <h2>Tout ce qu’il faut au bout des doigts</h2>
+              <p className="pda-eyebrow">Le terminal CSI</p>
+              <h2 id="pda-products-title">Tout ce qu’il faut au bout des doigts</h2>
             </div>
             <p>Un terminal robuste, une interface simple et un plan de salle en temps réel.</p>
           </header>
@@ -168,7 +162,7 @@ export default function OraliPage() {
               >
                 <div className="pda-phone__image">
                   <span className="pda-phone__tag">0{i + 1}</span>
-                  <img src={card.img} alt={card.title} loading="lazy" />
+                  <img src={card.img} alt={card.title} loading="lazy" decoding="async" />
                 </div>
 
                 <div className="pda-phone__body">
@@ -178,7 +172,7 @@ export default function OraliPage() {
                   <ul className="pda-phone__features">
                     {card.features.map(({ icon: Icon, label }) => (
                       <li key={label}>
-                        <Icon />
+                        <Icon aria-hidden="true" />
                         <span>{label}</span>
                       </li>
                     ))}
@@ -194,16 +188,14 @@ export default function OraliPage() {
       <section className="pda-advantages">
         <div className="pda-container">
           <div className="pda-advantages__head">
-            <p className="pda-eyebrow pda-eyebrow--small">
-              Les avantages pour votre établissement
-            </p>
+            <p className="pda-eyebrow">Les avantages pour votre établissement</p>
             <h2>Un service plus fluide et plus efficace</h2>
           </div>
 
           <div className="pda-advantages__grid">
             {advantages.map(({ icon: Icon, title, text }) => (
               <article className="pda-advantage" key={title}>
-                <Icon />
+                <Icon aria-hidden="true" />
                 <h3>{title}</h3>
                 <p>{text}</p>
               </article>
@@ -215,7 +207,7 @@ export default function OraliPage() {
       {/* SOLUTION CONNECTÉE */}
       <section id="fonctionnement" className="pda-flow-band">
         <div className="pda-container">
-          <p className="pda-eyebrow pda-eyebrow--small">Une solution connectée</p>
+          <p className="pda-eyebrow">Une solution connectée</p>
           <h2>
             De la table à la cuisine, <span>sans délai</span>
           </h2>
@@ -225,7 +217,7 @@ export default function OraliPage() {
               <React.Fragment key={step.label}>
                 <figure className="pda-flow__step">
                   <div className="pda-flow__image">
-                    <img src={step.img} alt={step.label} loading="lazy" />
+                    <img src={step.img} alt={step.label} loading="lazy" decoding="async" />
                   </div>
                   <figcaption>
                     <span>0{i + 1}</span>
@@ -233,7 +225,7 @@ export default function OraliPage() {
                   </figcaption>
                 </figure>
                 {i < flow.length - 1 && (
-                  <ArrowRight className="pda-flow__arrow" strokeWidth={2.4} />
+                  <ArrowRight className="pda-flow__arrow" strokeWidth={2.4} aria-hidden="true" />
                 )}
               </React.Fragment>
             ))}
@@ -245,11 +237,11 @@ export default function OraliPage() {
       <section className="pda-section">
         <div className="pda-container pda-support">
           <div className="pda-support__image">
-            <img src={tci} alt="Notre accompagnement" loading="lazy" />
+            <img src={tci} alt="Notre accompagnement" loading="lazy" decoding="async" />
           </div>
 
           <div className="pda-support__content">
-            <p className="pda-eyebrow pda-eyebrow--small">Notre accompagnement</p>
+            <p className="pda-eyebrow">Notre accompagnement</p>
             <h2>Installation, formation et support</h2>
             <p className="pda-support__intro">
               Notre équipe technique vous accompagne à chaque étape pour une
@@ -259,7 +251,7 @@ export default function OraliPage() {
             <ul className="pda-support__list">
               {services.map(({ icon: Icon, title, text }) => (
                 <li key={title}>
-                  <Icon />
+                  <Icon aria-hidden="true" />
                   <div>
                     <h4>{title}</h4>
                     <p>{text}</p>
@@ -268,9 +260,9 @@ export default function OraliPage() {
               ))}
             </ul>
 
-            <a href="/#contact" className="pda-btn">
-              Demander une démonstration <ArrowRight />
-            </a>
+            <Link to="/#contact" className="pda-btn">
+              Demander une démonstration <ArrowRight aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>

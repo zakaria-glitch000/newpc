@@ -143,7 +143,7 @@ export function Hero() {
               className="mt-9 flex flex-wrap items-center gap-4"
             >
               <a
-                href="#demo"
+                href="#contact"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#f96302] px-7 py-3.5 text-sm font-bold text-white shadow-md transition-all hover:bg-[#e05500] hover:shadow-lg active:scale-[0.98]"
               >
                 Demander une démo
@@ -162,15 +162,7 @@ export function Hero() {
         </div>
 
         {/* BOUTON WHATSAPP FLOTTANT EN BAS À DROITE (COMME SUR L'IMAGE) */}
-        <a
-          href="https://wa.me/212600000000"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Contactez-nous sur WhatsApp"
-          className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-110"
-        >
-          <MessageCircle className="h-7 w-7 fill-current" />
-        </a>
+
       </section>
 
       {/* SECTION 2: BIEN PLUS QU'UNE CAISSE ENREGISTREUSE (FOND BLANC) */}
