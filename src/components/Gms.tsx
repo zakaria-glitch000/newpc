@@ -116,7 +116,7 @@ const GmsCsiPage = () => {
             </span>
 
             <h1 className="mt-5 text-4xl font-black leading-tight tracking-tight text-white md:text-5xl xl:text-6xl">
-              GMS <span className="text-orange-400">Back-Office</span>
+            <span className="text-orange-400">Back-Office</span>
             </h1>
 
             <p className="mt-5 max-w-xl text-base text-white/85 md:text-lg">

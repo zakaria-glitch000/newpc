@@ -26,7 +26,7 @@ const WHATSAPP_NUMBER = '212661973253';
 const LOGO_ORANGE = '#F57C1F';
 const LOGO_WHITE = '#FFFFFF';
 
-function FooterLogo({ height = '2.4em' }: { height?: string }) {
+function FooterLogo({ height = '2em' }: { height?: string }) {
   return (
     <svg
       viewBox="0 0 1609 213"
