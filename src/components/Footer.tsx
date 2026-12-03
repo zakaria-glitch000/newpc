@@ -18,11 +18,61 @@ import {
   COMPANY,
 } from '@/data/content';
 
-import { Logo } from './ui/Logo';
-
 import { useEffect, useRef, useState } from 'react';
 
 const WHATSAPP_NUMBER = '212661973253';
+
+/* ---------- Logo du footer (intégré ici : P orange, reste en blanc) ---------- */
+const LOGO_ORANGE = '#F57C1F';
+const LOGO_WHITE = '#FFFFFF';
+
+function FooterLogo({ height = '2.4em' }: { height?: string }) {
+  return (
+    <svg
+      viewBox="0 0 1609 213"
+      style={{ height, width: 'auto' }}
+      className="shrink-0"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="PC MAROC"
+    >
+      {/* Monogramme PC */}
+      <g transform="scale(0.4765)">
+        {/* Barre orange supérieure gauche */}
+        <path d="M85 2 H388 C330 18 280 55 243 116 H0 Z" fill={LOGO_ORANGE} />
+        {/* Arc supérieur du C (blanc) */}
+        <path
+          d="M440 0 H818 L735 116 H500 C440 116 395 150 378 202 H238 C250 90 330 15 440 0 Z"
+          fill={LOGO_WHITE}
+        />
+        {/* Corps du P (orange) */}
+        <path
+          d="M0 215 H385 C430 215 452 195 452 170 C452 160 450 153 447 147 C460 138 480 133 520 133 H588 C596 250 520 330 400 330 H137 V445 H0 Z"
+          fill={LOGO_ORANGE}
+        />
+        {/* Arc inférieur du C (blanc) */}
+        <path
+          d="M283 348 C340 352 420 350 488 330 H818 L735 447 H400 C350 447 310 400 283 348 Z"
+          fill={LOGO_WHITE}
+        />
+      </g>
+
+      {/* Texte MAROC (blanc) */}
+      <g fill={LOGO_WHITE} transform="translate(55, 0)">
+        <path d="M377 209 L417 24 Q422 5 441 5 Q455 5 464 20 L511 116 L558 20 Q567 5 581 5 Q600 5 604 24 L644 209 H599 L577 84 L531 173 Q522 210 511 210 Q500 210 491 173 L443 84 L421 209 Z" />
+        <path d="M650 209 L748 22 Q760 5 772 5 Q785 5 795 22 L889 209 H835 L812 170 H748 L766 108 H794 L768 66 L702 209 Z" />
+        <path d="M906 5 H1035 C1080 5 1102 33 1102 70 C1102 100 1088 117 1067 127 L1120 209 H1057 L1015 162 H972 V97 H1045 Q1058 97 1058 76 Q1058 50 1038 50 H950 V209 H906 Z" />
+        <path
+          fillRule="evenodd"
+          clipRule="evenodd"
+          d="M1215 5 H1263 C1330 5 1366 45 1366 107 C1366 169 1330 209 1263 209 H1215 C1148 209 1128 169 1128 107 C1128 45 1148 5 1215 5 Z M1215 50 C1186 50 1171 74 1171 107 C1171 140 1186 164 1215 164 H1263 C1292 164 1307 140 1307 107 C1307 74 1292 50 1263 50 Z"
+        />
+        <path d="M1554 5 V50 H1455 C1430 50 1411 70 1411 107 C1411 144 1430 164 1455 164 H1554 V209 H1444 C1394 209 1368 160 1368 107 C1368 54 1394 5 1444 5 Z" />
+      </g>
+    </svg>
+  );
+}
 
 const solutionLinks = SOLUTIONS.map((s) => ({
   label: s.title,
@@ -153,10 +203,7 @@ export function Footer() {
           {/* Brand & Socials */}
           <div className="flex flex-col justify-between space-y-6">
             <div>
-              {/* Le logo est bleu marine : on le pose sur une pastille blanche */}
-              <div className="inline-flex rounded-xl bg-white px-4 py-2.5 shadow-lg shadow-black/30">
-                <Logo />
-              </div>
+              <FooterLogo />
 
               <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/85">
                 Solutions IT, logiciels et systèmes professionnels pour

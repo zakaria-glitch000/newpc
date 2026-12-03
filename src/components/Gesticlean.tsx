@@ -831,7 +831,7 @@ export default function Gesticlean() {
             </div>
 
             <h1>
-              Solution logicielle
+              Solution métier  
               <span>pour pressing &amp; blanchisserie.</span>
             </h1>
 

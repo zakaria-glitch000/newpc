@@ -1307,7 +1307,10 @@ export default function SolutionsRestauration() {
                   transition={{ duration: 0.5 }}
                   className="h-full"
                 >
-                  <article className="group flex h-full flex-col overflow-hidden rounded-[32px] border border-slate-200/80 bg-white shadow-[0_12px_32px_-16px_rgba(15,23,42,0.18)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_-18px_rgba(15,23,42,0.28)]">
+                  <a
+                    href={href}
+                    className="group flex cursor-pointer h-full flex-col overflow-hidden rounded-[32px] border border-slate-200/80 bg-white shadow-[0_12px_32px_-16px_rgba(15,23,42,0.18)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_-18px_rgba(15,23,42,0.28)] focus:outline-none focus-visible:ring-4 focus-visible:ring-orange-300/60"
+                  >
                     {/* Visuel + badge */}
                     <div
                       className="relative"
@@ -1358,17 +1361,16 @@ export default function SolutionsRestauration() {
                         ))}
                       </ul>
 
-                      <a
-                        href={href}
+                      <div
                         className="mt-auto flex items-center justify-between border-t border-slate-100 pt-5 text-sm font-semibold text-[#0b1b3a]"
                       >
                         <span className="underline-offset-4 group-hover:underline">
                           {cta}
                         </span>
                         <ArrowUpRight className="h-[18px] w-[18px]" />
-                      </a>
+                      </div>
                     </div>
-                  </article>
+                  </a>
                 </motion.div>
               ),
             )}
