@@ -7,7 +7,6 @@ import {
   Check,
   CreditCard,
   Monitor,
-  QrCode,
   Radio,
   Settings2,
   ShieldCheck,
@@ -21,6 +20,7 @@ import {
   Languages,
   Wifi,
 } from 'lucide-react';
+import heroImage from "@/assets/br.jpeg";
 
 const advantages = [
   {
@@ -275,7 +275,7 @@ export function BornesCommande() {
   return (
     <div className="bg-white text-slate-800">
       {/* =========================================================
-          HERO (inchangé)
+          HERO
       ========================================================== */}
       <section className="relative overflow-hidden bg-slate-50 py-20 lg:py-28">
         <div className="absolute inset-0 bg-gradient-to-br from-orange-50/70 via-transparent to-amber-50/30" />
@@ -348,54 +348,19 @@ export function BornesCommande() {
               </div>
             </motion.div>
 
+            {/* IMAGE DE LA BORNE */}
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, delay: 0.1 }}
               className="relative"
             >
-              <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-4 shadow-premium">
-                <div className="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-orange-950 p-8 sm:p-12">
-                  <div className="mx-auto max-w-sm">
-                    <div className="rounded-2xl border-4 border-slate-600 bg-slate-950 p-3 shadow-2xl">
-                      <div className="overflow-hidden rounded-xl bg-white">
-                        <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
-                          <div className="flex items-center gap-2">
-                            <div className="h-7 w-7 rounded-lg bg-orange-600" />
-                            <span className="text-sm font-semibold text-slate-900">
-                              Votre enseigne
-                            </span>
-                          </div>
-
-                          <QrCode className="h-5 w-5 text-slate-400" />
-                        </div>
-
-                        <div className="grid grid-cols-2 gap-3 p-4">
-                          {['Menu', 'Produits', 'Promotions', 'Commande'].map(
-                            (item) => (
-                              <div
-                                key={item}
-                                className="rounded-xl bg-slate-50 p-4 text-center"
-                              >
-                                <div className="mx-auto h-9 w-9 rounded-lg bg-orange-100" />
-                                <p className="mt-2 text-xs font-medium text-slate-700">
-                                  {item}
-                                </p>
-                              </div>
-                            )
-                          )}
-                        </div>
-
-                        <div className="m-4 rounded-xl bg-orange-600 px-4 py-3 text-center text-sm font-semibold text-white">
-                          Commencer ma commande
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="mx-auto mt-4 h-8 w-32 rounded-b-xl bg-slate-600" />
-                    <div className="mx-auto h-3 w-52 rounded-full bg-slate-700" />
-                  </div>
-                </div>
+              <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white p-4 shadow-premium">
+                <img
+                  src={heroImage}
+                  alt="Borne de commande interactive"
+                  className="h-auto w-full rounded-2xl"
+                />
               </div>
 
               <div className="absolute -bottom-5 -left-5 hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-lg sm:block">

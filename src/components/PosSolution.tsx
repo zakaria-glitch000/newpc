@@ -21,6 +21,7 @@ import {
   WifiOff,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import heroImage from "@/assets/hr.jpeg";
 
 const fadeUp = {
   hidden: {
@@ -147,7 +148,7 @@ export function PosSolution() {
 
               <div className="relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 p-3 shadow-2xl">
                 <img
-                  src="https://caisse.adixon.fr/assets/caisse-restaurant-moderne-PjP3nlO_.jpg"
+                  src={heroImage}
                   alt="Solution de caisse professionnelle"
                   className="h-auto w-full rounded-2xl object-cover"
                 />
