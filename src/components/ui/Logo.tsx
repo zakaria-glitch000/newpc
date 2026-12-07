@@ -1,7 +1,6 @@
 interface LogoProps {
   className?: string;
   showSubtitle?: boolean;
-  /** Hauteur du logo (défaut 1.9em, avant 2.3em) */
   height?: string;
 }
 
@@ -9,7 +8,6 @@ const BLEU_MARINE = '#132D4B';
 const ORANGE = '#F57C1F';
 const DEFAULT_HEIGHT = '1.9em';
 
-/** Monogramme PC seul (viewBox 818 x 447, tracé d'après l'image) */
 function MonogramPaths() {
   return (
     <>

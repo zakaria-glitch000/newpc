@@ -177,7 +177,6 @@ export default function Innoshop() {
                 className="block h-auto w-full"
               />
 
-              {/* bandeau sous l'image (ne cache plus la photo) */}
               <div className="flex items-center justify-between gap-3 border-t border-white/10 bg-[#111113] p-4 sm:p-5">
                 <div className="min-w-0">
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-orange-300">

@@ -1834,7 +1834,6 @@
   background: var(--surface-alt);
 }
 
-/* Background decoration */
 
 .ns-services::before {
   content: "";

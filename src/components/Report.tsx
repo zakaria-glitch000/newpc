@@ -4,7 +4,7 @@ import {
   BarChart3, Clock, Smartphone, ShieldCheck, AlertCircle, RotateCcw, Gift,
   CalendarDays, Star, CreditCard, Share2, Laptop, Tablet, Check, MessageCircle,
 } from 'lucide-react';
-import heroImage from '@/assets/rrpp.jpeg'; // <- mets ici l'image du hero Reporting
+import heroImage from '@/assets/rrpp.jpeg'; 
 import crsImage from '@/assets/crs.png';
 
 /* ---------- Constantes ---------- */
@@ -13,7 +13,7 @@ const ORANGE = '#f26522';
 const ORANGE_LIGHT = '#ff8a1f';
 const ORANGE_SOFT = '#ffb36b';
 const BLACK_2 = '#111113';
-const ORANGE_TEXT = 'text-[#c24e08]'; // orange lisible sur fond clair
+const ORANGE_TEXT = 'text-[#c24e08]'; 
 
 const ICON_GRADIENTS = ['from-[#ff8a1f] to-[#f26522]', 'from-[#ffb36b] to-[#f26522]'];
 

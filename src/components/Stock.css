@@ -1,14 +1,12 @@
 /* =========================================
    TERMINAL DE SAISIE / INNOSHOP
-   Hero sombre (image + badge orange), puis
-   style éditorial noir / orange / blanc,
-   coins droits.
+ 
 ========================================= */
 
 .stk-page {
-  --stk-top: 96px; /* hauteur de ta navbar fixe : mets 0 si tu n'en as pas */
+  --stk-top: 96px; 
   --stk-orange: #f26a1b;
-  --stk-orange-dark: #c24e08; /* contraste AA pour les petits textes sur blanc */
+  --stk-orange-dark: #c24e08; 
   --stk-ink: #0b1220;
   --stk-text: #3b4560;
   --stk-muted: #5b657d;
@@ -28,7 +26,6 @@
   box-sizing: border-box;
 }
 
-/* reset à spécificité nulle : les classes gagnent toujours, sans !important */
 :where(.stk-page) :is(h1, h2, h3, p, ul, ol, figure) {
   margin: 0;
   padding: 0;
@@ -53,7 +50,6 @@
   background: #fff;
 }
 
-/* eyebrow : petit label de section */
 
 .stk-eyebrow {
   margin-bottom: 12px;
@@ -69,7 +65,6 @@
   color: var(--stk-orange);
 }
 
-/* en-tête de section */
 
 .stk-head {
   display: flex;

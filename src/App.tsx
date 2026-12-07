@@ -66,7 +66,7 @@ function ScrollToTop() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    // Ne pas remonter en haut si on navigue vers une ancre.
+
     if (window.location.hash === '#contact') {
       return;
     }
@@ -119,7 +119,7 @@ function CopyProtection() {
     const preventCopy = (e: ClipboardEvent) => {
       const target = e.target as HTMLElement | null;
 
-      // Autoriser la copie dans les champs de formulaire.
+      
       if (
         target?.closest(
           'input, textarea, select, [contenteditable="true"]'
@@ -148,7 +148,7 @@ function CopyProtection() {
     const preventContextMenu = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
 
-      // Garder le menu contextuel dans les champs de formulaire.
+   
       if (
         target?.closest(
           'input, textarea, select, [contenteditable="true"]'

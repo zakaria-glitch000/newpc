@@ -16,13 +16,11 @@ export function Industries({ onSelectIndustry }: IndustriesProps) {
   const navigate = useNavigate();
 
   const handleCardClick = (industry: Industry, index: number) => {
-    // Garder le comportement existant si onSelectIndustry est fourni
     if (onSelectIndustry) {
       onSelectIndustry(industry, index);
       return;
     }
 
-    // Chaînes et Franchise → Franchise.tsx
     if (
       industry.title
         .trim()
@@ -33,7 +31,6 @@ export function Industries({ onSelectIndustry }: IndustriesProps) {
       return;
     }
 
-    // Retail Moderne → Innep
     if (
       industry.title.trim().toLowerCase() === 'retail moderne'
     ) {

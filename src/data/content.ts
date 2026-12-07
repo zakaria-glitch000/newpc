@@ -982,7 +982,7 @@ phone2: '0661 97 32 53',
 
   social: {
     linkedin: '#',
-    instagram: 'https://www.instagram.com/oralisystems?vrfl=MTRoa202bzd0eG5peA==',
+    instagram: '#',
     facebook: '#',
   },
 } as const;

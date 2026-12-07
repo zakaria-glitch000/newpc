@@ -1,9 +1,5 @@
 /* =====================================================
    BALANCE CONNECTÉE
-   Hero sombre (image + badge orange), puis
-   style éditorial noir / orange / blanc,
-   coins droits.
-   (classes préfixées bl- pour éviter les conflits)
 ===================================================== */
 
 /* =====================================================
@@ -11,9 +7,9 @@
 ===================================================== */
 
 .bl-page {
-  --bl-top: 96px; /* hauteur de ta navbar fixe : mets 0 si tu n'en as pas */
+  --bl-top: 96px; 
   --bl-orange: #f26a1b;
-  --bl-orange-dark: #c24e08; /* contraste AA pour les petits textes sur blanc */
+  --bl-orange-dark: #c24e08; 
   --bl-ink: #0b1220;
   --bl-text: #2b3350;
   --bl-muted: #5b657d;
@@ -35,7 +31,6 @@
   box-sizing: border-box;
 }
 
-/* reset à spécificité nulle : les classes gagnent toujours, sans !important */
 :where(.bl-page) :is(h1, h2, h3, h4, p, ul, ol, figure) {
   margin: 0;
   padding: 0;
@@ -77,7 +72,6 @@
   text-transform: uppercase;
 }
 
-/* sur fond noir, l'orange vif est lisible */
 .bl-integrated .bl-eyebrow,
 .bl-features__panel .bl-eyebrow {
   color: var(--bl-orange);

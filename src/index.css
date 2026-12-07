@@ -94,7 +94,6 @@
   }
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
 }
@@ -116,7 +115,6 @@
    PROTECTION CONTRE LA COPIE
 ================================ */
 
-/* Empêcher la sélection du texte */
 body,
 body * {
   -webkit-user-select: none;
@@ -126,7 +124,7 @@ body * {
   -webkit-touch-callout: none;
 }
 
-/* Garder les champs utilisables */
+
 input,
 textarea,
 select,
@@ -137,13 +135,13 @@ select,
   user-select: text;
 }
 
-/* Empêcher le glisser-déposer des images */
+
 img {
   -webkit-user-drag: none;
   user-drag: none;
 }
 
-/* Garder les liens et boutons fonctionnels */
+
 a,
 button {
   -webkit-user-select: none;

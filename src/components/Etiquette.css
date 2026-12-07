@@ -1,10 +1,10 @@
 /* =========================================
     — ÉTIQUETTES ÉLECTRONIQUES
-   Reproduction de la maquette
+ 
 ========================================= */
 
 .etq-page {
-  --etq-top: 80px; /* hauteur de ta navbar fixe : mets 0 si tu n'en as pas */
+  --etq-top: 80px; 
   --etq-orange: #f26a1b;
   --etq-navy: #12224d;
   --etq-deep: #0c1a55;

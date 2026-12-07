@@ -8,9 +8,9 @@
 ========================================= */
 
 .zb-page {
-  --zb-top: 96px; /* hauteur de ta navbar fixe : mets 0 si tu n'en as pas */
+  --zb-top: 96px;
   --zebra-orange: #f26a1b;
-  --zebra-orange-dark: #c24e08; /* contraste AA pour les petits textes sur blanc */
+  --zebra-orange-dark: #c24e08; 
   --zebra-ink: #0b1220;
   --zebra-text: #334155;
   --zebra-muted: #5b657d;
@@ -30,7 +30,6 @@
   box-sizing: border-box;
 }
 
-/* reset à spécificité nulle : les classes gagnent toujours, sans !important */
 :where(.zb-page) :is(h1, h2, h3, h4, p, ul, figure) {
   margin: 0;
   padding: 0;
@@ -53,7 +52,6 @@
   margin: 0 auto;
 }
 
-/* eyebrow (petit label de section) */
 
 .zb-eyebrow {
   margin-bottom: 10px;

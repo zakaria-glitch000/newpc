@@ -101,7 +101,6 @@ const expertisesData = [
   }
 ];
 
-// Halo orange discret qui pulse sur les onglets non sélectionnés
 const tabPulse = {
   boxShadow: [
     '0 0 0 0 rgba(249,115,22,0)',
@@ -110,10 +109,8 @@ const tabPulse = {
   ]
 };
 
-// Durée (ms) avant de passer automatiquement au métier suivant
 const AUTO_DELAY = 5000;
 
-// Ordre d'affichage des onglets ET de la rotation automatique
 const ROTATION_ORDER = ['restauration', 'commerce', 'pressing', 'spa', 'dev'];
 const orderedExpertises = ROTATION_ORDER.map((id) => expertisesData.find((item) => item.id === id));
 
@@ -126,8 +123,7 @@ export default function NosExpertises() {
 
   const activeData = orderedExpertises.find((item) => item.id === activeTab) || orderedExpertises[0];
 
-  // Rotation automatique : le timer redémarre à chaque changement d'onglet
-  // et s'arrête quand la souris / le focus est sur la section.
+
   useEffect(() => {
     if (reduceMotion || isPaused) return undefined;
 
@@ -141,8 +137,7 @@ export default function NosExpertises() {
     return () => clearTimeout(timer);
   }, [activeTab, isPaused, reduceMotion]);
 
-  // Garde l'onglet actif au centre de la barre scrollable (mobile),
-  // sans faire défiler la page verticalement
+
   useEffect(() => {
     const container = tabsContainerRef.current;
     const tab = tabRefs.current[activeTab];
@@ -224,7 +219,6 @@ export default function NosExpertises() {
                   <span className={isActive ? 'text-white' : 'text-orange-500'}>{item.icon}</span>
                   <span>{item.title}</span>
 
-                  {/* Barre de progression : montre le temps avant le prochain métier */}
                   {isActive && !reduceMotion && (
                     <motion.span
                       key={`progress-${activeTab}-${isPaused}`}
@@ -241,11 +235,9 @@ export default function NosExpertises() {
           </div>
         </div>
 
-        {/* Dégradé à droite (mobile) : montre qu'on peut faire défiler les onglets */}
         <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-slate-50 to-transparent sm:hidden" />
       </div>
 
-      {/* BANNIÈRE : toute la carte est cliquable */}
       <Link
         to={activeData.linkUrl}
         aria-label={`Découvrir la solution ${activeData.title}`}

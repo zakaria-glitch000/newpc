@@ -15,7 +15,7 @@ const DARK = '#0F0F0F';
 const ORANGE_MAIN = '#EA580C';
 const ORANGE_GRADIENT = 'linear-gradient(90deg, #F59E0B 0%, #EA580C 50%, #C2410C 100%)';
 const CHARCOAL = '#27272A';
-const ZINC_ACCENT = '#3F3F46'; // Remplace le teal par un gris anthracite contrasté
+const ZINC_ACCENT = '#3F3F46';
 
 const ACCENTS = {
   gold: {

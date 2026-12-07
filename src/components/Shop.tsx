@@ -46,8 +46,7 @@ import commercesImage from '@/assets/shoop.jpeg';
 
 /* =====================================================
    LIEN DES CARTES MÉTIERS
-   Chemin de la page Innoshop : adaptez-le à votre route réelle
-   (ex. '/innoshop', '/Innoshop', '/solutions/innoshop'...)
+
 ===================================================== */
 
 

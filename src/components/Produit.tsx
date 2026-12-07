@@ -183,7 +183,6 @@ export default function ProductsSection() {
 
                     {/* PHOTO PLEINE LARGEUR — image affichée en entier */}
                     <div className="relative h-52 overflow-hidden bg-slate-950">
-                      {/* fond : même image floutée pour remplir tout l'espace */}
                       <img
                         src={product.image}
                         alt=""
@@ -191,7 +190,6 @@ export default function ProductsSection() {
                         loading="lazy"
                         className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl"
                       />
-                      {/* image complète au premier plan */}
                       <img
                         src={product.image}
                         alt={product.title}

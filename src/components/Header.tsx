@@ -136,19 +136,16 @@ const CATEGORY_ROUTES: Record<string, string> = {
   pressing: '/Gesticlean',
 };
 
-// URL de la famille
 const getCategoryUrl = (categoryKey: string): string => {
   return CATEGORY_ROUTES[categoryKey] || '/';
 };
 
-// Toutes les sous-familles utilisent le lien de leur famille
 const getSubCategoryUrl = (categoryKey: string, _slug: string): string => {
   return getCategoryUrl(categoryKey);
 };
 
 // ======================================================
 // PRODUITS
-// (adapte les href aux routes réelles de ton site)
 // ======================================================
 
 const PRODUCTS = [
@@ -351,7 +348,6 @@ export function Header() {
         return;
       }
 
-      // Navigation vers les pages internes
       if (href.startsWith('/')) {
         setPendingHash('');
 

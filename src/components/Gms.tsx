@@ -14,7 +14,6 @@ const ICON_BG =
 /* Orange lisible sur fond clair (contraste AA) */
 const ORANGE_TEXT = 'text-[#c24e08]';
 
-/* ---------- Petits composants ---------- */
 
 type FeatureCardProps = {
   icon: LucideIcon;

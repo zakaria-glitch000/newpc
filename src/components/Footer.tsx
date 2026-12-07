@@ -22,7 +22,6 @@ import { useEffect, useRef, useState } from 'react';
 
 const WHATSAPP_NUMBER = '212661973253';
 
-/* ---------- Logo du footer (intégré ici : P orange, reste en blanc) ---------- */
 const LOGO_ORANGE = '#F57C1F';
 const LOGO_WHITE = '#FFFFFF';
 
@@ -107,7 +106,6 @@ export function Footer() {
   const [pendingHash, setPendingHash] = useState<string | null>(null);
   const timeoutRef = useRef<number | null>(null);
 
-  // Navigation vers une section après le chargement de l'accueil
   useEffect(() => {
     if (!pendingHash || location.pathname !== '/') return;
 

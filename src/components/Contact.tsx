@@ -30,7 +30,6 @@ export function Contact() {
     const form = e.currentTarget;
     const data = new FormData(form);
 
-    // Honeypot anti-spam : ce champ doit rester vide.
     if (String(data.get('botcheck') ?? '').trim() !== '') return;
 
     if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
@@ -160,7 +159,6 @@ export function Contact() {
                   </div>
 
                   <form onSubmit={handleSubmit} className="space-y-4">
-                    {/* Honeypot anti-spam (invisible) */}
                     <input
                       type="text"
                       name="botcheck"

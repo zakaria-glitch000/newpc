@@ -1,12 +1,11 @@
 /* =========================================
    BORNES DE COMMANDE
-   Hero sombre (image + badge orange). Le reste : style éditorial
-   noir / orange / blanc, coins droits.
+
 ========================================= */
 
 .bc-page {
   --bc-orange: #f26a1b;
-  --bc-orange-dark: #c24e08; /* contraste AA sur blanc (textes + bande) */
+  --bc-orange-dark: #c24e08; 
   --bc-ink: #0b1220;
   --bc-navy: #12224d;
   --bc-text: #3b4560;

@@ -23,7 +23,7 @@ import {
 import "./Zebra.css";
 
 /* ------------------------------------------------------------------
-   IMAGES : mêmes imports qu'avant.
+   IMAGES 
 ------------------------------------------------------------------- */
 
 import hero from "@/assets/zebra.jpeg";
@@ -41,7 +41,6 @@ const IMG = {
   step4,
 };
 
-/* Code-barres généré en SVG à partir d'une chaîne (rendu décoratif) */
 function Barcode({ value = "123456789012", height = 44 }) {
   const bars: React.ReactElement[] = [];
   let x = 0;

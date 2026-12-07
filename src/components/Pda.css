@@ -1,14 +1,12 @@
 /* =========================================
    PDA / TERMINAL DE COMMANDE
-   Hero sombre (image + badge orange), puis
-   style éditorial noir / orange / blanc,
-   coins droits.
+ 
 ========================================= */
 
 .pda-page {
-  --pda-top: 96px; /* hauteur de ta navbar fixe : mets 0 si tu n'en as pas */
+  --pda-top: 96px;
   --pda-orange: #f26a1b;
-  --pda-orange-dark: #c24e08; /* contraste AA (textes sur blanc + bande) */
+  --pda-orange-dark: #c24e08; 
   --pda-ink: #0b1220;
   --pda-text: #3b4560;
   --pda-muted: #5b657d;
@@ -28,7 +26,6 @@
   box-sizing: border-box;
 }
 
-/* reset à spécificité nulle : les classes gagnent toujours, sans !important */
 :where(.pda-page) :is(h1, h2, h3, h4, p, ul, figure) {
   margin: 0;
   padding: 0;
@@ -53,7 +50,6 @@
   background: #fff;
 }
 
-/* eyebrow : petit label de section */
 
 .pda-eyebrow {
   margin-bottom: 8px;

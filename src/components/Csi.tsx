@@ -55,11 +55,11 @@ import caiImage from '@/assets/ca.jpeg';
 import supportImage from '@/assets/supportt.jpeg';
 import herImage from '@/assets/cho.jpeg';
 
-import techHeroImage from '@/assets/bn.jpg'; // caisse + sac + jus
+import techHeroImage from '@/assets/bn.jpg'; 
 import clickCollectImage from '@/assets/cc.jpeg';
 import qrOrderImage from '@/assets/qr.jpeg';
 import tmImage from '@/assets/tm.jpeg';
-/* Images « métiers » : adaptez les noms / extensions à vos vrais fichiers */
+
 import posImage from '@/assets/00.png';
 import fastFoodImage from '@/assets/ff.jpeg';
 import restaurantImage from '@/assets/rs.jpeg';
@@ -77,14 +77,12 @@ import Affcsi from './Affcsi';
 
 const CONTACT_LINK = '/#contact';
 
-/* Pages vers lesquelles pointent les 2 cartes « Pilotez votre restaurant ».
-   Adaptez ces chemins aux routes réelles du site. */
 const GMS_LINK = '/gms';
 const REPORT_LINK = '/report';
 
 /* =====================================================
     COULEURS DE LA SECTION FONCTIONNALITÉS
-    (orange CSI, comme le reste de la page)
+
 ===================================================== */
 
 const ACCENT = '#f26522';
@@ -195,11 +193,7 @@ const ADVANTAGES: { icon: ElementType; lines: [string, string] }[] = [
 
 /* =====================================================
     MÉTIERS DE LA RESTAURATION (NOUVELLE SECTION)
-    Mettez vos images dans : src/assets/metiers/
-    Noms attendus (png, jpg, jpeg ou webp) :
-      pos, fast-food, restaurant, pizzeria, boulangerie,
-      court-food, cafe-bar, hotellerie, theme
-    Si une image manque, un dégradé orange s'affiche.
+
 ===================================================== */
 
 type Metier = {
@@ -329,7 +323,7 @@ const METIERS: Metier[] = [
 
 /* =====================================================
     PILOTEZ VOTRE RESTAURANT (ERP / GMS + REPORTING)
-    Style "cartes" : badge jaune, coins arrondis, lien avec flèche
+
 ===================================================== */
 
 const PILOT_CSS = `
@@ -436,9 +430,7 @@ const CSI_BENEFITS: { icon: ElementType; title: string; text: string }[] = [
 
 /* =====================================================
     LOGOS CLIENTS
-    -> Mettez les logos dans : src/assets/clients/
-       (png, jpg, webp, svg) : ils sont chargés automatiquement.
-    -> Si le dossier est vide, 60 placeholders s'affichent.
+  
 ===================================================== */
 
 type ClientLogo = { name: string; src?: string };
@@ -490,7 +482,7 @@ const stagger = {
 };
 
 /* =====================================================
-    LIGNE DE FONCTIONNALITÉ (texte | image, en alternance)
+    LIGNE DE FONCTIONNALITÉ
 ===================================================== */
 
 function FeatureRow({
@@ -614,7 +606,6 @@ const TECH_CARDS: {
 
 /* =====================================================
     MÉTIERS : VITRINE INTERACTIVE
-    Le visiteur choisit son activité -> la vitrine s'adapte.
 ===================================================== */
 
 const AUTO_DELAY = 6; // secondes entre deux métiers (rotation automatique)
@@ -641,8 +632,7 @@ function MetiersShowcase() {
   const CurrentIcon = current.icon;
   const currentImage = current.image;
   const currentName = current.lines.filter(Boolean).join(' ');
-  /* Lien vers la page Affcsi, avec le métier en cours dans l'URL
-     (ex. /Affcsi?metier=pizzeria) pour pouvoir le présélectionner. */
+
   const affHref = `/Affcsi?metier=${current.key}`;
 
   return (

@@ -1,14 +1,12 @@
 /* =========================================
    KDS / ÉCRAN CUISINE
-   Hero sombre (image + badge orange), puis
-   style éditorial noir / orange / blanc,
-   coins droits.
+
 ========================================= */
 
 .kds-page {
-  --kds-top: 96px; /* hauteur de ta navbar fixe : mets 0 si tu n'en as pas */
+  --kds-top: 96px; 
   --kds-orange: #f26a1b;
-  --kds-orange-dark: #c24e08; /* contraste AA pour les petits textes sur blanc */
+  --kds-orange-dark: #c24e08; 
   --kds-ink: #0b1220;
   --kds-navy: #12224d;
   --kds-text: #3b4560;
@@ -29,7 +27,6 @@
   box-sizing: border-box;
 }
 
-/* reset à spécificité nulle : les classes gagnent toujours, sans !important */
 :where(.kds-page) :is(h1, h2, h3, h4, p, ul, figure) {
   margin: 0;
   padding: 0;
@@ -54,7 +51,6 @@
   background: #fff;
 }
 
-/* eyebrow : petit label de section */
 
 .kds-eyebrow {
   margin-bottom: 8px;
@@ -66,7 +62,6 @@
   text-transform: uppercase;
 }
 
-/* en-tête de section */
 
 .kds-head {
   display: flex;
@@ -94,7 +89,6 @@
   line-height: 1.6;
 }
 
-/* bouton */
 
 .kds-btn {
   display: inline-flex;
@@ -511,11 +505,6 @@
   transform: scale(1.05);
 }
 
-/* =========================================
-   SOLUTION COMPLÈTE (bande noire)
-   Les images (0b / 1b / 3b / 4b .png) sont posées sur un fond
-   dégradé orange, sans aucun blanc.
-========================================= */
 
 .kds-flow-band {
   padding: 64px 0 68px;
@@ -577,9 +566,7 @@
   height: 100%;
   padding: 10px;
   object-fit: contain;
-  /* Images en PNG transparent : rien d'autre à faire.
-     Si une image garde un fond blanc, décommente la ligne suivante :
-     mix-blend-mode: multiply; */
+
 }
 
 .kds-flow__step figcaption {

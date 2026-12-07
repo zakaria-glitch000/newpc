@@ -9,14 +9,12 @@ import {
 } from 'lucide-react';
 import heroImage from '@/assets/img.jpeg'; 
 
-// Les 3 points clés dyal l-Hero (Style image)
 const heroHighlights = [
   'Des solutions adaptées à tous les points de vente',
   'Des interfaces modernes et intuitives',
   'Un accompagnement de l’installation au support',
 ];
 
-// Les 3 cartes dyal la deuxième section (Fond blanc)
 const benefits = [
   {
     icon: Monitor,

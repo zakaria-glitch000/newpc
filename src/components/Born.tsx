@@ -29,11 +29,7 @@ import resImage from "@/assets/banneborn.jpeg";
 
 import "./Born.css";
 
-/*
-  Image de fond du hero (restaurant, à droite).
-  Pour l'instant on réutilise banneborn. Quand tu as une photo de restaurant,
-  ajoute-la dans assets, importe-la et remplace la ligne ci-dessous.
-*/
+
 const heroImage = resImage;
 
 const products = [

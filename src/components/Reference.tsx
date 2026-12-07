@@ -1,7 +1,6 @@
 import React from 'react';
 import { Quote, Star } from 'lucide-react';
 
-// 1. Imports de tes photos/logos (Assure-toi que les chemins correspondent à ton arborescence de dossiers)
 import logoGrandBazar from '../assets/gb.jpeg';
 import logo555 from '../assets/555.jpeg';
 import logoVerde from '../assets/verde.jpeg';
