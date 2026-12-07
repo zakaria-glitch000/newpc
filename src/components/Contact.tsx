@@ -290,7 +290,7 @@ export function Contact() {
                     label="Téléphone"
                     value={COMPANY.phone}
                   />
-   <InfoRow
+                  <InfoRow
                     icon={Phone}
                     label="Téléphone"
                     value={COMPANY.phone2}
