@@ -980,9 +980,9 @@ phone2: '0661 97 32 53',
 
   hours: 'Lun – Sam : 9h00 – 18h00',
 
-  social: {
-    linkedin: '#',
-    instagram: '#',
-    facebook: '#',
+ social: {
+    linkedin: 'https://www.linkedin.com/company/pc-maroc/home/?viewAsMember=true',
+    instagram: 'https://www.instagram.com/pcmaroc_officiel/',
+    facebook: 'https://web.facebook.com/Pcmarocc/?_rdc=1&_rdr#',
   },
 } as const;
